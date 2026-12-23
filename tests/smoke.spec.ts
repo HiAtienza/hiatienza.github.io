@@ -19,12 +19,25 @@ const pages = [
 ];
 
 test("public routes load with no console errors or horizontal overflow", async ({ page }) => {
+  // Keep the first-party route check deterministic when LinkedIn's optional CDN is unavailable.
+  // The separate profile test still checks the real script URL and the badge markup.
+  await page.route("https://platform.linkedin.com/badges/js/profile.js", (route) =>
+    route.fulfill({
+      contentType: "application/javascript",
+      body: "/* Third-party badge unavailable */"
+    })
+  );
   const errors: string[] = [];
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
   for (const path of pages) {
     await page.goto(path);
+    if (path === "/" || path === "/es/") {
+      await expect(
+        page.locator('#contact a[href="https://www.linkedin.com/in/hiatienza/"]')
+      ).toBeVisible();
+    }
     await expect(page.locator("h1")).toBeVisible();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
@@ -320,4 +333,41 @@ test("old bookmarks retain a working static link without JavaScript", async ({ b
     await expect(page.getByRole("heading", { name: "LockIn", exact: true })).toBeVisible();
   }
   await context.close();
+});
+
+test("standalone LockIn guide works without ChatGPT, including screenshots and help", async ({
+  page
+}) => {
+  const errors: string[] = [];
+  const external: string[] = [];
+  page.on("pageerror", (err) => errors.push(err.message));
+  page.on("request", (request) => {
+    if (new URL(request.url()).hostname.endsWith("chatgpt.site")) external.push(request.url());
+  });
+  const response = await page.goto("/lockin-guia/");
+  expect(response?.status()).toBe(200);
+  await expect(page.locator("h1")).toContainText("Tu día");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true
+  );
+  await page.getByRole("button", { name: "Ver demo" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("checkbox", { name: "Mostrar solo horas ocupadas" }).check();
+  await expect(dialog.locator(".event").filter({ hasText: "Ocupado" })).toHaveCount(3);
+  await dialog.getByRole("button", { name: "Cerrar" }).click();
+  const shots = page.locator("#choices button");
+  await expect(shots).toHaveCount(6);
+  for (const button of await shots.all()) {
+    await button.click();
+    await page.locator("#shot").evaluate((img: HTMLImageElement) => img.decode());
+  }
+  await page.getByRole("button", { name: "iPhone y iPad" }).click();
+  await expect(page.locator("#guide")).toContainText("Autoriza Calendario");
+  for (const route of ["support", "privacy"]) {
+    const res = await page.goto("/lockin-guia/" + route + "/");
+    expect(res?.status()).toBe(200);
+    await expect(page.locator("h1")).toBeVisible();
+  }
+  expect(errors).toEqual([]);
+  expect(external).toEqual([]);
 });
