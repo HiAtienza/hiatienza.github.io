@@ -78,7 +78,7 @@
         "focus": ["/lockin/assets/en/focus.webp", "Focus"],
         "widget-agenda": ["/lockin/assets/widget-agenda.webp", "Quick agenda"],
         "widget-habits": ["/lockin/assets/widget-habits.webp", "Habits"],
-        "widget-hub": ["/lockin/assets/widget-hub.webp", "At a glance · Compatible devices"],
+        "widget-hub": ["/lockin/assets/widget-hub.webp", "Next event"],
         "widget-study": ["/lockin/assets/widget-study.webp", "Study cards"]
       }
     </script>
@@ -1694,13 +1694,13 @@
           <a class="pill" href="/lockin/art/">All wallpapers & credits</a>
         </div>
       </section>
-      <section class="widgets">
+      <section class="widgets" id="widgets">
         <div class="wrap section">
           <div class="kicker">Widgets</div>
-          <h2>A glance from Home, too.</h2>
+          <h2>Your day on your home and lock screens.</h2>
           <p class="intro">
-            Long-press a blank area of your Android Home screen, choose Widgets, then LockIn. Drag a
-            widget into place and resize it. Options depend on Android and your launcher.
+            To add a home screen widget, touch and hold an empty space, tap Widgets and find LockIn.
+            Add Next event from the lock screen on supported phones.
           </p>
           <div data-set class="wgrid">
             <figure>
@@ -1727,7 +1727,11 @@
                     <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
                 ></i>
               </button>
-              <figcaption>Quick agenda</figcaption>
+              <figcaption>
+                Quick agenda<small class="widget-note"
+                  >Check today’s appointments and outstanding tasks without opening the app.</small
+                >
+              </figcaption>
             </figure>
             <figure>
               <button class="shot tile" data-zoom="widget-habits" aria-label="Enlarge · Habits">
@@ -1749,17 +1753,17 @@
                     <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
                 ></i>
               </button>
-              <figcaption>Habits</figcaption>
+              <figcaption>
+                Habits<small class="widget-note"
+                  >Tick off a habit and see how many you have left today.</small
+                >
+              </figcaption>
             </figure>
             <figure>
-              <button
-                class="shot tile"
-                data-zoom="widget-hub"
-                aria-label="Enlarge · At a glance · Compatible devices"
-              >
+              <button class="shot tile" data-zoom="widget-hub" aria-label="Enlarge · Next event">
                 <img
                   src="/lockin/assets/widget-hub.webp"
-                  alt="At a glance · Compatible devices"
+                  alt="Next event"
                   decoding="async"
                   loading="lazy"
                 /><i
@@ -1775,7 +1779,12 @@
                     <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
                 ></i>
               </button>
-              <figcaption>At a glance · Compatible devices</figcaption>
+              <figcaption>
+                Next event<small class="widget-note"
+                  >Check the time of your next activity without unlocking your phone or revealing
+                  private details.</small
+                >
+              </figcaption>
             </figure>
             <figure>
               <button class="shot tile" data-zoom="widget-study" aria-label="Enlarge · Study cards">
@@ -1797,9 +1806,29 @@
                     <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
                 ></i>
               </button>
-              <figcaption>Study cards</figcaption>
+              <figcaption>
+                Study cards<small class="widget-note"
+                  >Review a word, its pronunciation and its meaning. Move on when you’re
+                  ready.</small
+                >
+              </figcaption>
             </figure>
           </div>
+          <details class="widget-help">
+            <summary>Is my phone compatible?</summary>
+            <p>
+              LockIn runs on Android 8 and later. Next event requires Android 16 QPR2 (API 36.1) or
+              later and a phone that supports lock screen widgets.
+            </p>
+            <p>
+              In Settings, search for “Lock screen” and open its widget picker. Find LockIn and
+              choose “At a glance”. You’ll see the date and time without event titles or locations.
+            </p>
+            <p>
+              If the picker or LockIn is missing, check for system updates. Some manufacturers don’t
+              offer this feature. You can still use Quick agenda on your home screen.
+            </p>
+          </details>
         </div>
       </section>
       <section class="wrap section qa">

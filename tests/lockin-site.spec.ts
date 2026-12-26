@@ -23,6 +23,22 @@ for (const [folder, lang] of [
       await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
       await expect(page.locator("body")).not.toContainText(/[\w.+-]+@[\w.-]+\.[a-z]+/i);
       if (path === "") {
+        const widgets = page.locator(".widgets");
+        await expect(widgets.locator(".widget-note")).toHaveCount(4);
+        for (const note of await widgets.locator(".widget-note").all()) {
+          await expect(note).toContainText(/\S+/);
+        }
+        const toggle = widgets.locator("summary");
+        const requirements = widgets.getByText(/API\s+36\.1/);
+        await expect(requirements).toBeHidden();
+        await toggle.click();
+        await expect(requirements).toBeVisible();
+        await expect(
+          await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
+        ).toBe(true);
+        await toggle.press("Enter");
+        await expect(requirements).toBeHidden();
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
         const words =
           lang === "es"
             ? ["Instagram", "sin desbloquear"]

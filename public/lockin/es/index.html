@@ -78,10 +78,7 @@
         "focus": ["/lockin/assets/es/focus.webp", "Enfoque"],
         "widget-agenda": ["/lockin/assets/widget-agenda.webp", "Agenda rápida"],
         "widget-habits": ["/lockin/assets/widget-habits.webp", "Hábitos"],
-        "widget-hub": [
-          "/lockin/assets/widget-hub.webp",
-          "De un vistazo · Dispositivos compatibles"
-        ],
+        "widget-hub": ["/lockin/assets/widget-hub.webp", "Próximo evento"],
         "widget-study": ["/lockin/assets/widget-study.webp", "Tarjetas de estudio"]
       }
     </script>
@@ -1703,13 +1700,13 @@
           <a class="pill" href="/lockin/es/art/">Todos los fondos y créditos</a>
         </div>
       </section>
-      <section class="widgets">
+      <section class="widgets" id="widgets">
         <div class="wrap section">
           <div class="kicker">Widgets</div>
-          <h2>También en tu pantalla de inicio.</h2>
+          <h2>Tu día en la pantalla de inicio y de bloqueo.</h2>
           <p class="intro">
-            Mantén pulsado un espacio vacío del inicio de Android, elige Widgets y busca LockIn.
-            Arrastra un widget y ajusta su tamaño. Las opciones dependen de Android y del lanzador.
+            Para añadir un widget de inicio, mantén pulsado un espacio vacío, toca Widgets y busca
+            LockIn. Próximo evento se añade desde la pantalla de bloqueo en móviles compatibles.
           </p>
           <div data-set class="wgrid">
             <figure>
@@ -1736,7 +1733,11 @@
                     <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
                 ></i>
               </button>
-              <figcaption>Agenda rápida</figcaption>
+              <figcaption>
+                Agenda rápida<small class="widget-note"
+                  >Consulta las citas de hoy y las tareas pendientes sin abrir la aplicación.</small
+                >
+              </figcaption>
             </figure>
             <figure>
               <button class="shot tile" data-zoom="widget-habits" aria-label="Ampliar · Hábitos">
@@ -1758,17 +1759,21 @@
                     <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
                 ></i>
               </button>
-              <figcaption>Hábitos</figcaption>
+              <figcaption>
+                Hábitos<small class="widget-note"
+                  >Marca los hábitos que has completado y comprueba cuántos te quedan hoy.</small
+                >
+              </figcaption>
             </figure>
             <figure>
               <button
                 class="shot tile"
                 data-zoom="widget-hub"
-                aria-label="Ampliar · De un vistazo · Dispositivos compatibles"
+                aria-label="Ampliar · Próximo evento"
               >
                 <img
                   src="/lockin/assets/widget-hub.webp"
-                  alt="De un vistazo · Dispositivos compatibles"
+                  alt="Próximo evento"
                   decoding="async"
                   loading="lazy"
                 /><i
@@ -1784,7 +1789,12 @@
                     <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
                 ></i>
               </button>
-              <figcaption>De un vistazo · Dispositivos compatibles</figcaption>
+              <figcaption>
+                Próximo evento<small class="widget-note"
+                  >Consulta la hora de tu próxima actividad sin desbloquear el móvil ni mostrar
+                  información privada.</small
+                >
+              </figcaption>
             </figure>
             <figure>
               <button
@@ -1810,9 +1820,30 @@
                     <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
                 ></i>
               </button>
-              <figcaption>Tarjetas de estudio</figcaption>
+              <figcaption>
+                Tarjetas de estudio<small class="widget-note"
+                  >Repasa una palabra, su pronunciación y su significado. Pasa a la siguiente cuando
+                  quieras.</small
+                >
+              </figcaption>
             </figure>
           </div>
+          <details class="widget-help">
+            <summary>¿Es compatible mi móvil?</summary>
+            <p>
+              LockIn funciona desde Android 8. Para usar Próximo evento necesitas Android 16 QPR2
+              (API 36.1) o posterior y un móvil que permita widgets en la pantalla de bloqueo.
+            </p>
+            <p>
+              En Ajustes, busca «Pantalla de bloqueo» y abre su selector de widgets. Busca LockIn y
+              elige «De un vistazo». Solo verás la fecha y la hora, sin el título ni la ubicación.
+            </p>
+            <p>
+              Si no aparece el selector o no encuentras LockIn, comprueba si hay actualizaciones.
+              Algunos fabricantes no ofrecen esta función. Puedes usar Agenda rápida en la pantalla
+              de inicio.
+            </p>
+          </details>
         </div>
       </section>
       <section class="wrap section qa">

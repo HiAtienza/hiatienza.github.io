@@ -78,7 +78,7 @@
         "focus": ["/lockin/assets/zh/focus.webp", "专注"],
         "widget-agenda": ["/lockin/assets/widget-agenda.webp", "快速日程"],
         "widget-habits": ["/lockin/assets/widget-habits.webp", "习惯"],
-        "widget-hub": ["/lockin/assets/widget-hub.webp", "一览 · 仅限兼容设备"],
+        "widget-hub": ["/lockin/assets/widget-hub.webp", "下一项日程"],
         "widget-study": ["/lockin/assets/widget-study.webp", "学习卡片"]
       }
     </script>
@@ -1610,13 +1610,13 @@
           <a class="pill" href="/lockin/zh/art/">查看全部壁纸和署名</a>
         </div>
       </section>
-      <section class="widgets">
+      <section class="widgets" id="widgets">
         <div class="wrap section">
           <div class="kicker">小组件</div>
-          <h2>主屏幕上也能一眼查看。</h2>
+          <h2>在主屏幕和锁屏上查看今天的安排。</h2>
           <p class="intro">
-            长按 Android 主屏幕空白处，选择“小组件”，找到
-            LockIn，拖到合适的位置并调整大小。可用选项取决于 Android 版本和启动器。
+            长按主屏幕空白处，选择“小组件”，然后找到
+            LockIn。支持锁屏小组件的手机可在锁屏上添加“下一项日程”。
           </p>
           <div data-set class="wgrid">
             <figure>
@@ -1639,7 +1639,11 @@
                     <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
                 ></i>
               </button>
-              <figcaption>快速日程</figcaption>
+              <figcaption>
+                快速日程<small class="widget-note"
+                  >无需打开应用，即可查看今天的安排和待办事项。</small
+                >
+              </figcaption>
             </figure>
             <figure>
               <button class="shot tile" data-zoom="widget-habits" aria-label="放大 · 习惯">
@@ -1661,17 +1665,15 @@
                     <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
                 ></i>
               </button>
-              <figcaption>习惯</figcaption>
+              <figcaption>
+                习惯<small class="widget-note">完成一项习惯后打勾，看看今天还剩几项。</small>
+              </figcaption>
             </figure>
             <figure>
-              <button
-                class="shot tile"
-                data-zoom="widget-hub"
-                aria-label="放大 · 一览 · 仅限兼容设备"
-              >
+              <button class="shot tile" data-zoom="widget-hub" aria-label="放大 · 下一项日程">
                 <img
                   src="/lockin/assets/widget-hub.webp"
-                  alt="一览 · 仅限兼容设备"
+                  alt="下一项日程"
                   decoding="async"
                   loading="lazy"
                 /><i
@@ -1687,7 +1689,11 @@
                     <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
                 ></i>
               </button>
-              <figcaption>一览 · 仅限兼容设备</figcaption>
+              <figcaption>
+                下一项日程<small class="widget-note"
+                  >无需解锁手机即可查看下一项活动的时间，同时保护隐私。</small
+                >
+              </figcaption>
             </figure>
             <figure>
               <button class="shot tile" data-zoom="widget-study" aria-label="放大 · 学习卡片">
@@ -1709,9 +1715,28 @@
                     <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
                 ></i>
               </button>
-              <figcaption>学习卡片</figcaption>
+              <figcaption>
+                学习卡片<small class="widget-note"
+                  >复习单词、读音和释义，准备好后再切换到下一张。</small
+                >
+              </figcaption>
             </figure>
           </div>
+          <details class="widget-help">
+            <summary>我的手机支持吗？</summary>
+            <p>
+              LockIn 支持安卓 8 及以上版本。“下一项日程”需要安卓 16 QPR2（API
+              36.1）或更高版本，且手机必须支持锁屏小组件。
+            </p>
+            <p>
+              在设置中搜索“锁屏”，打开锁屏小组件选择器，找到 LockIn
+              并选择“一览”。只会显示日期和时间，不显示活动标题或地点。
+            </p>
+            <p>
+              如果没有选择器或找不到
+              LockIn，请检查系统更新。部分厂商不支持此功能。你仍可在主屏幕使用“快速日程”。
+            </p>
+          </details>
         </div>
       </section>
       <section class="wrap section qa">
