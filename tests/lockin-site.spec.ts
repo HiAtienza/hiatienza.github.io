@@ -39,13 +39,42 @@ for (const [folder, lang] of [
         await toggle.press("Enter");
         await expect(requirements).toBeHidden();
         await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-        const words =
+        const [heading, glance, screen, meeting, task, locked, distraction] =
           lang === "es"
-            ? ["Instagram", "sin desbloquear"]
+            ? [
+                "Tu horario,",
+                "de un vistazo.",
+                "pantalla de bloqueo",
+                "reuniones",
+                "tareas",
+                "sin desbloquear",
+                "redes"
+              ]
             : lang === "en"
-              ? ["Instagram", "without unlocking"]
-              : ["刷起了手机", "锁屏"];
-        for (const word of words) await expect(page.locator(".lead")).toContainText(word);
+              ? [
+                  "Your schedule,",
+                  "at a glance.",
+                  "lock screen",
+                  "meetings",
+                  "tasks",
+                  "without unlocking",
+                  "feed"
+                ]
+              : ["今日安排，", "一目了然。", "锁屏", "会议", "待办事项", "无需解锁", "分心"];
+        const headline = page.locator(".lead h1");
+        await expect(headline).toContainText(heading);
+        await expect(headline.locator("span")).toHaveText(glance);
+        const description = page.locator(".lead > p");
+        for (const word of [screen, meeting, task, locked, distraction]) {
+          await expect(description).toContainText(word);
+        }
+        const copy = (await description.innerText()).replace(/\s+/g, " ").trim();
+        expect(copy.indexOf(screen)).toBeLessThan(copy.indexOf(distraction));
+        await expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
+          "content",
+          copy
+        );
+        await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", copy);
         await expect(page.locator(".phones .center img")).toBeVisible();
         const title = page.locator(".carousel strong");
         const initial = await title.innerText();
