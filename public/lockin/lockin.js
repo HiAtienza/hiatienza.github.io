@@ -30,11 +30,14 @@ all(".lang").forEach(
 const labels = JSON.parse($("#screen-map").textContent);
 const keys = all(".tabs [data-layout]").map((el) => el.dataset.layout);
 const zoomLabel = $("[data-zoom]")?.getAttribute("aria-label").split(" · ")[0];
+function preview(src) {
+  return src.replace(/\/(week|month|next|student|agenda|focus)\.webp$/, "/$1-preview.webp");
+}
 function setShot(el, k) {
   el.dataset.zoom = k;
   const [src, alt] = labels[k],
     image = $("img", el);
-  image.src = src;
+  image.src = preview(src);
   image.alt = alt;
   el.setAttribute("aria-label", zoomLabel + " · " + alt);
 }
@@ -124,7 +127,15 @@ function view(n) {
   viewer.classList.remove("large");
   viewer.scrollTop = 0;
   const im = $("img", viewer);
-  im.src = src;
+  const small = preview(src);
+  im.src = small;
+  if (small !== src) {
+    const full = new Image();
+    full.onload = () => {
+      if (dlg.open && labels[playlist[pos]][0] === src) im.src = src;
+    };
+    full.src = src;
+  }
   im.alt = alt;
   $("figcaption", viewer).textContent = alt + "  ·  " + (pos + 1) + " / " + playlist.length;
 }

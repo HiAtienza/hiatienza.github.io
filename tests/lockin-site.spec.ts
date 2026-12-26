@@ -25,6 +25,14 @@ for (const [folder, lang] of [
       if (path === "") {
         const title = page.locator(".carousel strong");
         const initial = await title.innerText();
+        const hero = page.locator(".phones .center img");
+        await expect(hero).toHaveAttribute("src", /week-preview\.webp$/);
+        await hero.click();
+        await expect(page.getByRole("dialog").locator("img")).toHaveJSProperty(
+          "naturalWidth",
+          1080
+        );
+        await page.keyboard.press("Escape");
         await page.locator('[data-slide="1"]').click();
         await expect(title).not.toHaveText(initial);
         await page.locator('[data-topic="planner"]').click();
