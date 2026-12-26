@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Política de privacidad · LockIn</title>
+    <meta
+      name="description"
+      content="Tu calendario, tareas y hábitos en la pantalla de bloqueo de Android. Descubre qué toca ahora sin desbloquear el móvil."
+    />
+    <link rel="canonical" href="https://hiatienza.github.io/lockin/es/privacy/" />
+    <link rel="alternate" hreflang="en" href="https://hiatienza.github.io/lockin/privacy/" />
+    <link rel="alternate" hreflang="es" href="https://hiatienza.github.io/lockin/es/privacy/" />
+    <link rel="alternate" hreflang="zh" href="https://hiatienza.github.io/lockin/zh/privacy/" />
+    <meta property="og:title" content="Política de privacidad · LockIn" />
+    <meta
+      property="og:description"
+      content="Tu calendario, tareas y hábitos en la pantalla de bloqueo de Android. Descubre qué toca ahora sin desbloquear el móvil."
+    />
+    <meta property="og:image" content="https://hiatienza.github.io/lockin/assets/es/week.webp" />
+    <meta property="og:url" content="https://hiatienza.github.io/lockin/es/privacy/" />
+    <meta name="theme-color" content="#080d19" />
+    <link rel="icon" href="/lockin/icon.png" />
+    <link
+      rel="preload"
+      href="/lockin/assets/bricolage-grotesque-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/lockin/lockin.css" />
+    <script type="application/json" id="screen-map">
+      {
+        "1": ["/lockin/assets/es/1.webp", "Bienvenida"],
+        "2": ["/lockin/assets/es/2.webp", "Inicio vacío"],
+        "3": ["/lockin/assets/es/3.webp", "Vista con foto"],
+        "4": ["/lockin/assets/es/4.webp", "Inicio"],
+        "5": ["/lockin/assets/es/5.webp", "Selección de calendarios"],
+        "6": ["/lockin/assets/es/6.webp", "Conexiones"],
+        "7": ["/lockin/assets/es/7.webp", "Estilos"],
+        "8": ["/lockin/assets/es/8.webp", "Editor"],
+        "9": ["/lockin/assets/es/9.webp", "Fondos"],
+        "10": ["/lockin/assets/es/10.webp", "Tareas"],
+        "11": ["/lockin/assets/es/11.webp", "Nota fija"],
+        "12": ["/lockin/assets/es/12.webp", "Hábitos"],
+        "13": ["/lockin/assets/es/13.webp", "Cuentas atrás"],
+        "14": ["/lockin/assets/es/14.webp", "Temporizador"],
+        "15": ["/lockin/assets/es/15.webp", "Ajustes"],
+        "16": ["/lockin/assets/es/16.webp", "Tarjetas"],
+        "17": ["/lockin/assets/es/17.webp", "Aplicar fondo"],
+        "18": ["/lockin/assets/es/18.webp", "Privacidad de eventos"],
+        "19": ["/lockin/assets/es/19.webp", "Accesos del bloqueo"],
+        "20": ["/lockin/assets/es/20.webp", "Vista previa"],
+        "21": ["/lockin/assets/es/21.webp", "Primera tarea"],
+        "22": ["/lockin/assets/es/22.webp", "Pack de estudiante"],
+        "23": ["/lockin/assets/es/23.webp", "Controles de inicio"],
+        "24": ["/lockin/assets/es/24.webp", "Contenido"],
+        "25": ["/lockin/assets/es/25.webp", "Opciones de edad"],
+        "26": ["/lockin/assets/es/26.webp", "Idioma"],
+        "focus-linked": ["/lockin/assets/focus-linked.webp", "Sesión vinculada"],
+        "focus-paused": ["/lockin/assets/focus-paused.webp", "En pausa"],
+        "focus-finished": ["/lockin/assets/focus-finished.webp", "Resumen de sesión"],
+        "break-running": ["/lockin/assets/break-running.webp", "Pausa Pomodoro"],
+        "break-summary": ["/lockin/assets/break-summary.webp", "Resumen de descanso"],
+        "controlEs": ["/lockin/assets/controlEs.webp", "Controles de notificación"],
+        "habitDoneEs": ["/lockin/assets/habitDoneEs.webp", "Hábito completado"],
+        "week": ["/lockin/assets/es/week.webp", "Semana y agenda"],
+        "month": ["/lockin/assets/es/month.webp", "Mes"],
+        "next": ["/lockin/assets/es/next.webp", "A continuación"],
+        "student": ["/lockin/assets/es/student.webp", "Estudiante"],
+        "agenda": ["/lockin/assets/es/agenda.webp", "Agenda del día"],
+        "focus": ["/lockin/assets/es/focus.webp", "Enfoque"],
+        "widget-agenda": ["/lockin/assets/widget-agenda.webp", "Agenda rápida"],
+        "widget-habits": ["/lockin/assets/widget-habits.webp", "Hábitos"],
+        "widget-hub": [
+          "/lockin/assets/widget-hub.webp",
+          "De un vistazo · Dispositivos compatibles"
+        ],
+        "widget-study": ["/lockin/assets/widget-study.webp", "Tarjetas de estudio"]
+      }
+    </script>
+    <script src="/lockin/lockin.js" defer></script>
+  </head>
+  <body class="inside">
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/lockin/es/"
+          ><img width="40" height="40" src="/lockin/icon.png" alt="" />LockIn</a
+        >
+        <nav id="links">
+          <a href="/lockin/es/#features">Funciones</a><a href="/lockin/es/#layouts">Diseños</a
+          ><a href="/lockin/es/gallery/">Capturas</a><a href="/lockin/es/art/">Fondos</a
+          ><a href="/lockin/es/support/">Soporte</a>
+        </nav>
+        <div class="end">
+          <details class="languages">
+            <summary>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="9.4" />
+                <ellipse cx="12" cy="12" rx="4.4" ry="9.4" />
+                <path d="M3 9h18M3 15h18" /></svg
+              >Español<svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <div>
+              <a class="lang" lang="en" href="/lockin/privacy/" hreflang="en">English</a
+              ><a
+                class="lang"
+                lang="es"
+                href="/lockin/es/privacy/"
+                hreflang="es"
+                aria-current="true"
+                >Español</a
+              ><a class="lang" lang="zh" href="/lockin/zh/privacy/" hreflang="zh">简体中文</a>
+            </div>
+          </details>
+          <a href="/lockin/es/#features" class="pill small">Primeros pasos</a>
+          <button id="hamburger" aria-label="Menú" aria-controls="links" aria-expanded="false">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <article class="wrap inner">
+        <a href="/lockin/es/" class="back"
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m15 5-7 7 7 7" /></svg
+          >Volver a LockIn</a
+        >
+        <h1>Política de privacidad</h1>
+        <div class="legal">
+          <aside>
+            <strong>Versión de prueba para Android</strong>
+            <p>
+              En la versión de prueba actual, Outlook también puede conservar una vista semanal
+              filtrada por privacidad durante un máximo de 24 horas en almacenamiento privado
+              excluido de la copia de seguridad. La app comprueba la cuenta y la selección antes de
+              mostrarla sin conexión.
+            </p>
+          </aside>
+          <p>
+            Esta política está en vigor desde el 14 de octubre de 2026. Se aplica a la aplicación
+            <strong>LockIn</strong> para Android, cuyo identificador de paquete es
+            <strong>com.hiatienza.lockcalendar</strong>. Si participas en la prueba, consulta cómo
+            contactar con el desarrollador a través del canal privado de tu invitación en la página
+            de <a href="/lockin/es/support/">soporte y privacidad</a>.
+          </p>
+          <h2>1. Qué hace LockIn</h2>
+          <p>
+            LockIn muestra los calendarios que eliges en las vistas previas de la aplicación, los
+            fondos de pantalla y los widgets. También puedes mostrar tareas, hábitos, cuentas atrás,
+            sesiones de concentración, notas y tarjetas de estudio. No hay cuentas de LockIn,
+            servidores de calendario gestionados por el desarrollador ni anuncios. El contenido del
+            calendario y del planificador se procesa en tu dispositivo. Más adelante explicamos las
+            conexiones opcionales con proveedores y el envío de datos de diagnóstico por parte de
+            los kits de desarrollo de software (SDK) de terceros.
+          </p>
+          <h2>2. Calendarios del dispositivo</h2>
+          <p>
+            Si concedes el permiso de lectura del calendario de Android, LockIn lee los calendarios
+            que selecciones y los eventos de un intervalo limitado de fechas para mostrarlos. No
+            solicita permiso para escribir en el calendario ni modifica los calendarios originales.
+            Los eventos del dispositivo se mantienen en una cantidad limitada de memoria. No se
+            suben al desarrollador ni se guardan como archivo histórico. La selección de calendarios
+            y las preferencias de visualización se guardan en el almacenamiento privado del
+            dispositivo. Si retiras el permiso, se interrumpe el acceso y se eliminan las
+            selecciones afectadas y los datos de estado derivados de esos eventos.
+          </p>
+          <h2>3. Conexiones opcionales con Google Calendar y Microsoft Outlook</h2>
+          <p>
+            Puedes autorizar el acceso a Google Calendar a través del servicio de autorización de
+            Google o a Microsoft Outlook a través del servicio de autenticación de Microsoft. Ambas
+            conexiones son opcionales y de solo lectura. La autenticación de la cuenta y la
+            autorización se tramitan directamente con el proveedor. Las solicitudes incluyen la
+            información de autorización, los identificadores de los calendarios seleccionados y los
+            intervalos de fechas necesarios para obtener los eventos. Los proveedores reciben datos
+            habituales de conexión, como la dirección IP. El desarrollador no recibe tu contraseña
+            del proveedor, tus tokens de acceso ni el contenido del calendario.
+          </p>
+          <p>
+            Para Google, LockIn solicita acceso de solo lectura a la lista de calendarios y a los
+            eventos. Puede guardar una copia limitada de la vista de Google de la semana actual o la
+            siguiente, tras aplicar los filtros de privacidad. La guarda en un espacio privado
+            excluido de la copia de seguridad de Android. Si activas todos los detalles, la copia
+            puede incluir títulos de eventos ordinarios y ubicaciones permitidas. Los detalles
+            privados o confidenciales siguen protegidos. También se pueden conservar claves opacas
+            de los calendarios seleccionados y datos limitados sobre el estado de la reconexión o la
+            revocación. Los objetos que usa LockIn para manejar los tokens de la API permanecen en
+            memoria. El SDK de Google gestiona la autorización.
+          </p>
+          <p>
+            Para Microsoft, LockIn utiliza el permiso delegado Calendars.Read. Solo solicita un
+            conjunto limitado de propiedades de los eventos para mostrarlos en el calendario. No
+            solicita el cuerpo de los eventos ni los archivos adjuntos. El contenido de los eventos
+            de Microsoft se mantiene en memoria. LockIn guarda localmente claves opacas de selección
+            y un indicador de tu decisión de conexión. El SDK de Microsoft gestiona su propia caché
+            de cuentas y tokens.
+          </p>
+          <p>
+            LockIn utiliza los datos de usuario de Google únicamente para ofrecer las funciones de
+            calendario visibles en la aplicación. No los vende, no los utiliza con fines
+            publicitarios ni los envía al desarrollador. El uso y la transferencia de información
+            recibida de las API de Google cumplen la
+            <a href="https://developers.google.com/terms/api-services-user-data-policy"
+              >Política de datos de usuario de los servicios de las API de Google</a
+            >, incluidos los requisitos de uso limitado.
+          </p>
+          <h2>4. Importaciones, imágenes y suscripciones</h2>
+          <p>
+            Seleccionas archivos e imágenes de fondo a través de los selectores del sistema Android.
+            LockIn no solicita acceso general a tu fototeca. Tu proveedor de contenidos multimedia
+            conserva los datos de la imagen original. LockIn guarda localmente una referencia a la
+            imagen y los ajustes de visualización, y decodifica una copia de tamaño limitado para
+            mostrarla.
+          </p>
+          <p>
+            LockIn procesa los archivos ICS en el dispositivo y crea un archivo de horario privado
+            de tamaño limitado. No conserva los datos originales del archivo ICS ni las referencias
+            al documento. Para leer horarios a partir de capturas de pantalla, utiliza el
+            reconocimiento óptico de caracteres (OCR) de Google ML Kit incluido en la aplicación. El
+            reconocimiento se realiza en el dispositivo sin subir la captura. Las clases que
+            confirmas se guardan como entradas del horario local. El apartado 6 explica qué datos
+            técnicos recoge ML Kit.
+          </p>
+          <p>
+            Cuando te suscribes a un calendario por HTTPS, LockIn envía solicitudes directamente al
+            servidor que elijas. Este puede recibir tu dirección IP, la URL solicitada y cualquier
+            token de suscripción que contenga la URL. LockIn guarda la URL y los eventos en un
+            formato común en el almacenamiento privado del dispositivo. Si falla una actualización,
+            conserva el último resultado correcto. Al quitar la suscripción, se eliminan la URL y
+            los eventos guardados localmente.
+          </p>
+          <h2>5. Planificador local y material de estudio</h2>
+          <p>
+            Las tareas, los nombres de los hábitos y las fechas en que los completas, las cuentas
+            atrás, las notas, el estado de las sesiones de concentración, los textos de estudio y tu
+            progreso se guardan de forma privada en el dispositivo. Algunas importaciones generan
+            vistas previas temporales que caducan a las 24 horas y se eliminan al confirmar o
+            cancelar la operación. LockIn no sube este contenido.
+          </p>
+          <p>
+            La conexión opcional con AnkiDroid lee el mazo que elijas mediante la API pública de
+            AnkiDroid en el dispositivo. Android llama a este permiso READ_WRITE_DATABASE, pero el
+            adaptador de LockIn lee las notas sin modificar las notas ni la programación de los
+            repasos de AnkiDroid. Se guardan localmente una copia limitada del material de estudio
+            en texto plano y la correspondencia entre campos que hayas definido. AnkiDroid gestiona
+            por separado el inicio de sesión y la sincronización con AnkiWeb. LockIn no recibe esas
+            credenciales.
+          </p>
+          <p>
+            Los archivos que exportas para compartir un diseño incluyen los ajustes visuales. Quedan
+            excluidos los calendarios, el contenido del planificador, el texto de estudio, las
+            credenciales y las imágenes personales. Tú decides si guardas o compartes el archivo a
+            través de Android.
+          </p>
+          <h2>6. SDK de terceros y datos técnicos</h2>
+          <p>
+            LockIn no gestiona un servicio propio de analítica ni de registro remoto. Los SDK de
+            terceros pueden transmitir información técnica a sus proveedores. Según Google, ML Kit
+            recopila información del dispositivo y la aplicación, identificadores de instalación,
+            eventos de uso de funciones, configuración, tamaños, mediciones de rendimiento y códigos
+            de error para realizar diagnósticos y analizar el uso. Google indica que estos datos se
+            transmiten mediante HTTPS y no se comparten con terceros. Estos datos técnicos son
+            independientes de la captura de pantalla y del texto del horario reconocido, que se
+            procesan localmente. Consulta la
+            <a href="https://developers.google.com/ml-kit/android-data-disclosure"
+              >información sobre los datos que recoge ML Kit</a
+            >.
+          </p>
+          <p>
+            Los Servicios de Google Play y el SDK de autenticación de Microsoft se comunican con sus
+            respectivos proveedores para autorizar las cuentas y mantener conexiones seguras. El
+            tratamiento de los datos se rige por la
+            <a href="https://policies.google.com/privacy">Política de Privacidad de Google</a> y la
+            <a href="https://privacy.microsoft.com/privacystatement"
+              >Declaración de privacidad de Microsoft</a
+            >. LockIn no utiliza SDK de publicidad ni solicita el permiso para acceder al
+            identificador de publicidad.
+          </p>
+          <h2>7. Qué pueden ver otras personas</h2>
+          <p>
+            <strong
+              >Quien pueda ver tu fondo de pantalla o tus widgets también puede ver la información
+              que decidas mostrar.</strong
+            >
+            El modo de detalles completos muestra los nombres de los eventos ordinarios y los
+            detalles permitidos. Para limitar el texto visible, puedes ocultar detalles sensibles,
+            ocultar nombres y ubicaciones o mostrar solo las horas ocupadas. Los eventos privados o
+            confidenciales cuentan con protección independiente. Antes de mostrar el contenido, los
+            controles de privacidad también excluyen los nombres sensibles guardados localmente y el
+            material de estudio. Estos controles no eliminan las entradas originales de tus
+            proveedores ni del planificador local.
+          </p>
+          <h2>8. Conservación, eliminación y seguridad</h2>
+          <p>
+            Las solicitudes de red de LockIn utilizan HTTPS. Android guarda los datos en el
+            almacenamiento privado de la aplicación. La copia de seguridad de Android está
+            desactivada para LockIn. Salvo los datos temporales en memoria y las vistas previas
+            desechables, el contenido local se conserva hasta que lo sustituyes, lo eliminas,
+            restableces los datos o desinstalas la aplicación. El almacenamiento local y las
+            protecciones de visualización no garantizan la privacidad frente a quien tenga acceso al
+            dispositivo desbloqueado o a las capturas de pantalla que compartas.
+          </p>
+          <p>
+            Para quitar selecciones y contenido locales, utiliza los controles de eliminación de la
+            aplicación, desconecta la cuenta o restablece los datos locales. Al desconectar Google,
+            LockIn elimina los datos locales de Google antes de solicitar la revocación del permiso.
+            Al desconectar Microsoft, borra las selecciones y los eventos locales y solicita al SDK
+            que cierre la sesión. También puedes revocar la autorización en tu cuenta del proveedor.
+            Restablecer los datos o desinstalar la aplicación no elimina los calendarios originales,
+            los archivos multimedia ni las notas de AnkiDroid. Tampoco borra la información que
+            Google, Microsoft o el proveedor de un calendario al que te hayas suscrito conserven
+            según sus propias políticas.
+          </p>
+          <p>
+            No hay ninguna cuenta de LockIn que eliminar. El desarrollador no guarda en sus
+            servidores una copia de tus calendarios ni del planificador. Para gestionar los datos
+            técnicos que conserve un proveedor, consulta sus controles de privacidad. Si tienes
+            preguntas sobre privacidad o quieres que se elimine tu correspondencia con el equipo de
+            soporte, consulta <a href="/lockin/es/support/">cómo contactar en privado</a>.
+          </p>
+          <h2>9. Mensajes de soporte y este sitio web</h2>
+          <p>
+            Si envías un correo al equipo de soporte, el desarrollador recibe tu dirección de
+            correo, el mensaje y los archivos que decidas adjuntar. Utiliza esa información para
+            responderte y resolver el problema. Evita enviar capturas de calendarios privados o
+            credenciales. La correspondencia se conserva solo mientras sea necesario para atender tu
+            consulta y cumplir las obligaciones aplicables. Puedes solicitar que se elimine por el
+            canal privado de soporte.
+          </p>
+          <p>
+            Este sitio web no utiliza formularios de solicitud ni scripts de publicidad o analítica.
+            El proveedor de alojamiento puede tratar direcciones IP y registros habituales de
+            solicitudes y seguridad para servir y proteger el sitio. Visitar este sitio web es
+            independiente del uso de LockIn.
+          </p>
+          <h2>10. Menores y servicios con cuenta</h2>
+          <p>
+            LockIn es una herramienta de calendario y productividad de uso general. Las funciones
+            vinculadas a cuentas de proveedores son opcionales y están sujetas a los requisitos de
+            edad y consentimiento de cada proveedor. Los padres y tutores deben ayudar a los menores
+            a elegir contenido y ajustes de privacidad adecuados y a evitar que se muestren datos
+            personales en un fondo de pantalla visible para otras personas. El desarrollador no pide
+            a los menores que envíen información personal a una cuenta de LockIn.
+          </p>
+          <h2>11. Cambios y contacto</h2>
+          <p>
+            Actualizaremos esta política cuando cambie el modo en que LockIn trata los datos e
+            indicaremos la fecha de entrada en vigor al principio del documento. Si un cambio
+            importante requiere tu consentimiento, te informaremos antes de que se produzca el nuevo
+            acceso a los datos. Para solicitar ayuda o hacer consultas sobre privacidad, visita la
+            página de <a href="/lockin/es/support/">soporte</a>.
+          </p>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="/lockin/es/"
+          ><img width="40" height="40" src="/lockin/icon.png" alt="" />LockIn</a
+        ><span>Versión de prueba para Android</span>
+        <nav>
+          <a href="/lockin/es/#features">Funciones</a><a href="/lockin/es/#layouts">Diseños</a
+          ><a href="/lockin/es/gallery/">Capturas</a><a href="/lockin/es/art/">Fondos</a
+          ><a href="/lockin/es/support/">Soporte</a
+          ><a href="/lockin/es/privacy/">Política de privacidad</a>
+        </nav>
+      </div>
+    </footer>
+    <dialog aria-label="Capturas">
+      <div class="viewer">
+        <button aria-label="Cerrar" class="close round">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m5 5 14 14M5 19 19 5" />
+          </svg>
+        </button>
+        <button aria-label="Anterior" class="prev round">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m15 5-7 7 7 7" />
+          </svg>
+        </button>
+        <figure>
+          <img alt="" />
+          <figcaption></figcaption>
+        </figure>
+        <button aria-label="Siguiente" class="next round">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m9 5 7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>

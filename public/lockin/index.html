@@ -1,0 +1,1923 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LockIn — Your day, at a glance.</title>
+    <meta
+      name="description"
+      content="See your calendar, tasks and habits on your Android lock screen. Know what’s next without unlocking your phone."
+    />
+    <link rel="canonical" href="https://hiatienza.github.io/lockin/" />
+    <link rel="alternate" hreflang="en" href="https://hiatienza.github.io/lockin/" />
+    <link rel="alternate" hreflang="es" href="https://hiatienza.github.io/lockin/es/" />
+    <link rel="alternate" hreflang="zh" href="https://hiatienza.github.io/lockin/zh/" />
+    <meta property="og:title" content="LockIn — Your day, at a glance." />
+    <meta
+      property="og:description"
+      content="See your calendar, tasks and habits on your Android lock screen. Know what’s next without unlocking your phone."
+    />
+    <meta property="og:image" content="https://hiatienza.github.io/lockin/assets/en/week.webp" />
+    <meta property="og:url" content="https://hiatienza.github.io/lockin/" />
+    <meta name="theme-color" content="#080d19" />
+    <link rel="icon" href="/lockin/icon.png" />
+    <link
+      rel="preload"
+      href="/lockin/assets/bricolage-grotesque-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/lockin/lockin.css" />
+    <script type="application/json" id="screen-map">
+      {
+        "1": ["/lockin/assets/en/1.webp", "Welcome"],
+        "2": ["/lockin/assets/en/2.webp", "Empty Home"],
+        "3": ["/lockin/assets/en/3.webp", "Photo preview"],
+        "4": ["/lockin/assets/en/4.webp", "Home"],
+        "5": ["/lockin/assets/en/5.webp", "Calendar selection"],
+        "6": ["/lockin/assets/en/6.webp", "Calendar connections"],
+        "7": ["/lockin/assets/en/7.webp", "Looks"],
+        "8": ["/lockin/assets/en/8.webp", "Layout editor"],
+        "9": ["/lockin/assets/en/9.webp", "Backgrounds"],
+        "10": ["/lockin/assets/en/10.webp", "Tasks"],
+        "11": ["/lockin/assets/en/11.webp", "Pinned note"],
+        "12": ["/lockin/assets/en/12.webp", "Habits"],
+        "13": ["/lockin/assets/en/13.webp", "Countdowns"],
+        "14": ["/lockin/assets/en/14.webp", "Focus timer"],
+        "15": ["/lockin/assets/en/15.webp", "Settings"],
+        "16": ["/lockin/assets/en/16.webp", "Study cards"],
+        "17": ["/lockin/assets/en/17.webp", "Apply wallpaper"],
+        "18": ["/lockin/assets/en/18.webp", "Event privacy"],
+        "19": ["/lockin/assets/en/19.webp", "Lock screen shortcuts"],
+        "20": ["/lockin/assets/en/20.webp", "Live preview"],
+        "21": ["/lockin/assets/en/21.webp", "First task"],
+        "22": ["/lockin/assets/en/22.webp", "Student pack"],
+        "23": ["/lockin/assets/en/23.webp", "Home controls"],
+        "24": ["/lockin/assets/en/24.webp", "Content"],
+        "25": ["/lockin/assets/en/25.webp", "Age choices"],
+        "26": ["/lockin/assets/en/26.webp", "Language"],
+        "focus-linked": ["/lockin/assets/focus-linked.webp", "Linked session"],
+        "focus-paused": ["/lockin/assets/focus-paused.webp", "Paused"],
+        "focus-finished": ["/lockin/assets/focus-finished.webp", "Focus summary"],
+        "break-running": ["/lockin/assets/break-running.webp", "Pomodoro break"],
+        "break-summary": ["/lockin/assets/break-summary.webp", "Break summary"],
+        "controlEs": ["/lockin/assets/controlEs.webp", "Notification controls"],
+        "habitDoneEs": ["/lockin/assets/habitDoneEs.webp", "Completed habit"],
+        "week": ["/lockin/assets/en/week.webp", "Week + agenda"],
+        "month": ["/lockin/assets/en/month.webp", "Month"],
+        "next": ["/lockin/assets/en/next.webp", "Next up"],
+        "student": ["/lockin/assets/en/student.webp", "Student"],
+        "agenda": ["/lockin/assets/en/agenda.webp", "Day agenda"],
+        "focus": ["/lockin/assets/en/focus.webp", "Focus"],
+        "widget-agenda": ["/lockin/assets/widget-agenda.webp", "Quick agenda"],
+        "widget-habits": ["/lockin/assets/widget-habits.webp", "Habits"],
+        "widget-hub": ["/lockin/assets/widget-hub.webp", "At a glance · Compatible devices"],
+        "widget-study": ["/lockin/assets/widget-study.webp", "Study cards"]
+      }
+    </script>
+    <script src="/lockin/lockin.js" defer></script>
+  </head>
+  <body class="front">
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/lockin/"
+          ><img width="40" height="40" src="/lockin/icon.png" alt="" />LockIn</a
+        >
+        <nav id="links">
+          <a href="/lockin/#features">Features</a><a href="/lockin/#layouts">Layouts</a
+          ><a href="/lockin/gallery/">Screenshots</a><a href="/lockin/art/">Wallpapers</a
+          ><a href="/lockin/support/">Support</a>
+        </nav>
+        <div class="end">
+          <details class="languages">
+            <summary>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="9.4" />
+                <ellipse cx="12" cy="12" rx="4.4" ry="9.4" />
+                <path d="M3 9h18M3 15h18" /></svg
+              >English<svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <div>
+              <a class="lang" lang="en" href="/lockin/" hreflang="en" aria-current="true">English</a
+              ><a class="lang" lang="es" href="/lockin/es/" hreflang="es">Español</a
+              ><a class="lang" lang="zh" href="/lockin/zh/" hreflang="zh">简体中文</a>
+            </div>
+          </details>
+          <a href="/lockin/#features" class="pill small">Get started</a>
+          <button id="hamburger" aria-label="Menu" aria-controls="links" aria-expanded="false">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="lead">
+            <div class="badge">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  fill="currentColor"
+                  stroke="none"
+                  fill-rule="evenodd"
+                  d="M1 18a11 11 0 0 1 22 0z M6.8 13a1 1 0 1 0 .01 0m10.3 0a1 1 0 1 0 .01 0"
+                />
+                <path d="m4.7 4 3 5m11.6-5-3 5" /></svg
+              >Android app · In testing
+            </div>
+            <h1>Your day,<br /><span>at a glance.</span></h1>
+            <p>
+              See your calendar, tasks and habits on your Android lock screen. Know what’s next
+              without unlocking your phone.
+            </p>
+            <div class="ctas">
+              <a href="#features" class="pill"
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" /></svg
+                >Explore features</a
+              ><a class="pill outline" href="/lockin/gallery/"
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2.5" y="3.5" width="19" height="17" rx="3" />
+                  <path d="m3 17 6-6 5 5 3-3 4 4" />
+                  <circle cx="16.5" cy="8.5" r="1.5" /></svg
+                >View screenshots</a
+              >
+            </div>
+          </div>
+          <div class="show" data-set>
+            <div class="phones">
+              <button class="shot device left" data-zoom="focus" aria-label="Enlarge · Focus">
+                <img
+                  src="/lockin/assets/en/focus.webp"
+                  alt="Focus"
+                  decoding="async"
+                  fetchpriority="high"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i></button
+              ><button class="shot device right" data-zoom="month" aria-label="Enlarge · Month">
+                <img
+                  src="/lockin/assets/en/month.webp"
+                  alt="Month"
+                  decoding="async"
+                  fetchpriority="high"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i></button
+              ><button
+                class="shot device center"
+                data-zoom="week"
+                aria-label="Enlarge · Week + agenda"
+              >
+                <img
+                  src="/lockin/assets/en/week.webp"
+                  alt="Week + agenda"
+                  decoding="async"
+                  fetchpriority="high"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i>
+              </button>
+            </div>
+            <div class="carousel" aria-label="Layouts">
+              <button aria-label="Previous" class="round" data-slide="-1">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m15 5-7 7 7 7" />
+                </svg>
+              </button>
+              <div>
+                <strong aria-live="polite">Week + agenda</strong>
+                <div class="dots">
+                  <button aria-label="Week + agenda" data-at="0" aria-pressed="true"></button
+                  ><button aria-label="Month" data-at="1" aria-pressed="false"></button
+                  ><button aria-label="Next up" data-at="2" aria-pressed="false"></button
+                  ><button aria-label="Student" data-at="3" aria-pressed="false"></button
+                  ><button aria-label="Day agenda" data-at="4" aria-pressed="false"></button
+                  ><button aria-label="Focus" data-at="5" aria-pressed="false"></button>
+                </div>
+              </div>
+              <button aria-label="Next" class="round" data-slide="1">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m9 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="trust wrap">
+          <div>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m12 2-8 3v6c0 5 4 9 8 11 4-2 8-6 8-11V5z" />
+              <path d="m8 12 2.5 2.5L16 9" /></svg
+            >No LockIn account
+          </div>
+          <div>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="5" width="18" height="16" rx="3" />
+              <path d="M3 10h18M8 3v4m8-4v4m-7 8 2 2 4-4" /></svg
+            >Read-only calendars
+          </div>
+          <div>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M5.5 5.5 18.5 18.5" /></svg
+            >No ads
+          </div>
+          <div>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="6" y="2" width="12" height="20" rx="3" />
+              <path d="M11 18.5h2" /></svg
+            >Android 8.0 and up
+          </div>
+        </div>
+      </section>
+      <section id="features" class="wrap section">
+        <div class="kicker">Features</div>
+        <h2>From first launch to daily use.</h2>
+        <p class="intro">Pick a topic and open a step to see it in the app.</p>
+        <div class="tabs">
+          <button data-topic="start" aria-pressed="true">Getting started</button
+          ><button data-topic="calendars" aria-pressed="false">Calendars</button
+          ><button data-topic="design" aria-pressed="false">Design</button
+          ><button data-topic="planner" aria-pressed="false">Planner</button
+          ><button data-topic="focus" aria-pressed="false">Focus & study</button
+          ><button data-topic="privacy" aria-pressed="false">Privacy & controls</button>
+        </div>
+        <div class="chapter" data-chapter="start">
+          <div class="stage" data-set>
+            <button class="shot device" data-zoom="26" aria-label="Enlarge · Language">
+              <img
+                src="/lockin/assets/en/26.webp"
+                alt="Language"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+          </div>
+          <div class="steps">
+            <details data-img="26" open>
+              <summary><span>01</span>Choose your language</summary>
+              <p>
+                Choose English, Spanish or Simplified Chinese. You can change it later from Home
+                under Settings & language.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="26" aria-label="Enlarge · Language">
+                  <img
+                    src="/lockin/assets/en/26.webp"
+                    alt="Language"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="25">
+              <summary><span>02</span>Decide how to connect</summary>
+              <p>
+                LockIn keeps your age group on this phone. If you’re under 18 or prefer not to
+                answer, you can still use local features. Online connections and timetable
+                recognition from images stay off.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="25" aria-label="Enlarge · Age choices">
+                  <img
+                    src="/lockin/assets/en/25.webp"
+                    alt="Age choices"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="1">
+              <summary><span>03</span>Try a sample week</summary>
+              <p>
+                Swipe through the looks. Start with the example plans to see how a busy Tuesday
+                fits, or use a photo as your starting point. You don’t need a LockIn account.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="1" aria-label="Enlarge · Welcome">
+                  <img
+                    src="/lockin/assets/en/1.webp"
+                    alt="Welcome"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="5">
+              <summary><span>04</span>Choose what appears</summary>
+              <p>
+                Open Calendars and enable only the calendars you want to see. For a first check,
+                pick one with an event this week. Check the day, time and room in the preview.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="5" aria-label="Enlarge · Calendar selection">
+                  <img
+                    src="/lockin/assets/en/5.webp"
+                    alt="Calendar selection"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="17">
+              <summary><span>05</span>Apply to the lock screen</summary>
+              <p>
+                Review the event details, then tap Apply wallpaper. Choose Lock screen only in the
+                Android picker if available. Lock your phone and check the result below the real
+                system clock.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="17" aria-label="Enlarge · Apply wallpaper">
+                  <img
+                    src="/lockin/assets/en/17.webp"
+                    alt="Apply wallpaper"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="chapter" data-chapter="calendars" hidden>
+          <div class="stage" data-set>
+            <button class="shot device" data-zoom="6" aria-label="Enlarge · Calendar connections">
+              <img
+                src="/lockin/assets/en/6.webp"
+                alt="Calendar connections"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+          </div>
+          <div class="steps">
+            <details data-img="6" open>
+              <summary><span>01</span>Combine your calendars</summary>
+              <p>
+                In Calendars, add a connection. Choose this phone, Google Calendar, Microsoft /
+                Outlook or a timetable. Each connection is optional. LockIn reads your events
+                without changing the originals.
+              </p>
+              <div class="inline">
+                <button
+                  class="shot device"
+                  data-zoom="6"
+                  aria-label="Enlarge · Calendar connections"
+                >
+                  <img
+                    src="/lockin/assets/en/6.webp"
+                    alt="Calendar connections"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="5">
+              <summary><span>02</span>Connect Google or Outlook</summary>
+              <p>
+                Tap Connect, choose an account and approve read access with the provider. Complete
+                Authenticator if prompted. Turn on individual calendars and tap refresh. A school or
+                employer may require administrator approval.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="5" aria-label="Enlarge · Calendar selection">
+                  <img
+                    src="/lockin/assets/en/5.webp"
+                    alt="Calendar selection"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="6">
+              <summary><span>03</span>Import a timetable</summary>
+              <p>
+                Choose Import, then open an .ics file or subscribe with a direct HTTPS or webcal
+                link. Refresh manually or every 6, 12 or 24 hours. For a timetable image, check the
+                recognized days, rooms and times before saving. Only one imported timetable is
+                active at a time.
+              </p>
+              <div class="inline">
+                <button
+                  class="shot device"
+                  data-zoom="6"
+                  aria-label="Enlarge · Calendar connections"
+                >
+                  <img
+                    src="/lockin/assets/en/6.webp"
+                    alt="Calendar connections"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="4">
+              <summary><span>04</span>Read the week at a glance</summary>
+              <p>
+                Home shows the current preview. Give long subjects short names, choose colors and
+                hide weekends for a five-day timetable. Use the agenda under the grid when multiple
+                events compete for space.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="4" aria-label="Enlarge · Home">
+                  <img
+                    src="/lockin/assets/en/4.webp"
+                    alt="Home"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="chapter" data-chapter="design" hidden>
+          <div class="stage" data-set>
+            <button class="shot device" data-zoom="7" aria-label="Enlarge · Looks">
+              <img src="/lockin/assets/en/7.webp" alt="Looks" decoding="async" loading="lazy" /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+          </div>
+          <div class="steps">
+            <details data-img="7" open>
+              <summary><span>01</span>Find a look</summary>
+              <p>
+                Open Design to browse ready-made combinations of layouts and backgrounds. Preview a
+                look before applying it or choose Surprise me to try a different combination.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="7" aria-label="Enlarge · Looks">
+                  <img
+                    src="/lockin/assets/en/7.webp"
+                    alt="Looks"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="3">
+              <summary><span>02</span>Use a personal photo</summary>
+              <p>
+                Choose Photo on Home. Pick one image with Android’s photo picker and adjust the
+                crop. The preview shows how much of your photo is visible around the calendar.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="3" aria-label="Enlarge · Photo preview">
+                  <img
+                    src="/lockin/assets/en/3.webp"
+                    alt="Photo preview"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="9">
+              <summary><span>03</span>Protect contrast</summary>
+              <p>
+                In Background, try automatic contrast first. It adapts the text, backing and shadows
+                to the image. Compare light and dark text before saving. Some artwork needs an
+                initial download.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="9" aria-label="Enlarge · Backgrounds">
+                  <img
+                    src="/lockin/assets/en/9.webp"
+                    alt="Backgrounds"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="8">
+              <summary><span>04</span>Leave room for the clock</summary>
+              <p>
+                Open Edit current look and choose Adjust position. Drag the blocks clear of the
+                clock and notifications, then save their position. The editor clock is a guide.
+                Android draws the real one.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="8" aria-label="Enlarge · Layout editor">
+                  <img
+                    src="/lockin/assets/en/8.webp"
+                    alt="Layout editor"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="24">
+              <summary><span>05</span>Arrange your modules</summary>
+              <p>
+                Open Content. Turn the calendar off for a modules-only layout or add tasks, habits,
+                deadlines, study cards and a timer. Show month or year progress and drag items into
+                your preferred order.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="24" aria-label="Enlarge · Content">
+                  <img
+                    src="/lockin/assets/en/24.webp"
+                    alt="Content"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="8">
+              <summary><span>06</span>Save and schedule a setup</summary>
+              <p>
+                Save a setup for class and another for weekends. Schedule them by day and time.
+                Share a .lockcal file to pass along the name and visual settings without sending
+                your photos, events or planner entries.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="8" aria-label="Enlarge · Layout editor">
+                  <img
+                    src="/lockin/assets/en/8.webp"
+                    alt="Layout editor"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="chapter" data-chapter="planner" hidden>
+          <div class="stage" data-set>
+            <button class="shot device" data-zoom="10" aria-label="Enlarge · Tasks">
+              <img src="/lockin/assets/en/10.webp" alt="Tasks" decoding="async" loading="lazy" /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+          </div>
+          <div class="steps">
+            <details data-img="10" open>
+              <summary><span>01</span>Keep tasks in sight</summary>
+              <p>
+                Add a one-off or recurring task. Enable Tasks on the wallpaper and pin what matters
+                today. Completed tasks leave the pending list.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="10" aria-label="Enlarge · Tasks">
+                  <img
+                    src="/lockin/assets/en/10.webp"
+                    alt="Tasks"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="22">
+              <summary><span>02</span>Start with a student pack</summary>
+              <p>
+                If the task list is empty, explore the student pack. Use it as a starting point for
+                a revision plan, then adapt the tasks to your subjects.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="22" aria-label="Enlarge · Student pack">
+                  <img
+                    src="/lockin/assets/en/22.webp"
+                    alt="Student pack"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="11">
+              <summary><span>03</span>Pin a note</summary>
+              <p>
+                Open Pinned note under Tasks. Write a short reminder, such as a library room, and
+                check its visibility before showing it on the lock screen.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="11" aria-label="Enlarge · Pinned note">
+                  <img
+                    src="/lockin/assets/en/11.webp"
+                    alt="Pinned note"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="12">
+              <summary><span>04</span>Build a habit</summary>
+              <p>
+                Add a habit, check it off for today and look back at your streak and the last 12
+                weeks. Tap again to undo an accidental check.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="12" aria-label="Enlarge · Habits">
+                  <img
+                    src="/lockin/assets/en/12.webp"
+                    alt="Habits"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="13">
+              <summary><span>05</span>Count down to a deadline</summary>
+              <p>
+                Pick an event or enter a date. A countdown stores a local copy of the date and
+                title. Pick a bar or dots to see how far away an exam or trip is.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="13" aria-label="Enlarge · Countdowns">
+                  <img
+                    src="/lockin/assets/en/13.webp"
+                    alt="Countdowns"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="20">
+              <summary><span>06</span>Check your live preview</summary>
+              <p>
+                Tap the eye in Planner to see your changes in context. If a section is missing,
+                enable it in Design. Hiding a section keeps its entries.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="20" aria-label="Enlarge · Live preview">
+                  <img
+                    src="/lockin/assets/en/20.webp"
+                    alt="Live preview"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="chapter" data-chapter="focus" hidden>
+          <div class="stage" data-set>
+            <button class="shot device" data-zoom="14" aria-label="Enlarge · Focus timer">
+              <img
+                src="/lockin/assets/en/14.webp"
+                alt="Focus timer"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+          </div>
+          <div class="steps">
+            <details data-img="14" open>
+              <summary><span>01</span>Set a focus timer</summary>
+              <p>
+                In Planner, choose Focus Timer. Set 1–180 minutes and optionally link a task. Start
+                a 25-minute study block, for example, and put the phone down.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="14" aria-label="Enlarge · Focus timer">
+                  <img
+                    src="/lockin/assets/en/14.webp"
+                    alt="Focus timer"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="focus-linked">
+              <summary><span>02</span>Follow a linked task</summary>
+              <p>
+                The session keeps the task in view. Pause and resume from the timer or its Android
+                notification. Stop early if your plan changes.
+              </p>
+              <div class="inline">
+                <button
+                  class="shot device"
+                  data-zoom="focus-linked"
+                  aria-label="Enlarge · Linked session"
+                >
+                  <img
+                    src="/lockin/assets/focus-linked.webp"
+                    alt="Linked session"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="break-running">
+              <summary><span>03</span>Take a Pomodoro break</summary>
+              <p>
+                When the session ends, choose a five-minute break. The summary distinguishes focus
+                time from breaks. Start the next interval when you’re ready.
+              </p>
+              <div class="inline">
+                <button
+                  class="shot device"
+                  data-zoom="break-running"
+                  aria-label="Enlarge · Pomodoro break"
+                >
+                  <img
+                    src="/lockin/assets/break-running.webp"
+                    alt="Pomodoro break"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="16">
+              <summary><span>04</span>Review study cards</summary>
+              <p>
+                Try the sample cards in Settings → Labs. Import a .tsv or .txt deck with Chinese
+                characters, pinyin and Spanish, or link an AnkiDroid deck. A review in LockIn does
+                not change your Anki schedule.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="16" aria-label="Enlarge · Study cards">
+                  <img
+                    src="/lockin/assets/en/16.webp"
+                    alt="Study cards"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="chapter" data-chapter="privacy" hidden>
+          <div class="stage" data-set>
+            <button class="shot device" data-zoom="18" aria-label="Enlarge · Event privacy">
+              <img
+                src="/lockin/assets/en/18.webp"
+                alt="Event privacy"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+          </div>
+          <div class="steps">
+            <details data-img="18" open>
+              <summary><span>01</span>Decide what others can see</summary>
+              <p>
+                Choose full details, hide names and places, or show busy times only. Private and
+                confidential events stay protected. Add Discreet mode to Android Quick Settings to
+                hide sensitive details quickly.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="18" aria-label="Enlarge · Event privacy">
+                  <img
+                    src="/lockin/assets/en/18.webp"
+                    alt="Event privacy"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="19">
+              <summary><span>02</span>Check off items before unlocking</summary>
+              <p>
+                Show and pin items in Planner, then allow wallpaper taps. In full detail, tap a task
+                to finish it or a habit to toggle it on supported phones. Anyone holding the device
+                can use enabled controls. Unlock to type.
+              </p>
+              <div class="inline">
+                <button
+                  class="shot device"
+                  data-zoom="19"
+                  aria-label="Enlarge · Lock screen shortcuts"
+                >
+                  <img
+                    src="/lockin/assets/en/19.webp"
+                    alt="Lock screen shortcuts"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="controlEs">
+              <summary><span>03</span>Use notification controls</summary>
+              <p>
+                If Android intercepts taps, open the info icon in Planner. Enable notification
+                controls and allow lock-screen notifications. The task button has its own switch.
+                Discreet mode hides these shortcuts.
+              </p>
+              <div class="inline">
+                <button
+                  class="shot device"
+                  data-zoom="controlEs"
+                  aria-label="Enlarge · Notification controls"
+                >
+                  <img
+                    src="/lockin/assets/controlEs.webp"
+                    alt="Notification controls"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="15">
+              <summary><span>04</span>Adjust the reading experience</summary>
+              <p>
+                In Settings, choose 12- or 24-hour time, the first day of the week and reduced
+                motion. Try a weekday-only layout or use short event names to keep a dense week
+                readable.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="15" aria-label="Enlarge · Settings">
+                  <img
+                    src="/lockin/assets/en/15.webp"
+                    alt="Settings"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+          </div>
+        </div>
+        <p class="caption">
+          Real Android captures with sample data. Some examples use another language.
+        </p>
+      </section>
+      <section id="layouts">
+        <div class="wrap section">
+          <div class="kicker">Layouts</div>
+          <h2>A layout for every kind of day.</h2>
+          <p class="intro">
+            Compare six real Android lock screens. Pick a view, then tap the screen to look closer.
+          </p>
+          <div class="tabs">
+            <button data-layout="week" aria-pressed="true">Week + agenda</button
+            ><button data-layout="month" aria-pressed="false">Month</button
+            ><button data-layout="next" aria-pressed="false">Next up</button
+            ><button data-layout="student" aria-pressed="false">Student</button
+            ><button data-layout="agenda" aria-pressed="false">Day agenda</button
+            ><button data-layout="focus" aria-pressed="false">Focus</button>
+          </div>
+          <div class="modes" data-set>
+            <div class="mode" data-mode="week">
+              <button class="shot device" data-zoom="week" aria-label="Enlarge · Week + agenda">
+                <img
+                  src="/lockin/assets/en/week.webp"
+                  alt="Week + agenda"
+                  decoding="async"
+                  loading="lazy"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i>
+              </button>
+              <div>
+                <span>Week + agenda</span>
+                <h3>Plan a busy week</h3>
+                <p>
+                  Scan the week across the grid, then read today’s times and rooms below. Use the
+                  standard weekly grid on its own if that’s all you need.
+                </p>
+                <a href="/lockin/gallery/" class="pill outline"
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="2.5" y="3.5" width="19" height="17" rx="3" />
+                    <path d="m3 17 6-6 5 5 3-3 4 4" />
+                    <circle cx="16.5" cy="8.5" r="1.5" /></svg
+                  >View screenshots</a
+                >
+              </div>
+            </div>
+            <div class="mode" data-mode="month" hidden>
+              <button class="shot device" data-zoom="month" aria-label="Enlarge · Month">
+                <img
+                  src="/lockin/assets/en/month.webp"
+                  alt="Month"
+                  decoding="async"
+                  loading="lazy"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i>
+              </button>
+              <div>
+                <span>Month</span>
+                <h3>Look further ahead</h3>
+                <p>
+                  See where today falls in the month and check the appointments below. Useful for
+                  counting the weeks before an exam, a deadline or a trip.
+                </p>
+                <a href="/lockin/gallery/" class="pill outline"
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="2.5" y="3.5" width="19" height="17" rx="3" />
+                    <path d="m3 17 6-6 5 5 3-3 4 4" />
+                    <circle cx="16.5" cy="8.5" r="1.5" /></svg
+                  >View screenshots</a
+                >
+              </div>
+            </div>
+            <div class="mode" data-mode="next" hidden>
+              <button class="shot device" data-zoom="next" aria-label="Enlarge · Next up">
+                <img
+                  src="/lockin/assets/en/next.webp"
+                  alt="Next up"
+                  decoding="async"
+                  loading="lazy"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i>
+              </button>
+              <div>
+                <span>Next up</span>
+                <h3>See what comes next</h3>
+                <p>
+                  Choose Next up in the student layout. Between classes, the next subject, start
+                  time and room take priority. The remaining lessons stay underneath.
+                </p>
+                <a href="/lockin/gallery/" class="pill outline"
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="2.5" y="3.5" width="19" height="17" rx="3" />
+                    <path d="m3 17 6-6 5 5 3-3 4 4" />
+                    <circle cx="16.5" cy="8.5" r="1.5" /></svg
+                  >View screenshots</a
+                >
+              </div>
+            </div>
+            <div class="mode" data-mode="student" hidden>
+              <button class="shot device" data-zoom="student" aria-label="Enlarge · Student">
+                <img
+                  src="/lockin/assets/en/student.webp"
+                  alt="Student"
+                  decoding="async"
+                  loading="lazy"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i>
+              </button>
+              <div>
+                <span>Student</span>
+                <h3>Find the right room</h3>
+                <p>
+                  Check today’s classes and the next few days together. The highlighted day and room
+                  labels help you get from one class to the next.
+                </p>
+                <a href="/lockin/gallery/" class="pill outline"
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="2.5" y="3.5" width="19" height="17" rx="3" />
+                    <path d="m3 17 6-6 5 5 3-3 4 4" />
+                    <circle cx="16.5" cy="8.5" r="1.5" /></svg
+                  >View screenshots</a
+                >
+              </div>
+            </div>
+            <div class="mode" data-mode="agenda" hidden>
+              <button class="shot device" data-zoom="agenda" aria-label="Enlarge · Day agenda">
+                <img
+                  src="/lockin/assets/en/agenda.webp"
+                  alt="Day agenda"
+                  decoding="async"
+                  loading="lazy"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i>
+              </button>
+              <div>
+                <span>Day agenda</span>
+                <h3>Make room for detail</h3>
+                <p>
+                  Pair a compact week with a larger agenda. When several commitments fall on one
+                  day, the list makes individual times easier to read.
+                </p>
+                <a href="/lockin/gallery/" class="pill outline"
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="2.5" y="3.5" width="19" height="17" rx="3" />
+                    <path d="m3 17 6-6 5 5 3-3 4 4" />
+                    <circle cx="16.5" cy="8.5" r="1.5" /></svg
+                  >View screenshots</a
+                >
+              </div>
+            </div>
+            <div class="mode" data-mode="focus" hidden>
+              <button class="shot device" data-zoom="focus" aria-label="Enlarge · Focus">
+                <img
+                  src="/lockin/assets/en/focus.webp"
+                  alt="Focus"
+                  decoding="async"
+                  loading="lazy"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i>
+              </button>
+              <div>
+                <span>Focus</span>
+                <h3>Keep today simple</h3>
+                <p>
+                  Give the current or upcoming event more space. Check its start and end times
+                  without reading a full timetable. This layout works independently of the focus
+                  timer.
+                </p>
+                <a href="/lockin/gallery/" class="pill outline"
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="2.5" y="3.5" width="19" height="17" rx="3" />
+                    <path d="m3 17 6-6 5 5 3-3 4 4" />
+                    <circle cx="16.5" cy="8.5" r="1.5" /></svg
+                  >View screenshots</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="artpromo wrap section">
+        <div class="artline">
+          <img loading="lazy" alt="" src="/lockin/assets/art/thumb_calm_golden_gorge.webp" /><img
+            loading="lazy"
+            alt=""
+            src="/lockin/assets/art/thumb_bold_indigo_carp.webp"
+          /><img
+            loading="lazy"
+            alt=""
+            src="/lockin/assets/art/thumb_seasonal_cherry_at_night.webp"
+          /><img
+            loading="lazy"
+            alt=""
+            src="/lockin/assets/art/thumb_seasonal_summer_dahlia.webp"
+          /><img loading="lazy" alt="" src="/lockin/assets/art/thumb_calm_moonlit_bay.webp" /><img
+            loading="lazy"
+            alt=""
+            src="/lockin/assets/art/thumb_study_fern_negative.webp"
+          />
+        </div>
+        <div>
+          <div class="kicker">Wallpapers</div>
+          <h2>39 backgrounds. Or your own photo.</h2>
+          <p class="intro">
+            Browse the same thumbnails you’ll find in LockIn. Combine one with your calendar or use
+            a photo from your phone. Some collections need a download before the first use.
+          </p>
+          <a class="pill" href="/lockin/art/">All wallpapers & credits</a>
+        </div>
+      </section>
+      <section class="widgets">
+        <div class="wrap section">
+          <div class="kicker">Widgets</div>
+          <h2>A glance from Home, too.</h2>
+          <p class="intro">
+            Long-press a blank area of your Android Home screen, choose Widgets, then LockIn. Drag a
+            widget into place and resize it. Options depend on Android and your launcher.
+          </p>
+          <div data-set class="wgrid">
+            <figure>
+              <button
+                class="shot tile"
+                data-zoom="widget-agenda"
+                aria-label="Enlarge · Quick agenda"
+              >
+                <img
+                  src="/lockin/assets/widget-agenda.webp"
+                  alt="Quick agenda"
+                  decoding="async"
+                  loading="lazy"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i>
+              </button>
+              <figcaption>Quick agenda</figcaption>
+            </figure>
+            <figure>
+              <button class="shot tile" data-zoom="widget-habits" aria-label="Enlarge · Habits">
+                <img
+                  src="/lockin/assets/widget-habits.webp"
+                  alt="Habits"
+                  decoding="async"
+                  loading="lazy"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i>
+              </button>
+              <figcaption>Habits</figcaption>
+            </figure>
+            <figure>
+              <button
+                class="shot tile"
+                data-zoom="widget-hub"
+                aria-label="Enlarge · At a glance · Compatible devices"
+              >
+                <img
+                  src="/lockin/assets/widget-hub.webp"
+                  alt="At a glance · Compatible devices"
+                  decoding="async"
+                  loading="lazy"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i>
+              </button>
+              <figcaption>At a glance · Compatible devices</figcaption>
+            </figure>
+            <figure>
+              <button class="shot tile" data-zoom="widget-study" aria-label="Enlarge · Study cards">
+                <img
+                  src="/lockin/assets/widget-study.webp"
+                  alt="Study cards"
+                  decoding="async"
+                  loading="lazy"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i>
+              </button>
+              <figcaption>Study cards</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="wrap section qa">
+        <div>
+          <div class="kicker">Support</div>
+          <h2>Questions about LockIn</h2>
+          <a class="morelink" href="/lockin/support/">Contact & privacy requests</a>
+        </div>
+        <div class="questions">
+          <details>
+            <summary>Where can I download LockIn?</summary>
+            <p>
+              LockIn is in private testing on Android 8.0 or later. Access requires an invitation.
+              This site is open to everyone and does not distribute an APK.
+            </p>
+          </details>
+          <details>
+            <summary>Will it work on my lock screen?</summary>
+            <p>
+              Android and your phone manufacturer decide where a live wallpaper can appear. We
+              recommend lock screen only. When Android shares the surface with Home, LockIn shows
+              only the date by default. Enabling details there can also reveal them on Home.
+            </p>
+          </details>
+          <details>
+            <summary>Why is my calendar empty?</summary>
+            <p>
+              Check the selected calendars and the current week. For phone calendars, review
+              Android’s calendar permission. For Google or Outlook, finish sign-in, choose the
+              calendar containing the event and refresh. For subscriptions, check the direct feed
+              link.
+            </p>
+          </details>
+          <details>
+            <summary>What if the clock covers my schedule?</summary>
+            <p>
+              In Design, adjust the position and move the calendar lower. Check the result with the
+              screen locked. If your phone supports it, you can also choose a smaller clock in
+              Android settings.
+            </p>
+          </details>
+          <details>
+            <summary>Who can see my information?</summary>
+            <p>
+              Anyone looking at the phone may see visible details, including on widgets. Hide
+              sensitive text or show busy times only. LockIn has no calendar server. Optional
+              providers communicate directly with the phone. See the privacy policy for SDKs and
+              local storage.
+            </p>
+          </details>
+          <details>
+            <summary>Can I use it offline?</summary>
+            <p>
+              Local planner tools and imported files work offline. Online calendars need a
+              connection for new events. A recent, protected view may remain available temporarily.
+              Download optional backgrounds before going offline.
+            </p>
+          </details>
+          <details>
+            <summary>How do I remove my data?</summary>
+            <p>
+              Remove individual items, disconnect a provider or reset local data in Settings. The
+              original calendar, photos and AnkiDroid notes remain with their providers. Revoke
+              provider access separately. Keep any exported planner backup private and remove copies
+              you no longer need.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="/lockin/"
+          ><img width="40" height="40" src="/lockin/icon.png" alt="" />LockIn</a
+        ><span>Android test version</span>
+        <nav>
+          <a href="/lockin/#features">Features</a><a href="/lockin/#layouts">Layouts</a
+          ><a href="/lockin/gallery/">Screenshots</a><a href="/lockin/art/">Wallpapers</a
+          ><a href="/lockin/support/">Support</a><a href="/lockin/privacy/">Privacy policy</a>
+        </nav>
+      </div>
+    </footer>
+    <dialog aria-label="Screenshots">
+      <div class="viewer">
+        <button aria-label="Close" class="close round">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m5 5 14 14M5 19 19 5" />
+          </svg>
+        </button>
+        <button aria-label="Previous" class="prev round">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m15 5-7 7 7 7" />
+          </svg>
+        </button>
+        <figure>
+          <img alt="" />
+          <figcaption></figcaption>
+        </figure>
+        <button aria-label="Next" class="next round">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m9 5 7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>

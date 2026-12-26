@@ -1,0 +1,160 @@
+"use strict";
+const $ = (s, p = document) => p.querySelector(s),
+  all = (s, p = document) => [...p.querySelectorAll(s)];
+const menu = $("#hamburger"),
+  nav = $("#links"),
+  langs = $(".languages"),
+  dlg = $("dialog"),
+  viewer = $(".viewer");
+function menuState(open) {
+  menu.setAttribute("aria-expanded", open);
+  nav.classList.toggle("open", open);
+}
+menu.onclick = () => menuState(!nav.classList.contains("open"));
+document.addEventListener("click", (e) => {
+  if (!langs.contains(e.target)) langs.open = false;
+  if (!menu.contains(e.target)) menuState(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    langs.open = false;
+    menuState(false);
+  }
+});
+all(".lang").forEach(
+  (a) =>
+    (a.onclick = () => {
+      a.hash = location.hash;
+    })
+);
+const labels = JSON.parse($("#screen-map").textContent);
+const keys = all(".tabs [data-layout]").map((el) => el.dataset.layout);
+const zoomLabel = $("[data-zoom]")?.getAttribute("aria-label").split(" · ")[0];
+function setShot(el, k) {
+  el.dataset.zoom = k;
+  const [src, alt] = labels[k],
+    image = $("img", el);
+  image.src = src;
+  image.alt = alt;
+  el.setAttribute("aria-label", zoomLabel + " · " + alt);
+}
+let current = 0;
+function cycle(index) {
+  current = (index + keys.length) % keys.length;
+  for (const [n, cls] of [
+    [0, "center"],
+    [-1, "left"],
+    [1, "right"]
+  ]) {
+    const key = keys[(current + n + keys.length) % keys.length];
+    setShot($(".phones ." + cls), key);
+  }
+  $(".carousel strong").textContent = labels[keys[current]][1];
+  all("[data-at]").forEach((el, n) => el.setAttribute("aria-pressed", current === n));
+}
+function swipe(el, move) {
+  if (!el) return;
+  let start;
+  el.addEventListener("touchstart", (e) => (start = e.touches.length === 1 ? e.touches[0] : null), {
+    passive: true
+  });
+  el.addEventListener(
+    "touchend",
+    (e) => {
+      if (!start || viewer.classList.contains("large")) return;
+      const dx = e.changedTouches[0].clientX - start.clientX,
+        dy = e.changedTouches[0].clientY - start.clientY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) move(dx < 0 ? 1 : -1);
+      start = null;
+    },
+    { passive: true }
+  );
+}
+if (keys.length) {
+  all("[data-slide]").forEach(
+    (el) => (el.onclick = () => cycle(current + Number(el.dataset.slide)))
+  );
+  all("[data-at]").forEach((el) => (el.onclick = () => cycle(Number(el.dataset.at))));
+  swipe($(".phones"), (d) => cycle(current + d));
+  $(".show").onkeydown = (e) => {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      cycle(current + (e.key === "ArrowLeft" ? -1 : 1));
+    }
+  };
+}
+function select(el) {
+  const tab = el.parentElement;
+  all("button", tab).forEach((b) => b.setAttribute("aria-pressed", b === el));
+  const { topic, layout, filter, collection } = el.dataset;
+  if (topic) all("[data-chapter]").forEach((c) => (c.hidden = c.dataset.chapter !== topic));
+  if (layout) all("[data-mode]").forEach((c) => (c.hidden = c.dataset.mode !== layout));
+  if (filter || collection)
+    all("[data-group]").forEach(
+      (c) => (c.hidden = collection !== "0" && c.dataset.group !== (filter || collection))
+    );
+}
+all(".tabs button").forEach((el) => (el.onclick = () => select(el)));
+const firstStep = $('[data-topic="start"]');
+if (firstStep)
+  $("header .pill.small").onclick = () => {
+    select(firstStep);
+    const first = $(".chapter details");
+    first.open = true;
+    setShot($(".chapter .stage .shot"), first.dataset.img);
+  };
+all(".chapter").forEach((c) => {
+  const steps = all(".steps details", c);
+  steps.forEach((s) =>
+    s.addEventListener("toggle", () => {
+      if (!s.open) return;
+      if (!matchMedia("(max-width:760px)").matches)
+        steps.forEach((item) => {
+          if (item !== s) item.open = false;
+        });
+      setShot($(".stage .shot", c), s.dataset.img);
+    })
+  );
+});
+let playlist = [],
+  pos = 0;
+function view(n) {
+  pos = (n + playlist.length) % playlist.length;
+  const [src, alt] = labels[playlist[pos]];
+  viewer.classList.remove("large");
+  viewer.scrollTop = 0;
+  const im = $("img", viewer);
+  im.src = src;
+  im.alt = alt;
+  $("figcaption", viewer).textContent = alt + "  ·  " + (pos + 1) + " / " + playlist.length;
+}
+all(".shot").forEach(
+  (btn) =>
+    (btn.onclick = () => {
+      if (btn.classList.contains("left")) return cycle(current - 1);
+      if (btn.classList.contains("right")) return cycle(current + 1);
+      const group = btn.closest("[data-set]"),
+        chapter = btn.closest(".chapter");
+      playlist = chapter
+        ? [...new Set(all("[data-img]", chapter).map((s) => s.dataset.img))]
+        : btn.closest(".phones")
+          ? keys
+          : all(".shot", group).map((b) => b.dataset.zoom);
+      view(playlist.indexOf(btn.dataset.zoom));
+      dlg.showModal();
+    })
+);
+$(".close", dlg).onclick = () => dlg.close();
+$(".prev", dlg).onclick = () => view(pos - 1);
+$(".next", dlg).onclick = () => view(pos + 1);
+$("img", viewer).onclick = () => viewer.classList.toggle("large");
+viewer.onclick = (e) => {
+  if (e.target === viewer) dlg.close();
+};
+dlg.onkeydown = (e) => {
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+    e.preventDefault();
+    view(pos + (e.key === "ArrowLeft" ? -1 : 1));
+  }
+};
+swipe(viewer, (d) => view(pos + d));

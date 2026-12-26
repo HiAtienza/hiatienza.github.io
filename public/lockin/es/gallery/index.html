@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LockIn por dentro · LockIn</title>
+    <meta
+      name="description"
+      content="Tu calendario, tareas y hábitos en la pantalla de bloqueo de Android. Descubre qué toca ahora sin desbloquear el móvil."
+    />
+    <link rel="canonical" href="https://hiatienza.github.io/lockin/es/gallery/" />
+    <link rel="alternate" hreflang="en" href="https://hiatienza.github.io/lockin/gallery/" />
+    <link rel="alternate" hreflang="es" href="https://hiatienza.github.io/lockin/es/gallery/" />
+    <link rel="alternate" hreflang="zh" href="https://hiatienza.github.io/lockin/zh/gallery/" />
+    <meta property="og:title" content="LockIn por dentro · LockIn" />
+    <meta
+      property="og:description"
+      content="Tu calendario, tareas y hábitos en la pantalla de bloqueo de Android. Descubre qué toca ahora sin desbloquear el móvil."
+    />
+    <meta property="og:image" content="https://hiatienza.github.io/lockin/assets/es/week.webp" />
+    <meta property="og:url" content="https://hiatienza.github.io/lockin/es/gallery/" />
+    <meta name="theme-color" content="#080d19" />
+    <link rel="icon" href="/lockin/icon.png" />
+    <link
+      rel="preload"
+      href="/lockin/assets/bricolage-grotesque-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/lockin/lockin.css" />
+    <script type="application/json" id="screen-map">
+      {
+        "1": ["/lockin/assets/es/1.webp", "Bienvenida"],
+        "2": ["/lockin/assets/es/2.webp", "Inicio vacío"],
+        "3": ["/lockin/assets/es/3.webp", "Vista con foto"],
+        "4": ["/lockin/assets/es/4.webp", "Inicio"],
+        "5": ["/lockin/assets/es/5.webp", "Selección de calendarios"],
+        "6": ["/lockin/assets/es/6.webp", "Conexiones"],
+        "7": ["/lockin/assets/es/7.webp", "Estilos"],
+        "8": ["/lockin/assets/es/8.webp", "Editor"],
+        "9": ["/lockin/assets/es/9.webp", "Fondos"],
+        "10": ["/lockin/assets/es/10.webp", "Tareas"],
+        "11": ["/lockin/assets/es/11.webp", "Nota fija"],
+        "12": ["/lockin/assets/es/12.webp", "Hábitos"],
+        "13": ["/lockin/assets/es/13.webp", "Cuentas atrás"],
+        "14": ["/lockin/assets/es/14.webp", "Temporizador"],
+        "15": ["/lockin/assets/es/15.webp", "Ajustes"],
+        "16": ["/lockin/assets/es/16.webp", "Tarjetas"],
+        "17": ["/lockin/assets/es/17.webp", "Aplicar fondo"],
+        "18": ["/lockin/assets/es/18.webp", "Privacidad de eventos"],
+        "19": ["/lockin/assets/es/19.webp", "Accesos del bloqueo"],
+        "20": ["/lockin/assets/es/20.webp", "Vista previa"],
+        "21": ["/lockin/assets/es/21.webp", "Primera tarea"],
+        "22": ["/lockin/assets/es/22.webp", "Pack de estudiante"],
+        "23": ["/lockin/assets/es/23.webp", "Controles de inicio"],
+        "24": ["/lockin/assets/es/24.webp", "Contenido"],
+        "25": ["/lockin/assets/es/25.webp", "Opciones de edad"],
+        "26": ["/lockin/assets/es/26.webp", "Idioma"],
+        "focus-linked": ["/lockin/assets/focus-linked.webp", "Sesión vinculada"],
+        "focus-paused": ["/lockin/assets/focus-paused.webp", "En pausa"],
+        "focus-finished": ["/lockin/assets/focus-finished.webp", "Resumen de sesión"],
+        "break-running": ["/lockin/assets/break-running.webp", "Pausa Pomodoro"],
+        "break-summary": ["/lockin/assets/break-summary.webp", "Resumen de descanso"],
+        "controlEs": ["/lockin/assets/controlEs.webp", "Controles de notificación"],
+        "habitDoneEs": ["/lockin/assets/habitDoneEs.webp", "Hábito completado"],
+        "week": ["/lockin/assets/es/week.webp", "Semana y agenda"],
+        "month": ["/lockin/assets/es/month.webp", "Mes"],
+        "next": ["/lockin/assets/es/next.webp", "A continuación"],
+        "student": ["/lockin/assets/es/student.webp", "Estudiante"],
+        "agenda": ["/lockin/assets/es/agenda.webp", "Agenda del día"],
+        "focus": ["/lockin/assets/es/focus.webp", "Enfoque"],
+        "widget-agenda": ["/lockin/assets/widget-agenda.webp", "Agenda rápida"],
+        "widget-habits": ["/lockin/assets/widget-habits.webp", "Hábitos"],
+        "widget-hub": [
+          "/lockin/assets/widget-hub.webp",
+          "De un vistazo · Dispositivos compatibles"
+        ],
+        "widget-study": ["/lockin/assets/widget-study.webp", "Tarjetas de estudio"]
+      }
+    </script>
+    <script src="/lockin/lockin.js" defer></script>
+  </head>
+  <body class="inside">
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/lockin/es/"
+          ><img width="40" height="40" src="/lockin/icon.png" alt="" />LockIn</a
+        >
+        <nav id="links">
+          <a href="/lockin/es/#features">Funciones</a><a href="/lockin/es/#layouts">Diseños</a
+          ><a href="/lockin/es/gallery/" aria-current="page">Capturas</a
+          ><a href="/lockin/es/art/">Fondos</a><a href="/lockin/es/support/">Soporte</a>
+        </nav>
+        <div class="end">
+          <details class="languages">
+            <summary>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="9.4" />
+                <ellipse cx="12" cy="12" rx="4.4" ry="9.4" />
+                <path d="M3 9h18M3 15h18" /></svg
+              >Español<svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <div>
+              <a class="lang" lang="en" href="/lockin/gallery/" hreflang="en">English</a
+              ><a
+                class="lang"
+                lang="es"
+                href="/lockin/es/gallery/"
+                hreflang="es"
+                aria-current="true"
+                >Español</a
+              ><a class="lang" lang="zh" href="/lockin/zh/gallery/" hreflang="zh">简体中文</a>
+            </div>
+          </details>
+          <a href="/lockin/es/#features" class="pill small">Primeros pasos</a>
+          <button id="hamburger" aria-label="Menú" aria-controls="links" aria-expanded="false">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <article class="wrap inner">
+        <a href="/lockin/es/" class="back"
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m15 5-7 7 7 7" /></svg
+          >Volver a LockIn</a
+        >
+        <h1>LockIn por dentro</h1>
+        <p class="intro">
+          Explora capturas reales de las versiones de prueba de Android. Abre una para verla en
+          detalle. El reloj, los destinos del fondo y los gestos varían según el dispositivo.
+        </p>
+        <div class="tabs">
+          <button data-filter="0" aria-pressed="true">Bloqueo</button
+          ><button data-filter="1" aria-pressed="false">Primeros pasos</button
+          ><button data-filter="2" aria-pressed="false">Calendarios</button
+          ><button data-filter="3" aria-pressed="false">Diseño</button
+          ><button data-filter="4" aria-pressed="false">Planificador</button
+          ><button data-filter="5" aria-pressed="false">Enfoque</button
+          ><button data-filter="6" aria-pressed="false">Ajustes</button
+          ><button data-filter="7" aria-pressed="false">Widgets</button>
+        </div>
+        <div data-set data-group="0" class="tiles">
+          <figure>
+            <button class="shot device" data-zoom="week" aria-label="Ampliar · Semana y agenda">
+              <img
+                src="/lockin/assets/es/week.webp"
+                alt="Semana y agenda"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Semana y agenda</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="month" aria-label="Ampliar · Mes">
+              <img src="/lockin/assets/es/month.webp" alt="Mes" decoding="async" loading="lazy" /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Mes</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="next" aria-label="Ampliar · A continuación">
+              <img
+                src="/lockin/assets/es/next.webp"
+                alt="A continuación"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>A continuación</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="student" aria-label="Ampliar · Estudiante">
+              <img
+                src="/lockin/assets/es/student.webp"
+                alt="Estudiante"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Estudiante</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="agenda" aria-label="Ampliar · Agenda del día">
+              <img
+                src="/lockin/assets/es/agenda.webp"
+                alt="Agenda del día"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Agenda del día</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="focus" aria-label="Ampliar · Enfoque">
+              <img
+                src="/lockin/assets/es/focus.webp"
+                alt="Enfoque"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Enfoque</figcaption>
+          </figure>
+        </div>
+        <div data-set data-group="1" class="tiles" hidden>
+          <figure>
+            <button class="shot device" data-zoom="26" aria-label="Ampliar · Idioma">
+              <img src="/lockin/assets/es/26.webp" alt="Idioma" decoding="async" loading="lazy" /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Idioma</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="25" aria-label="Ampliar · Opciones de edad">
+              <img
+                src="/lockin/assets/es/25.webp"
+                alt="Opciones de edad"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Opciones de edad</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="1" aria-label="Ampliar · Bienvenida">
+              <img
+                src="/lockin/assets/es/1.webp"
+                alt="Bienvenida"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Bienvenida</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="2" aria-label="Ampliar · Inicio vacío">
+              <img
+                src="/lockin/assets/es/2.webp"
+                alt="Inicio vacío"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Inicio vacío</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="17" aria-label="Ampliar · Aplicar fondo">
+              <img
+                src="/lockin/assets/es/17.webp"
+                alt="Aplicar fondo"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Aplicar fondo</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="18" aria-label="Ampliar · Privacidad de eventos">
+              <img
+                src="/lockin/assets/es/18.webp"
+                alt="Privacidad de eventos"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Privacidad de eventos</figcaption>
+          </figure>
+        </div>
+        <div data-set data-group="2" class="tiles" hidden>
+          <figure>
+            <button class="shot device" data-zoom="4" aria-label="Ampliar · Inicio">
+              <img src="/lockin/assets/es/4.webp" alt="Inicio" decoding="async" loading="lazy" /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Inicio</figcaption>
+          </figure>
+          <figure>
+            <button
+              class="shot device"
+              data-zoom="5"
+              aria-label="Ampliar · Selección de calendarios"
+            >
+              <img
+                src="/lockin/assets/es/5.webp"
+                alt="Selección de calendarios"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Selección de calendarios</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="6" aria-label="Ampliar · Conexiones">
+              <img
+                src="/lockin/assets/es/6.webp"
+                alt="Conexiones"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Conexiones</figcaption>
+          </figure>
+        </div>
+        <div data-set data-group="3" class="tiles" hidden>
+          <figure>
+            <button class="shot device" data-zoom="7" aria-label="Ampliar · Estilos">
+              <img src="/lockin/assets/es/7.webp" alt="Estilos" decoding="async" loading="lazy" /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Estilos</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="8" aria-label="Ampliar · Editor">
+              <img src="/lockin/assets/es/8.webp" alt="Editor" decoding="async" loading="lazy" /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Editor</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="9" aria-label="Ampliar · Fondos">
+              <img src="/lockin/assets/es/9.webp" alt="Fondos" decoding="async" loading="lazy" /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Fondos</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="3" aria-label="Ampliar · Vista con foto">
+              <img
+                src="/lockin/assets/es/3.webp"
+                alt="Vista con foto"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Vista con foto</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="23" aria-label="Ampliar · Controles de inicio">
+              <img
+                src="/lockin/assets/es/23.webp"
+                alt="Controles de inicio"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Controles de inicio</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="24" aria-label="Ampliar · Contenido">
+              <img
+                src="/lockin/assets/es/24.webp"
+                alt="Contenido"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Contenido</figcaption>
+          </figure>
+        </div>
+        <div data-set data-group="4" class="tiles" hidden>
+          <figure>
+            <button class="shot device" data-zoom="10" aria-label="Ampliar · Tareas">
+              <img src="/lockin/assets/es/10.webp" alt="Tareas" decoding="async" loading="lazy" /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Tareas</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="11" aria-label="Ampliar · Nota fija">
+              <img
+                src="/lockin/assets/es/11.webp"
+                alt="Nota fija"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Nota fija</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="12" aria-label="Ampliar · Hábitos">
+              <img
+                src="/lockin/assets/es/12.webp"
+                alt="Hábitos"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Hábitos</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="13" aria-label="Ampliar · Cuentas atrás">
+              <img
+                src="/lockin/assets/es/13.webp"
+                alt="Cuentas atrás"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Cuentas atrás</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="20" aria-label="Ampliar · Vista previa">
+              <img
+                src="/lockin/assets/es/20.webp"
+                alt="Vista previa"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Vista previa</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="21" aria-label="Ampliar · Primera tarea">
+              <img
+                src="/lockin/assets/es/21.webp"
+                alt="Primera tarea"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Primera tarea</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="22" aria-label="Ampliar · Pack de estudiante">
+              <img
+                src="/lockin/assets/es/22.webp"
+                alt="Pack de estudiante"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Pack de estudiante</figcaption>
+          </figure>
+          <figure>
+            <button
+              class="shot device"
+              data-zoom="habitDoneEs"
+              aria-label="Ampliar · Hábito completado"
+            >
+              <img
+                src="/lockin/assets/habitDoneEs.webp"
+                alt="Hábito completado"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Hábito completado</figcaption>
+          </figure>
+        </div>
+        <div data-set data-group="5" class="tiles" hidden>
+          <figure>
+            <button class="shot device" data-zoom="14" aria-label="Ampliar · Temporizador">
+              <img
+                src="/lockin/assets/es/14.webp"
+                alt="Temporizador"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Temporizador</figcaption>
+          </figure>
+          <figure>
+            <button
+              class="shot device"
+              data-zoom="focus-linked"
+              aria-label="Ampliar · Sesión vinculada"
+            >
+              <img
+                src="/lockin/assets/focus-linked.webp"
+                alt="Sesión vinculada"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Sesión vinculada</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="focus-paused" aria-label="Ampliar · En pausa">
+              <img
+                src="/lockin/assets/focus-paused.webp"
+                alt="En pausa"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>En pausa</figcaption>
+          </figure>
+          <figure>
+            <button
+              class="shot device"
+              data-zoom="focus-finished"
+              aria-label="Ampliar · Resumen de sesión"
+            >
+              <img
+                src="/lockin/assets/focus-finished.webp"
+                alt="Resumen de sesión"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Resumen de sesión</figcaption>
+          </figure>
+          <figure>
+            <button
+              class="shot device"
+              data-zoom="break-running"
+              aria-label="Ampliar · Pausa Pomodoro"
+            >
+              <img
+                src="/lockin/assets/break-running.webp"
+                alt="Pausa Pomodoro"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Pausa Pomodoro</figcaption>
+          </figure>
+          <figure>
+            <button
+              class="shot device"
+              data-zoom="break-summary"
+              aria-label="Ampliar · Resumen de descanso"
+            >
+              <img
+                src="/lockin/assets/break-summary.webp"
+                alt="Resumen de descanso"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Resumen de descanso</figcaption>
+          </figure>
+        </div>
+        <div data-set data-group="6" class="tiles" hidden>
+          <figure>
+            <button class="shot device" data-zoom="15" aria-label="Ampliar · Ajustes">
+              <img
+                src="/lockin/assets/es/15.webp"
+                alt="Ajustes"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Ajustes</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="16" aria-label="Ampliar · Tarjetas">
+              <img
+                src="/lockin/assets/es/16.webp"
+                alt="Tarjetas"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Tarjetas</figcaption>
+          </figure>
+          <figure>
+            <button class="shot device" data-zoom="19" aria-label="Ampliar · Accesos del bloqueo">
+              <img
+                src="/lockin/assets/es/19.webp"
+                alt="Accesos del bloqueo"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Accesos del bloqueo</figcaption>
+          </figure>
+          <figure>
+            <button
+              class="shot device"
+              data-zoom="controlEs"
+              aria-label="Ampliar · Controles de notificación"
+            >
+              <img
+                src="/lockin/assets/controlEs.webp"
+                alt="Controles de notificación"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Controles de notificación</figcaption>
+          </figure>
+        </div>
+        <div data-set data-group="7" class="tiles" hidden>
+          <figure>
+            <button
+              class="shot tile"
+              data-zoom="widget-agenda"
+              aria-label="Ampliar · Agenda rápida"
+            >
+              <img
+                src="/lockin/assets/widget-agenda.webp"
+                alt="Agenda rápida"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Agenda rápida</figcaption>
+          </figure>
+          <figure>
+            <button class="shot tile" data-zoom="widget-habits" aria-label="Ampliar · Hábitos">
+              <img
+                src="/lockin/assets/widget-habits.webp"
+                alt="Hábitos"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Hábitos</figcaption>
+          </figure>
+          <figure>
+            <button
+              class="shot tile"
+              data-zoom="widget-hub"
+              aria-label="Ampliar · De un vistazo · Dispositivos compatibles"
+            >
+              <img
+                src="/lockin/assets/widget-hub.webp"
+                alt="De un vistazo · Dispositivos compatibles"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>De un vistazo · Dispositivos compatibles</figcaption>
+          </figure>
+          <figure>
+            <button
+              class="shot tile"
+              data-zoom="widget-study"
+              aria-label="Ampliar · Tarjetas de estudio"
+            >
+              <img
+                src="/lockin/assets/widget-study.webp"
+                alt="Tarjetas de estudio"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+            <figcaption>Tarjetas de estudio</figcaption>
+          </figure>
+        </div>
+        <p class="caption">
+          Capturas reales de Android con datos de ejemplo. Algunos ejemplos están en otro idioma. ·
+          <a href="/lockin/es/art/">Fondos y créditos</a>
+        </p>
+      </article>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="/lockin/es/"
+          ><img width="40" height="40" src="/lockin/icon.png" alt="" />LockIn</a
+        ><span>Versión de prueba para Android</span>
+        <nav>
+          <a href="/lockin/es/#features">Funciones</a><a href="/lockin/es/#layouts">Diseños</a
+          ><a href="/lockin/es/gallery/" aria-current="page">Capturas</a
+          ><a href="/lockin/es/art/">Fondos</a><a href="/lockin/es/support/">Soporte</a
+          ><a href="/lockin/es/privacy/">Política de privacidad</a>
+        </nav>
+      </div>
+    </footer>
+    <dialog aria-label="Capturas">
+      <div class="viewer">
+        <button aria-label="Cerrar" class="close round">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m5 5 14 14M5 19 19 5" />
+          </svg>
+        </button>
+        <button aria-label="Anterior" class="prev round">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m15 5-7 7 7 7" />
+          </svg>
+        </button>
+        <figure>
+          <img alt="" />
+          <figcaption></figcaption>
+        </figure>
+        <button aria-label="Siguiente" class="next round">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m9 5 7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>壁纸与署名 · LockIn</title>
+    <meta
+      name="description"
+      content="让日程、任务和习惯直接显示在 Android 锁屏上。无需解锁，即可知道下一步该做什么。"
+    />
+    <link rel="canonical" href="https://hiatienza.github.io/lockin/zh/art/" />
+    <link rel="alternate" hreflang="en" href="https://hiatienza.github.io/lockin/art/" />
+    <link rel="alternate" hreflang="es" href="https://hiatienza.github.io/lockin/es/art/" />
+    <link rel="alternate" hreflang="zh" href="https://hiatienza.github.io/lockin/zh/art/" />
+    <meta property="og:title" content="壁纸与署名 · LockIn" />
+    <meta
+      property="og:description"
+      content="让日程、任务和习惯直接显示在 Android 锁屏上。无需解锁，即可知道下一步该做什么。"
+    />
+    <meta property="og:image" content="https://hiatienza.github.io/lockin/assets/zh/week.webp" />
+    <meta property="og:url" content="https://hiatienza.github.io/lockin/zh/art/" />
+    <meta name="theme-color" content="#080d19" />
+    <link rel="icon" href="/lockin/icon.png" />
+    <link
+      rel="preload"
+      href="/lockin/assets/bricolage-grotesque-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/lockin/lockin.css" />
+    <script type="application/json" id="screen-map">
+      {
+        "1": ["/lockin/assets/zh/1.webp", "欢迎"],
+        "2": ["/lockin/assets/zh/2.webp", "空白首页"],
+        "3": ["/lockin/assets/zh/3.webp", "照片预览"],
+        "4": ["/lockin/assets/zh/4.webp", "首页"],
+        "5": ["/lockin/assets/zh/5.webp", "选择日历"],
+        "6": ["/lockin/assets/zh/6.webp", "日历连接"],
+        "7": ["/lockin/assets/zh/7.webp", "精选风格"],
+        "8": ["/lockin/assets/zh/8.webp", "布局编辑"],
+        "9": ["/lockin/assets/zh/9.webp", "背景"],
+        "10": ["/lockin/assets/zh/10.webp", "任务"],
+        "11": ["/lockin/assets/zh/11.webp", "置顶便签"],
+        "12": ["/lockin/assets/zh/12.webp", "习惯"],
+        "13": ["/lockin/assets/zh/13.webp", "倒计时"],
+        "14": ["/lockin/assets/zh/14.webp", "专注计时器"],
+        "15": ["/lockin/assets/zh/15.webp", "设置"],
+        "16": ["/lockin/assets/zh/16.webp", "学习卡片"],
+        "17": ["/lockin/assets/zh/17.webp", "应用壁纸"],
+        "18": ["/lockin/assets/zh/18.webp", "日程隐私"],
+        "19": ["/lockin/assets/zh/19.webp", "锁屏快捷操作"],
+        "20": ["/lockin/assets/zh/20.webp", "实时预览"],
+        "21": ["/lockin/assets/zh/21.webp", "第一项任务"],
+        "22": ["/lockin/assets/zh/22.webp", "学习组合"],
+        "23": ["/lockin/assets/zh/23.webp", "首页控制"],
+        "24": ["/lockin/assets/zh/24.webp", "内容"],
+        "25": ["/lockin/assets/zh/25.webp", "年龄选项"],
+        "26": ["/lockin/assets/zh/26.webp", "语言"],
+        "focus-linked": ["/lockin/assets/focus-linked.webp", "关联任务"],
+        "focus-paused": ["/lockin/assets/focus-paused.webp", "暂停"],
+        "focus-finished": ["/lockin/assets/focus-finished.webp", "专注总结"],
+        "break-running": ["/lockin/assets/break-running.webp", "番茄休息"],
+        "break-summary": ["/lockin/assets/break-summary.webp", "休息总结"],
+        "controlEs": ["/lockin/assets/controlEs.webp", "通知控制"],
+        "habitDoneEs": ["/lockin/assets/habitDoneEs.webp", "已打卡习惯"],
+        "week": ["/lockin/assets/zh/week.webp", "周历与日程"],
+        "month": ["/lockin/assets/zh/month.webp", "月视图"],
+        "next": ["/lockin/assets/zh/next.webp", "接下来"],
+        "student": ["/lockin/assets/zh/student.webp", "学生"],
+        "agenda": ["/lockin/assets/zh/agenda.webp", "当天日程"],
+        "focus": ["/lockin/assets/zh/focus.webp", "专注"],
+        "widget-agenda": ["/lockin/assets/widget-agenda.webp", "快速日程"],
+        "widget-habits": ["/lockin/assets/widget-habits.webp", "习惯"],
+        "widget-hub": ["/lockin/assets/widget-hub.webp", "一览 · 仅限兼容设备"],
+        "widget-study": ["/lockin/assets/widget-study.webp", "学习卡片"]
+      }
+    </script>
+    <script src="/lockin/lockin.js" defer></script>
+  </head>
+  <body class="inside">
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/lockin/zh/"
+          ><img width="40" height="40" src="/lockin/icon.png" alt="" />LockIn</a
+        >
+        <nav id="links">
+          <a href="/lockin/zh/#features">功能</a><a href="/lockin/zh/#layouts">布局</a
+          ><a href="/lockin/zh/gallery/">截图</a
+          ><a href="/lockin/zh/art/" aria-current="page">壁纸</a
+          ><a href="/lockin/zh/support/">帮助</a>
+        </nav>
+        <div class="end">
+          <details class="languages">
+            <summary>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="9.4" />
+                <ellipse cx="12" cy="12" rx="4.4" ry="9.4" />
+                <path d="M3 9h18M3 15h18" /></svg
+              >简体中文<svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <div>
+              <a class="lang" lang="en" href="/lockin/art/" hreflang="en">English</a
+              ><a class="lang" lang="es" href="/lockin/es/art/" hreflang="es">Español</a
+              ><a class="lang" lang="zh" href="/lockin/zh/art/" hreflang="zh" aria-current="true"
+                >简体中文</a
+              >
+            </div>
+          </details>
+          <a href="/lockin/zh/#features" class="pill small">快速上手</a>
+          <button id="hamburger" aria-label="菜单" aria-controls="links" aria-expanded="false">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <article class="wrap inner">
+        <a href="/lockin/zh/" class="back"
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m15 5-7 7 7 7" /></svg
+          >返回 LockIn</a
+        >
+        <h1>壁纸与署名</h1>
+        <p class="intro">
+          浏览 LockIn
+          应用里的原始缩略图。可以搭配日历，也可以使用手机中的照片。部分系列首次使用需要下载。
+          每幅改编图片保留各自的许可。点击标题查看来源，点击许可查看使用条款。
+        </p>
+        <div class="tabs">
+          <button data-collection="0" aria-pressed="true">全部</button
+          ><button data-collection="1" aria-pressed="false">经典</button
+          ><button data-collection="2" aria-pressed="false">宁静</button
+          ><button data-collection="3" aria-pressed="false">鲜明</button
+          ><button data-collection="4" aria-pressed="false">学习</button
+          ><button data-collection="5" aria-pressed="false">四季</button>
+        </div>
+        <div class="artgrid">
+          <figure data-group="1">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_amber_glass.webp"
+              alt="Fresnel lens"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.flickr.com/photos/stella12/36901834486/" rel="noreferrer"
+                  >Fresnel lens</a
+                ></strong
+              >Deb Nystrom · 裁剪和调色<br /><a
+                href="https://creativecommons.org/licenses/by/2.0/"
+                rel="noreferrer"
+                >CC BY 2.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="1">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_architectural.webp"
+              alt="Spiral staircase at Melville Castle"
+            />
+            <figcaption>
+              <strong
+                ><a
+                  href="https://commons.wikimedia.org/wiki/File:Spiral_staircase_at_Melville_Castle.jpg"
+                  rel="noreferrer"
+                  >Spiral staircase at Melville Castle</a
+                ></strong
+              >Grendelkhan · 裁剪和调色<br /><a
+                href="https://creativecommons.org/licenses/by-sa/4.0/"
+                rel="noreferrer"
+                >CC BY-SA 4.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="1">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_blue_hour.webp"
+              alt="Sunrise Bettmerhorn snowy mountains (Unsplash)"
+            />
+            <figcaption>
+              <strong
+                ><a
+                  href="https://commons.wikimedia.org/wiki/File:Sunrise_Bettmerhorn_snowy_mountains_(Unsplash).jpg"
+                  rel="noreferrer"
+                  >Sunrise Bettmerhorn snowy mountains (Unsplash)</a
+                ></strong
+              >Sam Ferrara · Sam Ferrara · samferrara.ch/licensing · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="1">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_cherry_morning.webp"
+              alt="Cherry Blossom (Unsplash)"
+            />
+            <figcaption>
+              <strong
+                ><a
+                  href="https://commons.wikimedia.org/wiki/File:Cherry_Blossom_(Unsplash).jpg"
+                  rel="noreferrer"
+                  >Cherry Blossom (Unsplash)</a
+                ></strong
+              >Simon Launay · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="1">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_focus_stone.webp"
+              alt="Lincoln Memorial columns night"
+            />
+            <figcaption>
+              <strong
+                ><a
+                  href="https://commons.wikimedia.org/wiki/File:Lincoln_Memorial_columns_night.jpg"
+                  rel="noreferrer"
+                  >Lincoln Memorial columns night</a
+                ></strong
+              >APK · 裁剪和调色<br /><a
+                href="https://creativecommons.org/licenses/by-sa/4.0/"
+                rel="noreferrer"
+                >CC BY-SA 4.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="1">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_forest_mist.webp"
+              alt="Fog-wreathed trees (Unsplash)"
+            />
+            <figcaption>
+              <strong
+                ><a
+                  href="https://commons.wikimedia.org/wiki/File:Fog-wreathed_trees_(Unsplash).jpg"
+                  rel="noreferrer"
+                  >Fog-wreathed trees (Unsplash)</a
+                ></strong
+              >adrian (aows) · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="1">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_library_night.webp"
+              alt="Abbotsford House Library HDR"
+            />
+            <figcaption>
+              <strong
+                ><a
+                  href="https://commons.wikimedia.org/wiki/File:Abbotsford_House_Library_HDR.jpg"
+                  rel="noreferrer"
+                  >Abbotsford House Library HDR</a
+                ></strong
+              >Michael D Beckwith · Michael D Beckwith · 裁剪和调色<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="1">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_moonlit_sea.webp"
+              alt="Ajigaura Beach 05"
+            />
+            <figcaption>
+              <strong
+                ><a
+                  href="https://commons.wikimedia.org/wiki/File:Ajigaura_Beach_05.jpg"
+                  rel="noreferrer"
+                  >Ajigaura Beach 05</a
+                ></strong
+              >Σ64 · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/licenses/by/4.0/"
+                rel="noreferrer"
+                >CC BY 4.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="1">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_quiet_horizon.webp"
+              alt="Almost full moon over Porsangerfjorden in Porsanger, Troms og Finnmark, Norway, 2022 August"
+            />
+            <figcaption>
+              <strong
+                ><a
+                  href="https://commons.wikimedia.org/wiki/File:Almost_full_moon_over_Porsangerfjorden_in_Porsanger,_Troms_og_Finnmark,_Norway,_2022_August.jpg"
+                  rel="noreferrer"
+                  >Almost full moon over Porsangerfjorden in Porsanger, Troms og Finnmark, Norway,
+                  2022 August</a
+                ></strong
+              >Simo Räsänen (Ximonic) · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/licenses/by-sa/4.0/"
+                rel="noreferrer"
+                >CC BY-SA 4.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="1">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_burgundy_aurora.webp"
+              alt="Carmine fold"
+            />
+            <figcaption><strong>Carmine fold</strong>Codex<br />原创作品</figcaption>
+          </figure>
+          <figure data-group="1">
+            <img loading="lazy" src="/lockin/assets/art/thumb_coastal_dawn.webp" alt="Tidal line" />
+            <figcaption><strong>Tidal line</strong>Codex<br />原创作品</figcaption>
+          </figure>
+          <figure data-group="1">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_midnight_ink.webp"
+              alt="Ink section"
+            />
+            <figcaption><strong>Ink section</strong>Codex<br />原创作品</figcaption>
+          </figure>
+          <figure data-group="1">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_plum_twilight.webp"
+              alt="Mauve distance"
+            />
+            <figcaption><strong>Mauve distance</strong>Codex<br />原创作品</figcaption>
+          </figure>
+          <figure data-group="1">
+            <img loading="lazy" src="/lockin/assets/art/thumb_sandstone.webp" alt="Sun court" />
+            <figcaption><strong>Sun court</strong>Codex<br />原创作品</figcaption>
+          </figure>
+          <figure data-group="1">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_soft_paper.webp"
+              alt="Herbarium leaf"
+            />
+            <figcaption><strong>Herbarium leaf</strong>Codex<br />原创作品</figcaption>
+          </figure>
+          <figure data-group="2">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_calm_moonlit_bay.webp"
+              alt="The Moon-Viewing Promontory, from One Hundred Views of Famous Places in Edo"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/1985.320" rel="noreferrer"
+                  >The Moon-Viewing Promontory, from One Hundred Views of Famous Places in Edo</a
+                ></strong
+              >Utagawa Hiroshige (Japanese, 1797–1858) · 克利夫兰艺术博物馆 · The Kelvin Smith
+              Collection, given by Mrs. Kelvin Smith · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="2">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_calm_golden_gorge.webp"
+              alt="Gazing at a Waterfall"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/1972.16" rel="noreferrer"
+                  >Gazing at a Waterfall</a
+                ></strong
+              >Tani Bunchō (Japanese, 1763–1841) · 克利夫兰艺术博物馆 · John L. Severance Fund ·
+              为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="2">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_calm_blue_orchard.webp"
+              alt="Dragon and Orchard"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/2000.1" rel="noreferrer"
+                  >Dragon and Orchard</a
+                ></strong
+              >Arthur Wesley Dow (American, 1857–1922) · 克利夫兰艺术博物馆 · Gift from funds of
+              various donors to the Department of Prints and Drawings · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="2">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_calm_swallow_in_flight.webp"
+              alt="Swallow and Lotus"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/1981.34" rel="noreferrer"
+                  >Swallow and Lotus</a
+                ></strong
+              >attributed to Fachang Muqi (Chinese, 1220–1280) · 克利夫兰艺术博物馆 · Purchase from
+              the J. H. Wade Fund · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="2">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_calm_hill_station.webp"
+              alt="Hyree Lake. Hill Station in the Himmalayahs. View of the Taj Lake with Assembly Rooms, Lhutse"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/2024.5.14" rel="noreferrer"
+                  >Hyree Lake. Hill Station in the Himmalayahs. View of the Taj Lake with Assembly
+                  Rooms, Lhutse</a
+                ></strong
+              >Samuel Bourne (British, 1834–1912) · 克利夫兰艺术博物馆 · Severance and Greta
+              Millikin Purchase Fund · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="2">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_calm_lamplight.webp"
+              alt="Mushroom Night Lamp"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/2018.288" rel="noreferrer"
+                  >Mushroom Night Lamp</a
+                ></strong
+              >Tiffany Glass &amp; Decorating Company (America, New York, 1892–1902); Tiffany
+              Studios (United States, New York, 1902–32) · 克利夫兰艺术博物馆 · Bequest of Charles
+              Maurer · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="3">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_bold_indigo_carp.webp"
+              alt="Gift Cover (Fukusa) with Carp in Waves"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/1916.1324" rel="noreferrer"
+                  >Gift Cover (Fukusa) with Carp in Waves</a
+                ></strong
+              >Creator unrecorded by the museum (Japan, Meiji period (1868–1912)) ·
+              克利夫兰艺术博物馆 · Gift of Mr. and Mrs. J. H. Wade · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="3">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_bold_sulfur_tiger.webp"
+              alt="Tiger in the Jungle"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/1956.280" rel="noreferrer"
+                  >Tiger in the Jungle</a
+                ></strong
+              >Paul Elie Ranson (French, 1862–1909) · 克利夫兰艺术博物馆 · Gift of The Print Club of
+              Cleveland · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="3">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_bold_red_window.webp"
+              alt="The Open Window"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/1987.49" rel="noreferrer"
+                  >The Open Window</a
+                ></strong
+              >Edward Alexander Wadsworth (British, 1889–1949) · 克利夫兰艺术博物馆 · John L.
+              Severance Fund · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="3">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_bold_woven_check.webp"
+              alt="Headcloth (Yakan seputangan)"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/1917.746" rel="noreferrer"
+                  >Headcloth (Yakan seputangan)</a
+                ></strong
+              >Creator unrecorded by the museum (Philippines) · 克利夫兰艺术博物馆 · Gift of Mrs. G.
+              Field Adams · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="3">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_bold_night_bouquet.webp"
+              alt="Flowers in a Glass"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/1960.108" rel="noreferrer"
+                  >Flowers in a Glass</a
+                ></strong
+              >Ambrosius Bosschaert (Dutch, 1573–1621) · 克利夫兰艺术博物馆 · Gift of Carrie Moss
+              Halle in memory of Salmon Portland Halle · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="3">
+            <img loading="lazy" src="/lockin/assets/art/thumb_bold_gold_arc.webp" alt="Arm Ring" />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/1930.700" rel="noreferrer"
+                  >Arm Ring</a
+                ></strong
+              >Creator unrecorded by the museum (Central Europe, La Tène Culture) ·
+              克利夫兰艺术博物馆 · Gift of Mrs. Malcolm L. McBride · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="4">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_study_lunar_relief.webp"
+              alt="Photographie Lunaire: Copernic-Képler-Aristarique"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/2011.172" rel="noreferrer"
+                  >Photographie Lunaire: Copernic-Képler-Aristarique</a
+                ></strong
+              >Maurice Loewy (French, 1833–1907); Pierre Henri Puiseaux (French, 1855–1928) ·
+              克利夫兰艺术博物馆 · Gift of Amy and Neil Viny · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="4">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_study_fern_negative.webp"
+              alt="Scolopendrium Vulgare"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/1995.26" rel="noreferrer"
+                  >Scolopendrium Vulgare</a
+                ></strong
+              >Anna Atkins (British, 1799–1871) · 克利夫兰艺术博物馆 · Norman O. Stone and Ella A.
+              Stone Memorial Fund · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="4">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_study_vaulted_stair.webp"
+              alt="Outer Staircase of a Gothic Ruin"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/1980.218" rel="noreferrer"
+                  >Outer Staircase of a Gothic Ruin</a
+                ></strong
+              >Domenico Quaglio (German, 1787–1837) · 克利夫兰艺术博物馆 · Anonymous gift in honor
+              of Leona E. Prasse · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="4">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_study_ceiling_plan.webp"
+              alt="Design for Ornamental Ceiling"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/1970.333" rel="noreferrer"
+                  >Design for Ornamental Ceiling</a
+                ></strong
+              >Anonymous; after Charles Percier (French, 1764–1838) · 克利夫兰艺术博物馆 · Gift in
+              memory of Price A. Chamberlain from his students · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="4">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_study_plainchant.webp"
+              alt="Leaf from an Antiphonary: Music (verso)"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/1953.285.b" rel="noreferrer"
+                  >Leaf from an Antiphonary: Music (verso)</a
+                ></strong
+              >Creator unrecorded by the museum (Italy, Tuscany) · 克利夫兰艺术博物馆 · Purchase
+              from the J. H. Wade Fund · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="4">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_study_long_necked_lute.webp"
+              alt="Tanbūr"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/1918.347" rel="noreferrer"
+                  >Tanbūr</a
+                ></strong
+              >Creator unrecorded by the museum (Syria or Turkey, Ottoman period (1299–1922)) ·
+              克利夫兰艺术博物馆 · The Charles G. King Jr. collection; Gift of Ralph King in memory
+              of Charles G. King Jr. · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="5">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_seasonal_cherry_at_night.webp"
+              alt="Baluster Vase with Blossoming Cherry Tree"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/1947.678" rel="noreferrer"
+                  >Baluster Vase with Blossoming Cherry Tree</a
+                ></strong
+              >Creator unrecorded by the museum (China, Qing dynasty (1644-1911), Kangxi reign
+              (1662-1722)) · 克利夫兰艺术博物馆 · Bequest of Cornelia Blakemore Warner ·
+              为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="5">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_seasonal_river_rain.webp"
+              alt="River Village in a Rainstorm"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/1970.76" rel="noreferrer"
+                  >River Village in a Rainstorm</a
+                ></strong
+              >Lu Wenying (Chinese) · 克利夫兰艺术博物馆 · John L. Severance Fund ·
+              为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="5">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_seasonal_summer_dahlia.webp"
+              alt="Dahlia"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/1934.135" rel="noreferrer"
+                  >Dahlia</a
+                ></strong
+              >Mary Altha Nims (American, 1817–1907) · 克利夫兰艺术博物馆 · Gift of Richard Seymour
+              Bayham · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="5">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_seasonal_harvest_field.webp"
+              alt="Summer: Harvest Scene"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/1952.544.2" rel="noreferrer"
+                  >Summer: Harvest Scene</a
+                ></strong
+              >possibly by Gobelins Manufactory (France, Paris, est. 1662) · 克利夫兰艺术博物馆 ·
+              Gift of Francis Ginn, Marian Ginn Jones, Barbara Ginn Griesinger, and Alexander Ginn
+              in memory of Frank Hadley Ginn and Cornelia Root Ginn · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="5">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_seasonal_maple_and_feather.webp"
+              alt="Maple Leaves and Feather from Album of Paintings by the Venerable Zeshin"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/1990.130.j" rel="noreferrer"
+                  >Maple Leaves and Feather from Album of Paintings by the Venerable Zeshin</a
+                ></strong
+              >Shibata Zeshin (Japanese, 1807–1891) · 克利夫兰艺术博物馆 · John L. Severance Fund ·
+              为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+          <figure data-group="5">
+            <img
+              loading="lazy"
+              src="/lockin/assets/art/thumb_seasonal_snow_bridge.webp"
+              alt="Meguro Drum Bridge and Sunset Hill, from One Hundred Views of Famous Places in Edo"
+            />
+            <figcaption>
+              <strong
+                ><a href="https://www.clevelandart.org/art/1924.971" rel="noreferrer"
+                  >Meguro Drum Bridge and Sunset Hill, from One Hundred Views of Famous Places in
+                  Edo</a
+                ></strong
+              >Utagawa Hiroshige (Japanese, 1797–1858) · 克利夫兰艺术博物馆 · Gift of Mrs. Francis
+              F. Prentiss for the Dudley P. Allen Collection · 为手机屏幕裁剪<br /><a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="noreferrer"
+                >CC0 1.0</a
+              >
+            </figcaption>
+          </figure>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="/lockin/zh/"
+          ><img width="40" height="40" src="/lockin/icon.png" alt="" />LockIn</a
+        ><span>Android 测试版</span>
+        <nav>
+          <a href="/lockin/zh/#features">功能</a><a href="/lockin/zh/#layouts">布局</a
+          ><a href="/lockin/zh/gallery/">截图</a
+          ><a href="/lockin/zh/art/" aria-current="page">壁纸</a
+          ><a href="/lockin/zh/support/">帮助</a><a href="/lockin/zh/privacy/">隐私政策</a>
+        </nav>
+      </div>
+    </footer>
+    <dialog aria-label="截图">
+      <div class="viewer">
+        <button aria-label="关闭" class="close round">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m5 5 14 14M5 19 19 5" />
+          </svg>
+        </button>
+        <button aria-label="上一张" class="prev round">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m15 5-7 7 7 7" />
+          </svg>
+        </button>
+        <figure>
+          <img alt="" />
+          <figcaption></figcaption>
+        </figure>
+        <button aria-label="下一张" class="next round">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m9 5 7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>

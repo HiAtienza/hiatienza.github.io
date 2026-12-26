@@ -1,0 +1,1830 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LockIn — 今天的安排， 一目了然。</title>
+    <meta
+      name="description"
+      content="让日程、任务和习惯直接显示在 Android 锁屏上。无需解锁，即可知道下一步该做什么。"
+    />
+    <link rel="canonical" href="https://hiatienza.github.io/lockin/zh/" />
+    <link rel="alternate" hreflang="en" href="https://hiatienza.github.io/lockin/" />
+    <link rel="alternate" hreflang="es" href="https://hiatienza.github.io/lockin/es/" />
+    <link rel="alternate" hreflang="zh" href="https://hiatienza.github.io/lockin/zh/" />
+    <meta property="og:title" content="LockIn — 今天的安排， 一目了然。" />
+    <meta
+      property="og:description"
+      content="让日程、任务和习惯直接显示在 Android 锁屏上。无需解锁，即可知道下一步该做什么。"
+    />
+    <meta property="og:image" content="https://hiatienza.github.io/lockin/assets/zh/week.webp" />
+    <meta property="og:url" content="https://hiatienza.github.io/lockin/zh/" />
+    <meta name="theme-color" content="#080d19" />
+    <link rel="icon" href="/lockin/icon.png" />
+    <link
+      rel="preload"
+      href="/lockin/assets/bricolage-grotesque-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/lockin/lockin.css" />
+    <script type="application/json" id="screen-map">
+      {
+        "1": ["/lockin/assets/zh/1.webp", "欢迎"],
+        "2": ["/lockin/assets/zh/2.webp", "空白首页"],
+        "3": ["/lockin/assets/zh/3.webp", "照片预览"],
+        "4": ["/lockin/assets/zh/4.webp", "首页"],
+        "5": ["/lockin/assets/zh/5.webp", "选择日历"],
+        "6": ["/lockin/assets/zh/6.webp", "日历连接"],
+        "7": ["/lockin/assets/zh/7.webp", "精选风格"],
+        "8": ["/lockin/assets/zh/8.webp", "布局编辑"],
+        "9": ["/lockin/assets/zh/9.webp", "背景"],
+        "10": ["/lockin/assets/zh/10.webp", "任务"],
+        "11": ["/lockin/assets/zh/11.webp", "置顶便签"],
+        "12": ["/lockin/assets/zh/12.webp", "习惯"],
+        "13": ["/lockin/assets/zh/13.webp", "倒计时"],
+        "14": ["/lockin/assets/zh/14.webp", "专注计时器"],
+        "15": ["/lockin/assets/zh/15.webp", "设置"],
+        "16": ["/lockin/assets/zh/16.webp", "学习卡片"],
+        "17": ["/lockin/assets/zh/17.webp", "应用壁纸"],
+        "18": ["/lockin/assets/zh/18.webp", "日程隐私"],
+        "19": ["/lockin/assets/zh/19.webp", "锁屏快捷操作"],
+        "20": ["/lockin/assets/zh/20.webp", "实时预览"],
+        "21": ["/lockin/assets/zh/21.webp", "第一项任务"],
+        "22": ["/lockin/assets/zh/22.webp", "学习组合"],
+        "23": ["/lockin/assets/zh/23.webp", "首页控制"],
+        "24": ["/lockin/assets/zh/24.webp", "内容"],
+        "25": ["/lockin/assets/zh/25.webp", "年龄选项"],
+        "26": ["/lockin/assets/zh/26.webp", "语言"],
+        "focus-linked": ["/lockin/assets/focus-linked.webp", "关联任务"],
+        "focus-paused": ["/lockin/assets/focus-paused.webp", "暂停"],
+        "focus-finished": ["/lockin/assets/focus-finished.webp", "专注总结"],
+        "break-running": ["/lockin/assets/break-running.webp", "番茄休息"],
+        "break-summary": ["/lockin/assets/break-summary.webp", "休息总结"],
+        "controlEs": ["/lockin/assets/controlEs.webp", "通知控制"],
+        "habitDoneEs": ["/lockin/assets/habitDoneEs.webp", "已打卡习惯"],
+        "week": ["/lockin/assets/zh/week.webp", "周历与日程"],
+        "month": ["/lockin/assets/zh/month.webp", "月视图"],
+        "next": ["/lockin/assets/zh/next.webp", "接下来"],
+        "student": ["/lockin/assets/zh/student.webp", "学生"],
+        "agenda": ["/lockin/assets/zh/agenda.webp", "当天日程"],
+        "focus": ["/lockin/assets/zh/focus.webp", "专注"],
+        "widget-agenda": ["/lockin/assets/widget-agenda.webp", "快速日程"],
+        "widget-habits": ["/lockin/assets/widget-habits.webp", "习惯"],
+        "widget-hub": ["/lockin/assets/widget-hub.webp", "一览 · 仅限兼容设备"],
+        "widget-study": ["/lockin/assets/widget-study.webp", "学习卡片"]
+      }
+    </script>
+    <script src="/lockin/lockin.js" defer></script>
+  </head>
+  <body class="front">
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/lockin/zh/"
+          ><img width="40" height="40" src="/lockin/icon.png" alt="" />LockIn</a
+        >
+        <nav id="links">
+          <a href="/lockin/zh/#features">功能</a><a href="/lockin/zh/#layouts">布局</a
+          ><a href="/lockin/zh/gallery/">截图</a><a href="/lockin/zh/art/">壁纸</a
+          ><a href="/lockin/zh/support/">帮助</a>
+        </nav>
+        <div class="end">
+          <details class="languages">
+            <summary>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="9.4" />
+                <ellipse cx="12" cy="12" rx="4.4" ry="9.4" />
+                <path d="M3 9h18M3 15h18" /></svg
+              >简体中文<svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <div>
+              <a class="lang" lang="en" href="/lockin/" hreflang="en">English</a
+              ><a class="lang" lang="es" href="/lockin/es/" hreflang="es">Español</a
+              ><a class="lang" lang="zh" href="/lockin/zh/" hreflang="zh" aria-current="true"
+                >简体中文</a
+              >
+            </div>
+          </details>
+          <a href="/lockin/zh/#features" class="pill small">快速上手</a>
+          <button id="hamburger" aria-label="菜单" aria-controls="links" aria-expanded="false">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="lead">
+            <div class="badge">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  fill="currentColor"
+                  stroke="none"
+                  fill-rule="evenodd"
+                  d="M1 18a11 11 0 0 1 22 0z M6.8 13a1 1 0 1 0 .01 0m10.3 0a1 1 0 1 0 .01 0"
+                />
+                <path d="m4.7 4 3 5m11.6-5-3 5" /></svg
+              >Android 应用 · 测试中
+            </div>
+            <h1>今天的安排，<br /><span>一目了然。</span></h1>
+            <p>让日程、任务和习惯直接显示在 Android 锁屏上。无需解锁，即可知道下一步该做什么。</p>
+            <div class="ctas">
+              <a href="#features" class="pill"
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" /></svg
+                >探索功能</a
+              ><a class="pill outline" href="/lockin/zh/gallery/"
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2.5" y="3.5" width="19" height="17" rx="3" />
+                  <path d="m3 17 6-6 5 5 3-3 4 4" />
+                  <circle cx="16.5" cy="8.5" r="1.5" /></svg
+                >查看截图</a
+              >
+            </div>
+          </div>
+          <div class="show" data-set>
+            <div class="phones">
+              <button class="shot device left" data-zoom="focus" aria-label="放大 · 专注">
+                <img
+                  src="/lockin/assets/zh/focus.webp"
+                  alt="专注"
+                  decoding="async"
+                  fetchpriority="high"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i></button
+              ><button class="shot device right" data-zoom="month" aria-label="放大 · 月视图">
+                <img
+                  src="/lockin/assets/zh/month.webp"
+                  alt="月视图"
+                  decoding="async"
+                  fetchpriority="high"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i></button
+              ><button class="shot device center" data-zoom="week" aria-label="放大 · 周历与日程">
+                <img
+                  src="/lockin/assets/zh/week.webp"
+                  alt="周历与日程"
+                  decoding="async"
+                  fetchpriority="high"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i>
+              </button>
+            </div>
+            <div class="carousel" aria-label="布局">
+              <button aria-label="上一张" class="round" data-slide="-1">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m15 5-7 7 7 7" />
+                </svg>
+              </button>
+              <div>
+                <strong aria-live="polite">周历与日程</strong>
+                <div class="dots">
+                  <button aria-label="周历与日程" data-at="0" aria-pressed="true"></button
+                  ><button aria-label="月视图" data-at="1" aria-pressed="false"></button
+                  ><button aria-label="接下来" data-at="2" aria-pressed="false"></button
+                  ><button aria-label="学生" data-at="3" aria-pressed="false"></button
+                  ><button aria-label="当天日程" data-at="4" aria-pressed="false"></button
+                  ><button aria-label="专注" data-at="5" aria-pressed="false"></button>
+                </div>
+              </div>
+              <button aria-label="下一张" class="round" data-slide="1">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m9 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="trust wrap">
+          <div>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m12 2-8 3v6c0 5 4 9 8 11 4-2 8-6 8-11V5z" />
+              <path d="m8 12 2.5 2.5L16 9" /></svg
+            >无需 LockIn 账号
+          </div>
+          <div>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="5" width="18" height="16" rx="3" />
+              <path d="M3 10h18M8 3v4m8-4v4m-7 8 2 2 4-4" /></svg
+            >日历只读
+          </div>
+          <div>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M5.5 5.5 18.5 18.5" /></svg
+            >无广告
+          </div>
+          <div>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="6" y="2" width="12" height="20" rx="3" />
+              <path d="M11 18.5h2" /></svg
+            >支持 Android 8.0 及以上版本
+          </div>
+        </div>
+      </section>
+      <section id="features" class="wrap section">
+        <div class="kicker">功能</div>
+        <h2>从第一次打开到每天使用。</h2>
+        <p class="intro">选择主题，展开步骤，查看对应的应用界面。</p>
+        <div class="tabs">
+          <button data-topic="start" aria-pressed="true">快速上手</button
+          ><button data-topic="calendars" aria-pressed="false">日历</button
+          ><button data-topic="design" aria-pressed="false">设计</button
+          ><button data-topic="planner" aria-pressed="false">规划</button
+          ><button data-topic="focus" aria-pressed="false">专注与学习</button
+          ><button data-topic="privacy" aria-pressed="false">隐私与控制</button>
+        </div>
+        <div class="chapter" data-chapter="start">
+          <div class="stage" data-set>
+            <button class="shot device" data-zoom="26" aria-label="放大 · 语言">
+              <img src="/lockin/assets/zh/26.webp" alt="语言" decoding="async" loading="lazy" /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+          </div>
+          <div class="steps">
+            <details data-img="26" open>
+              <summary><span>01</span>选择语言</summary>
+              <p>可选择英语、西班牙语或简体中文。之后也可以在首页的“设置与语言”中切换。</p>
+              <div class="inline">
+                <button class="shot device" data-zoom="26" aria-label="放大 · 语言">
+                  <img
+                    src="/lockin/assets/zh/26.webp"
+                    alt="语言"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="25">
+              <summary><span>02</span>选择使用方式</summary>
+              <p>
+                LockIn 只在手机上保存年龄段。未满 18
+                岁或不愿透露年龄，仍可使用本地功能。在线连接和课表图片识别将保持关闭。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="25" aria-label="放大 · 年龄选项">
+                  <img
+                    src="/lockin/assets/zh/25.webp"
+                    alt="年龄选项"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="1">
+              <summary><span>03</span>试用示例周历</summary>
+              <p>
+                左右滑动浏览不同风格。用示例安排看看课程密集的周二如何显示，也可以从一张照片开始。无需注册
+                LockIn 账号。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="1" aria-label="放大 · 欢迎">
+                  <img
+                    src="/lockin/assets/zh/1.webp"
+                    alt="欢迎"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="5">
+              <summary><span>04</span>选择要显示的日历</summary>
+              <p>
+                在“日历”中仅启用想看的日历。第一次使用时，建议选一个本周有日程的日历，在预览中核对日期、时间和地点。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="5" aria-label="放大 · 选择日历">
+                  <img
+                    src="/lockin/assets/zh/5.webp"
+                    alt="选择日历"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="17">
+              <summary><span>05</span>应用到锁屏</summary>
+              <p>
+                确认日程详情后，轻点“应用壁纸”。如果 Android
+                提供“仅锁屏”选项，请优先选择。锁定手机，查看系统时钟下方的实际效果。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="17" aria-label="放大 · 应用壁纸">
+                  <img
+                    src="/lockin/assets/zh/17.webp"
+                    alt="应用壁纸"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="chapter" data-chapter="calendars" hidden>
+          <div class="stage" data-set>
+            <button class="shot device" data-zoom="6" aria-label="放大 · 日历连接">
+              <img
+                src="/lockin/assets/zh/6.webp"
+                alt="日历连接"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+          </div>
+          <div class="steps">
+            <details data-img="6" open>
+              <summary><span>01</span>合并多个日历</summary>
+              <p>
+                在“日历”中添加连接。可选本机日历、Google 日历、Microsoft / Outlook
+                或课表。每项连接都由你决定，LockIn 只读取日程，不会修改原始内容。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="6" aria-label="放大 · 日历连接">
+                  <img
+                    src="/lockin/assets/zh/6.webp"
+                    alt="日历连接"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="5">
+              <summary><span>02</span>连接 Google 或 Outlook</summary>
+              <p>
+                轻点“连接”，选择账号并在服务商处授权读取。如有提示，请在 Authenticator
+                中验证。逐个开启日历后刷新。学校或单位可能需要管理员批准。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="5" aria-label="放大 · 选择日历">
+                  <img
+                    src="/lockin/assets/zh/5.webp"
+                    alt="选择日历"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="6">
+              <summary><span>03</span>导入课表</summary>
+              <p>
+                选择导入，打开 .ics 文件或通过 HTTPS、webcal 直链订阅。可以手动刷新，或每 6、12、24
+                小时刷新。使用课表图片时，保存前请核对星期、教室与时间。一次只能使用一份导入的课表。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="6" aria-label="放大 · 日历连接">
+                  <img
+                    src="/lockin/assets/zh/6.webp"
+                    alt="日历连接"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="4">
+              <summary><span>04</span>一眼看懂本周安排</summary>
+              <p>
+                首页会显示当前预览。给长课程名设置简称，按日历配色，或隐藏周末，只看工作日。多项日程重叠时，可在网格下方查看当天的安排。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="4" aria-label="放大 · 首页">
+                  <img
+                    src="/lockin/assets/zh/4.webp"
+                    alt="首页"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="chapter" data-chapter="design" hidden>
+          <div class="stage" data-set>
+            <button class="shot device" data-zoom="7" aria-label="放大 · 精选风格">
+              <img
+                src="/lockin/assets/zh/7.webp"
+                alt="精选风格"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+          </div>
+          <div class="steps">
+            <details data-img="7" open>
+              <summary><span>01</span>挑选风格</summary>
+              <p>打开“设计”，浏览壁纸与布局的搭配。先预览再应用，也可以试试随机推荐。</p>
+              <div class="inline">
+                <button class="shot device" data-zoom="7" aria-label="放大 · 精选风格">
+                  <img
+                    src="/lockin/assets/zh/7.webp"
+                    alt="精选风格"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="3">
+              <summary><span>02</span>使用自己的照片</summary>
+              <p>
+                在首页轻点“照片”，通过 Android
+                照片选择器选一张图片并调整裁剪。预览可以看到日历周围保留了哪些画面。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="3" aria-label="放大 · 照片预览">
+                  <img
+                    src="/lockin/assets/zh/3.webp"
+                    alt="照片预览"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="9">
+              <summary><span>03</span>保持文字清晰</summary>
+              <p>
+                在“背景”中先试自动对比度。文字、底色和阴影会随图片调整。保存前可以比较浅色和深色文字。部分作品首次使用时需要下载。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="9" aria-label="放大 · 背景">
+                  <img
+                    src="/lockin/assets/zh/9.webp"
+                    alt="背景"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="8">
+              <summary><span>04</span>给时钟留出空间</summary>
+              <p>
+                打开“编辑当前样式”，选择“调整位置”。拖动各区块，为时钟和通知腾出空间，再保存位置。编辑器里的时钟仅作参考，实际时钟由
+                Android 显示。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="8" aria-label="放大 · 布局编辑">
+                  <img
+                    src="/lockin/assets/zh/8.webp"
+                    alt="布局编辑"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="24">
+              <summary><span>05</span>排列模块</summary>
+              <p>
+                打开“内容”。关闭日历可仅显示模块，也可添加任务、习惯、截止日期、学习卡片和计时器。显示本月或本年进度，拖动区块即可排序。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="24" aria-label="放大 · 内容">
+                  <img
+                    src="/lockin/assets/zh/24.webp"
+                    alt="内容"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="8">
+              <summary><span>06</span>保存并定时切换配置</summary>
+              <p>
+                为上课日和周末分别保存配置，按星期和时间自动切换。分享 .lockcal
+                文件只会传递名称和外观设置，不会发送照片、日程或规划内容。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="8" aria-label="放大 · 布局编辑">
+                  <img
+                    src="/lockin/assets/zh/8.webp"
+                    alt="布局编辑"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="chapter" data-chapter="planner" hidden>
+          <div class="stage" data-set>
+            <button class="shot device" data-zoom="10" aria-label="放大 · 任务">
+              <img src="/lockin/assets/zh/10.webp" alt="任务" decoding="async" loading="lazy" /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+          </div>
+          <div class="steps">
+            <details data-img="10" open>
+              <summary><span>01</span>随时查看任务</summary>
+              <p>
+                添加一次性或重复任务，在壁纸上启用任务模块并置顶今天的重点。完成后，任务会从待办列表移除。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="10" aria-label="放大 · 任务">
+                  <img
+                    src="/lockin/assets/zh/10.webp"
+                    alt="任务"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="22">
+              <summary><span>02</span>从学习组合开始</summary>
+              <p>任务列表为空时，可以试用学习组合。先建立复习计划，再根据自己的课程调整任务。</p>
+              <div class="inline">
+                <button class="shot device" data-zoom="22" aria-label="放大 · 学习组合">
+                  <img
+                    src="/lockin/assets/zh/22.webp"
+                    alt="学习组合"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="11">
+              <summary><span>03</span>置顶便签</summary>
+              <p>
+                在任务中打开置顶便签。写下一句提醒，例如自习室的位置。在锁屏上显示之前，先检查隐私设置。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="11" aria-label="放大 · 置顶便签">
+                  <img
+                    src="/lockin/assets/zh/11.webp"
+                    alt="置顶便签"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="12">
+              <summary><span>04</span>记录习惯</summary>
+              <p>
+                添加习惯，完成后打卡。查看连续天数和过去 12 周的记录。如果点错了，再次轻点即可撤销。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="12" aria-label="放大 · 习惯">
+                  <img
+                    src="/lockin/assets/zh/12.webp"
+                    alt="习惯"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="13">
+              <summary><span>05</span>设置倒计时</summary>
+              <p>
+                选择日程或输入日期。倒计时会在本机保存日期和标题的副本。用进度条或圆点查看离考试或旅行还有多久。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="13" aria-label="放大 · 倒计时">
+                  <img
+                    src="/lockin/assets/zh/13.webp"
+                    alt="倒计时"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="20">
+              <summary><span>06</span>查看实时预览</summary>
+              <p>
+                轻点规划页的眼睛图标查看效果。缺少模块时，可在设计中开启。隐藏模块不会删除其内容。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="20" aria-label="放大 · 实时预览">
+                  <img
+                    src="/lockin/assets/zh/20.webp"
+                    alt="实时预览"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="chapter" data-chapter="focus" hidden>
+          <div class="stage" data-set>
+            <button class="shot device" data-zoom="14" aria-label="放大 · 专注计时器">
+              <img
+                src="/lockin/assets/zh/14.webp"
+                alt="专注计时器"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+          </div>
+          <div class="steps">
+            <details data-img="14" open>
+              <summary><span>01</span>设置专注时长</summary>
+              <p>
+                在“规划”中打开专注计时器。设置 1 到 180 分钟，也可以关联一项任务。试试专注学习 25
+                分钟，然后放下手机。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="14" aria-label="放大 · 专注计时器">
+                  <img
+                    src="/lockin/assets/zh/14.webp"
+                    alt="专注计时器"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="focus-linked">
+              <summary><span>02</span>专注于关联任务</summary>
+              <p>
+                专注时可以看到关联任务。在计时器或 Android
+                通知中暂停和继续。如果计划改变，可以提前结束。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="focus-linked" aria-label="放大 · 关联任务">
+                  <img
+                    src="/lockin/assets/focus-linked.webp"
+                    alt="关联任务"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="break-running">
+              <summary><span>03</span>休息五分钟</summary>
+              <p>
+                专注结束后，可以选择休息五分钟。总结会分别显示专注时间和休息时间。准备好后再开始下一轮。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="break-running" aria-label="放大 · 番茄休息">
+                  <img
+                    src="/lockin/assets/break-running.webp"
+                    alt="番茄休息"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="16">
+              <summary><span>04</span>复习学习卡片</summary>
+              <p>
+                在“设置 → 实验室”试用示例卡片。可以导入含汉字、拼音和西班牙语的 .tsv 或 .txt
+                文件，也可以关联 AnkiDroid 牌组。在 LockIn 复习不会改变 Anki 的复习计划。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="16" aria-label="放大 · 学习卡片">
+                  <img
+                    src="/lockin/assets/zh/16.webp"
+                    alt="学习卡片"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="chapter" data-chapter="privacy" hidden>
+          <div class="stage" data-set>
+            <button class="shot device" data-zoom="18" aria-label="放大 · 日程隐私">
+              <img
+                src="/lockin/assets/zh/18.webp"
+                alt="日程隐私"
+                decoding="async"
+                loading="lazy"
+              /><i
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+              ></i>
+            </button>
+          </div>
+          <div class="steps">
+            <details data-img="18" open>
+              <summary><span>01</span>控制他人可见的内容</summary>
+              <p>
+                选择显示详情、隐藏名称和地点，或仅显示忙碌时段。私密和机密日程仍会受到保护。将隐私模式添加到
+                Android 快捷设置，即可快速隐藏敏感信息。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="18" aria-label="放大 · 日程隐私">
+                  <img
+                    src="/lockin/assets/zh/18.webp"
+                    alt="日程隐私"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="19">
+              <summary><span>02</span>锁屏打卡</summary>
+              <p>
+                在规划中显示并置顶项目，然后允许轻点壁纸。在支持此功能的手机上，显示完整详情后，轻点即可完成任务或切换习惯状态。任何拿到手机的人都能使用已开启的控制。输入文字需解锁。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="19" aria-label="放大 · 锁屏快捷操作">
+                  <img
+                    src="/lockin/assets/zh/19.webp"
+                    alt="锁屏快捷操作"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="controlEs">
+              <summary><span>03</span>使用通知控制</summary>
+              <p>
+                如果 Android
+                拦截触摸，在规划中轻点信息图标，开启通知控制并允许在锁屏显示通知。任务按钮有独立开关。隐私模式会隐藏这些快捷操作。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="controlEs" aria-label="放大 · 通知控制">
+                  <img
+                    src="/lockin/assets/controlEs.webp"
+                    alt="通知控制"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+            <details data-img="15">
+              <summary><span>04</span>调整阅读体验</summary>
+              <p>
+                在设置中选择 12 或 24
+                小时制、每周起始日以及是否减少动态效果。日程密集时，可以只显示工作日或为日程设置简称。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="15" aria-label="放大 · 设置">
+                  <img
+                    src="/lockin/assets/zh/15.webp"
+                    alt="设置"
+                    decoding="async"
+                    loading="lazy"
+                  /><i
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                  ></i>
+                </button>
+              </div>
+            </details>
+          </div>
+        </div>
+        <p class="caption">
+          以下为 Android 实机或模拟器截图，内容为示例数据。部分示例使用其他语言。
+        </p>
+      </section>
+      <section id="layouts">
+        <div class="wrap section">
+          <div class="kicker">布局</div>
+          <h2>每天都有合适的布局。</h2>
+          <p class="intro">比较六种真实的 Android 锁屏效果。选择视图，轻点截图放大查看。</p>
+          <div class="tabs">
+            <button data-layout="week" aria-pressed="true">周历与日程</button
+            ><button data-layout="month" aria-pressed="false">月视图</button
+            ><button data-layout="next" aria-pressed="false">接下来</button
+            ><button data-layout="student" aria-pressed="false">学生</button
+            ><button data-layout="agenda" aria-pressed="false">当天日程</button
+            ><button data-layout="focus" aria-pressed="false">专注</button>
+          </div>
+          <div class="modes" data-set>
+            <div class="mode" data-mode="week">
+              <button class="shot device" data-zoom="week" aria-label="放大 · 周历与日程">
+                <img
+                  src="/lockin/assets/zh/week.webp"
+                  alt="周历与日程"
+                  decoding="async"
+                  loading="lazy"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i>
+              </button>
+              <div>
+                <span>周历与日程</span>
+                <h3>安排忙碌的一周</h3>
+                <p>先看一周的网格，再阅读下方当天的时间和地点。只需要网格时，可以选标准周视图。</p>
+                <a href="/lockin/zh/gallery/" class="pill outline"
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="2.5" y="3.5" width="19" height="17" rx="3" />
+                    <path d="m3 17 6-6 5 5 3-3 4 4" />
+                    <circle cx="16.5" cy="8.5" r="1.5" /></svg
+                  >查看截图</a
+                >
+              </div>
+            </div>
+            <div class="mode" data-mode="month" hidden>
+              <button class="shot device" data-zoom="month" aria-label="放大 · 月视图">
+                <img
+                  src="/lockin/assets/zh/month.webp"
+                  alt="月视图"
+                  decoding="async"
+                  loading="lazy"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i>
+              </button>
+              <div>
+                <span>月视图</span>
+                <h3>把握整月节奏</h3>
+                <p>查看今天在整个月中的位置和下方的日程，估算距离考试、截止日期或旅行还有几周。</p>
+                <a href="/lockin/zh/gallery/" class="pill outline"
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="2.5" y="3.5" width="19" height="17" rx="3" />
+                    <path d="m3 17 6-6 5 5 3-3 4 4" />
+                    <circle cx="16.5" cy="8.5" r="1.5" /></svg
+                  >查看截图</a
+                >
+              </div>
+            </div>
+            <div class="mode" data-mode="next" hidden>
+              <button class="shot device" data-zoom="next" aria-label="放大 · 接下来">
+                <img
+                  src="/lockin/assets/zh/next.webp"
+                  alt="接下来"
+                  decoding="async"
+                  loading="lazy"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i>
+              </button>
+              <div>
+                <span>接下来</span>
+                <h3>下一节课是什么</h3>
+                <p>
+                  在学生布局中选择“接下来”。课间优先显示下一节课的科目、开始时间和教室，其余课程列在下方。
+                </p>
+                <a href="/lockin/zh/gallery/" class="pill outline"
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="2.5" y="3.5" width="19" height="17" rx="3" />
+                    <path d="m3 17 6-6 5 5 3-3 4 4" />
+                    <circle cx="16.5" cy="8.5" r="1.5" /></svg
+                  >查看截图</a
+                >
+              </div>
+            </div>
+            <div class="mode" data-mode="student" hidden>
+              <button class="shot device" data-zoom="student" aria-label="放大 · 学生">
+                <img
+                  src="/lockin/assets/zh/student.webp"
+                  alt="学生"
+                  decoding="async"
+                  loading="lazy"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i>
+              </button>
+              <div>
+                <span>学生</span>
+                <h3>快速找到教室</h3>
+                <p>
+                  今天的课程和接下来几天的安排放在一起。高亮的日期和教室标签让你轻松找到下一节课。
+                </p>
+                <a href="/lockin/zh/gallery/" class="pill outline"
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="2.5" y="3.5" width="19" height="17" rx="3" />
+                    <path d="m3 17 6-6 5 5 3-3 4 4" />
+                    <circle cx="16.5" cy="8.5" r="1.5" /></svg
+                  >查看截图</a
+                >
+              </div>
+            </div>
+            <div class="mode" data-mode="agenda" hidden>
+              <button class="shot device" data-zoom="agenda" aria-label="放大 · 当天日程">
+                <img
+                  src="/lockin/assets/zh/agenda.webp"
+                  alt="当天日程"
+                  decoding="async"
+                  loading="lazy"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i>
+              </button>
+              <div>
+                <span>当天日程</span>
+                <h3>看清每项安排</h3>
+                <p>紧凑周历配合更大的日程列表。同一天有多项安排时，也能分清每个时间段。</p>
+                <a href="/lockin/zh/gallery/" class="pill outline"
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="2.5" y="3.5" width="19" height="17" rx="3" />
+                    <path d="m3 17 6-6 5 5 3-3 4 4" />
+                    <circle cx="16.5" cy="8.5" r="1.5" /></svg
+                  >查看截图</a
+                >
+              </div>
+            </div>
+            <div class="mode" data-mode="focus" hidden>
+              <button class="shot device" data-zoom="focus" aria-label="放大 · 专注">
+                <img
+                  src="/lockin/assets/zh/focus.webp"
+                  alt="专注"
+                  decoding="async"
+                  loading="lazy"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i>
+              </button>
+              <div>
+                <span>专注</span>
+                <h3>专注今天</h3>
+                <p>
+                  突出显示当前或即将开始的日程，一眼看清起止时间。这个布局与专注计时器可以分别使用。
+                </p>
+                <a href="/lockin/zh/gallery/" class="pill outline"
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="2.5" y="3.5" width="19" height="17" rx="3" />
+                    <path d="m3 17 6-6 5 5 3-3 4 4" />
+                    <circle cx="16.5" cy="8.5" r="1.5" /></svg
+                  >查看截图</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="artpromo wrap section">
+        <div class="artline">
+          <img loading="lazy" alt="" src="/lockin/assets/art/thumb_calm_golden_gorge.webp" /><img
+            loading="lazy"
+            alt=""
+            src="/lockin/assets/art/thumb_bold_indigo_carp.webp"
+          /><img
+            loading="lazy"
+            alt=""
+            src="/lockin/assets/art/thumb_seasonal_cherry_at_night.webp"
+          /><img
+            loading="lazy"
+            alt=""
+            src="/lockin/assets/art/thumb_seasonal_summer_dahlia.webp"
+          /><img loading="lazy" alt="" src="/lockin/assets/art/thumb_calm_moonlit_bay.webp" /><img
+            loading="lazy"
+            alt=""
+            src="/lockin/assets/art/thumb_study_fern_negative.webp"
+          />
+        </div>
+        <div>
+          <div class="kicker">壁纸</div>
+          <h2>39 款背景，也能用自己的照片。</h2>
+          <p class="intro">
+            浏览 LockIn
+            应用里的原始缩略图。可以搭配日历，也可以使用手机中的照片。部分系列首次使用需要下载。
+          </p>
+          <a class="pill" href="/lockin/zh/art/">查看全部壁纸和署名</a>
+        </div>
+      </section>
+      <section class="widgets">
+        <div class="wrap section">
+          <div class="kicker">小组件</div>
+          <h2>主屏幕上也能一眼查看。</h2>
+          <p class="intro">
+            长按 Android 主屏幕空白处，选择“小组件”，找到
+            LockIn，拖到合适的位置并调整大小。可用选项取决于 Android 版本和启动器。
+          </p>
+          <div data-set class="wgrid">
+            <figure>
+              <button class="shot tile" data-zoom="widget-agenda" aria-label="放大 · 快速日程">
+                <img
+                  src="/lockin/assets/widget-agenda.webp"
+                  alt="快速日程"
+                  decoding="async"
+                  loading="lazy"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i>
+              </button>
+              <figcaption>快速日程</figcaption>
+            </figure>
+            <figure>
+              <button class="shot tile" data-zoom="widget-habits" aria-label="放大 · 习惯">
+                <img
+                  src="/lockin/assets/widget-habits.webp"
+                  alt="习惯"
+                  decoding="async"
+                  loading="lazy"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i>
+              </button>
+              <figcaption>习惯</figcaption>
+            </figure>
+            <figure>
+              <button
+                class="shot tile"
+                data-zoom="widget-hub"
+                aria-label="放大 · 一览 · 仅限兼容设备"
+              >
+                <img
+                  src="/lockin/assets/widget-hub.webp"
+                  alt="一览 · 仅限兼容设备"
+                  decoding="async"
+                  loading="lazy"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i>
+              </button>
+              <figcaption>一览 · 仅限兼容设备</figcaption>
+            </figure>
+            <figure>
+              <button class="shot tile" data-zoom="widget-study" aria-label="放大 · 学习卡片">
+                <img
+                  src="/lockin/assets/widget-study.webp"
+                  alt="学习卡片"
+                  decoding="async"
+                  loading="lazy"
+                /><i
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
+                ></i>
+              </button>
+              <figcaption>学习卡片</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="wrap section qa">
+        <div>
+          <div class="kicker">帮助</div>
+          <h2>关于 LockIn 的常见问题</h2>
+          <a class="morelink" href="/lockin/zh/support/">联系与隐私请求</a>
+        </div>
+        <div class="questions">
+          <details>
+            <summary>在哪里下载 LockIn？</summary>
+            <p>
+              LockIn 目前处于邀请测试阶段，适用于 Android 8.0
+              及以上版本。网站向所有人开放，不提供安装包下载。
+            </p>
+          </details>
+          <details>
+            <summary>我的锁屏能使用吗？</summary>
+            <p>
+              动态壁纸可用的位置由 Android
+              和手机厂商决定。建议仅应用到锁屏。若与主屏幕共用壁纸，LockIn
+              默认只显示日期。开启详情后，主屏幕也可能显示这些信息。
+            </p>
+          </details>
+          <details>
+            <summary>为什么看不到日程？</summary>
+            <p>
+              检查已选日历和当前周。本机日历需要 Android 日历权限。使用 Google 或 Outlook
+              时，请完成登录，选中包含该日程的日历并刷新。订阅用户请检查订阅直链。
+            </p>
+          </details>
+          <details>
+            <summary>时钟挡住了日程怎么办？</summary>
+            <p>
+              在设计中调整位置，把日历向下移动。锁屏后检查效果。如果手机支持，也可以在 Android
+              设置里换用较小的时钟。
+            </p>
+          </details>
+          <details>
+            <summary>谁能看到我的信息？</summary>
+            <p>
+              任何看到手机的人都可能看到已显示的内容，包括小组件。可以隐藏敏感文字或仅显示忙碌时段。LockIn
+              没有日历服务器。可选服务直接与手机通信。有关本地存储和 SDK 的细节，请查看隐私政策。
+            </p>
+          </details>
+          <details>
+            <summary>离线也能用吗？</summary>
+            <p>
+              本地规划工具和已导入的文件可离线使用。在线日历需要联网才能更新，最近的受保护视图可能暂时可用。建议提前下载所需壁纸。
+            </p>
+          </details>
+          <details>
+            <summary>如何删除数据？</summary>
+            <p>
+              可删除单个项目、断开服务连接或在设置中重置本地数据。原始日历、照片和 AnkiDroid
+              笔记会保留。请另行在服务商处撤销授权。妥善保管导出的规划备份，并删除不再需要的副本。
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="/lockin/zh/"
+          ><img width="40" height="40" src="/lockin/icon.png" alt="" />LockIn</a
+        ><span>Android 测试版</span>
+        <nav>
+          <a href="/lockin/zh/#features">功能</a><a href="/lockin/zh/#layouts">布局</a
+          ><a href="/lockin/zh/gallery/">截图</a><a href="/lockin/zh/art/">壁纸</a
+          ><a href="/lockin/zh/support/">帮助</a><a href="/lockin/zh/privacy/">隐私政策</a>
+        </nav>
+      </div>
+    </footer>
+    <dialog aria-label="截图">
+      <div class="viewer">
+        <button aria-label="关闭" class="close round">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m5 5 14 14M5 19 19 5" />
+          </svg>
+        </button>
+        <button aria-label="上一张" class="prev round">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m15 5-7 7 7 7" />
+          </svg>
+        </button>
+        <figure>
+          <img alt="" />
+          <figcaption></figcaption>
+        </figure>
+        <button aria-label="下一张" class="next round">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m9 5 7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>
