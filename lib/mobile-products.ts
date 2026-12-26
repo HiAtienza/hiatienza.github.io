@@ -11,7 +11,7 @@ export const mobileProjects = {
       name: "LockIn",
       context: "Independent Android product · planning, focus and study",
       problem:
-        "My university timetable was scattered across apps and screenshots. I wanted the next class, its time and its room to stay easy to find on the screen I already checked.",
+        "You unlock your phone to find a classroom and get pulled into a social feed. What if you could see the room and the time before unlocking?",
       role: "Product concept, interaction design, Android development and release coordination, with Codex-assisted implementation",
       tech: [
         "Kotlin",
@@ -23,7 +23,7 @@ export const mobileProjects = {
       ],
       status: "Google Play internal testing · Android 0.1.11 (12) · 13 Oct 2026",
       summary:
-        "Turn the Android wallpaper into a personal planning panel. Selected calendars, tasks, habits, focus sessions and study cards share a modular layout, with a preview to check what fits before applying it.",
+        "LockIn puts your calendar and tasks on your Android lock screen. See what’s next, when and where. Keep the apps you need and choose when to open them.",
       facts: [
         {
           title: "A layout with priorities",
@@ -88,7 +88,7 @@ export const mobileProjects = {
       name: "LockIn",
       context: "Producto Android independiente · planificación, enfoque y estudio",
       problem:
-        "Mi horario universitario estaba repartido entre apps y capturas. Quería encontrar la próxima clase, su hora y su aula en la pantalla que ya consultaba.",
+        "Desbloqueas el móvil para buscar el aula y acabas en Instagram. ¿Y si pudieras ver la hora y el aula antes de desbloquearlo?",
       role: "Concepto de producto, diseño de interacción, desarrollo Android y coordinación de versiones, con implementación asistida por Codex",
       tech: [
         "Kotlin",
@@ -100,7 +100,7 @@ export const mobileProjects = {
       ],
       status: "Pruebas internas de Google Play · Android 0.1.11 (12) · 13 oct 2026",
       summary:
-        "Convierte el fondo de Android en un panel personal de planificación. Calendarios seleccionados, tareas, hábitos, enfoque y tarjetas de estudio comparten una distribución modular, con vista previa para comprobar qué cabe antes de aplicar.",
+        "LockIn integra tu calendario y tus tareas en el fondo de la pantalla de bloqueo de Android. Ves qué toca, cuándo y dónde. Conservas tus apps y decides cuándo abrirlas.",
       facts: [
         {
           title: "Una distribución con prioridades",

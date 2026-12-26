@@ -23,6 +23,14 @@ for (const [folder, lang] of [
       await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
       await expect(page.locator("body")).not.toContainText(/[\w.+-]+@[\w.-]+\.[a-z]+/i);
       if (path === "") {
+        const words =
+          lang === "es"
+            ? ["Instagram", "sin desbloquear"]
+            : lang === "en"
+              ? ["Instagram", "without unlocking"]
+              : ["刷起了手机", "锁屏"];
+        for (const word of words) await expect(page.locator(".lead")).toContainText(word);
+        await expect(page.locator(".phones .center img")).toBeVisible();
         const title = page.locator(".carousel strong");
         const initial = await title.innerText();
         const hero = page.locator(".phones .center img");

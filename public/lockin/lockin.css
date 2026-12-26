@@ -297,7 +297,7 @@ nav a:hover,
   height: 21px;
 }
 .lead h1 {
-  font-size: clamp(3.4rem, 6.45vw, 6.12rem);
+  font-size: clamp(3.1rem, 5.75vw, 5.5rem);
   margin: 27px 0 24px;
   line-height: 1.01;
   letter-spacing: -0.038em;
@@ -927,7 +927,7 @@ body:has(dialog[open]) {
     font-size: 0.94rem;
   }
   .lead h1 {
-    font-size: 6.6vw;
+    font-size: 5.8vw;
   }
   .brand {
     font-size: 1.58rem;
@@ -1073,7 +1073,7 @@ body:has(dialog[open]) {
     padding-block: 4px;
   }
   .lead h1 {
-    font-size: clamp(2.95rem, 12vw, 4.6rem);
+    font-size: clamp(2.25rem, 10.8vw, 4.4rem);
     margin: 18px 0;
   }
   .lead p {
@@ -1276,7 +1276,7 @@ body:has(dialog[open]) {
     gap: 5px;
   }
   .lead h1 {
-    font-size: 12vw;
+    font-size: 10.8vw;
   }
 }
 @media (prefers-reduced-motion: reduce) {
