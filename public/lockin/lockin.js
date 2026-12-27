@@ -121,6 +121,68 @@ all(".chapter").forEach((c) => {
 });
 let playlist = [],
   pos = 0;
+// Keep at most one speculative download. A click promotes the same request.
+let pending;
+function original(src, priority) {
+  if (pending?.getAttribute("src") !== src) {
+    const image = new Image();
+    image.fetchPriority = priority;
+    image.onerror = () => {
+      if (pending === image) pending = undefined;
+    };
+    image.src = src;
+    pending = image;
+  } else if (priority === "high") {
+    pending.fetchPriority = priority;
+  }
+  return pending;
+}
+function canWarm() {
+  const net = navigator.connection;
+  return (
+    !document.hidden &&
+    !dlg.open &&
+    !net?.saveData &&
+    !matchMedia("(prefers-reduced-data: reduce)").matches &&
+    !["slow-2g", "2g", "3g"].includes(net?.effectiveType)
+  );
+}
+const featured = $(".phones .center, .tiles [data-zoom=week]");
+if (featured && "IntersectionObserver" in window) {
+  // Leave the first paint to the previews. Skip deep links and background tabs.
+  window.addEventListener(
+    "load",
+    () => {
+      if (!canWarm() || pending) return;
+      const visible = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting || entry.intersectionRatio < 0.25) return;
+          visible.disconnect();
+          if (canWarm() && !pending && $("img", featured).naturalWidth)
+            original(labels[featured.dataset.zoom][0], "low");
+        },
+        { threshold: 0.25 }
+      );
+      visible.observe(featured);
+    },
+    { once: true }
+  );
+}
+function hint(event) {
+  const shot = event.target.closest(".shot:not(.left):not(.right)");
+  if (!shot || !canWarm() || (pending && !pending.complete)) return;
+  const src = labels[shot.dataset.zoom][0];
+  if (preview(src) !== src) original(src, "low");
+}
+document.addEventListener("focusin", hint);
+// Do not download originals for a finger scrolling through the gallery.
+all(".shot").forEach((shot) => {
+  let timer;
+  shot.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") timer = setTimeout(() => hint(event), 200);
+  });
+  shot.addEventListener("pointerleave", () => clearTimeout(timer));
+});
 function view(n) {
   pos = (n + playlist.length) % playlist.length;
   const [src, alt] = labels[playlist[pos]];
@@ -128,13 +190,18 @@ function view(n) {
   viewer.scrollTop = 0;
   const im = $("img", viewer);
   const small = preview(src);
-  im.src = small;
-  if (small !== src) {
-    const full = new Image();
-    full.onload = () => {
-      if (dlg.open && labels[playlist[pos]][0] === src) im.src = src;
-    };
-    full.src = src;
+  if (small === src) {
+    im.src = src;
+  } else {
+    const full = original(src, "high");
+    if (full.naturalWidth && full.complete) {
+      im.src = src;
+    } else {
+      im.src = small;
+      full.onload = () => {
+        if (dlg.open && labels[playlist[pos]][0] === src) im.src = src;
+      };
+    }
   }
   im.alt = alt;
   $("figcaption", viewer).textContent = alt + "  ·  " + (pos + 1) + " / " + playlist.length;

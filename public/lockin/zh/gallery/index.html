@@ -3,6 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="preload"
+      as="image"
+      href="/lockin/assets/zh/week-preview.webp"
+      fetchpriority="high"
+    />
     <title>走进 LockIn · LockIn</title>
     <meta
       name="description"
@@ -21,13 +27,6 @@
     <meta property="og:url" content="https://hiatienza.github.io/lockin/zh/gallery/" />
     <meta name="theme-color" content="#080d19" />
     <link rel="icon" href="/lockin/icon.png" />
-    <link
-      rel="preload"
-      href="/lockin/assets/bricolage-grotesque-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
     <link rel="stylesheet" href="/lockin/lockin.css" />
     <script type="application/json" id="screen-map">
       {
@@ -76,7 +75,7 @@
         "widget-study": ["/lockin/assets/widget-study.webp", "学习卡片"]
       }
     </script>
-    <script src="/lockin/lockin.js" defer></script>
+    <script src="/lockin/lockin.js?v=2" defer></script>
   </head>
   <body class="inside">
     <header>
@@ -182,7 +181,7 @@
                 src="/lockin/assets/zh/week-preview.webp"
                 alt="周历与日程"
                 decoding="async"
-                loading="lazy"
+                fetchpriority="high"
               /><i
                 ><svg
                   aria-hidden="true"
@@ -1140,7 +1139,7 @@
           </svg>
         </button>
         <figure>
-          <img alt="" />
+          <img alt="" fetchpriority="high" />
           <figcaption></figcaption>
         </figure>
         <button aria-label="下一张" class="next round">
