@@ -127,8 +127,19 @@ function original(src, priority) {
   if (pending?.getAttribute("src") !== src) {
     const image = new Image();
     image.fetchPriority = priority;
+    // Let the browser select the full-size encoding before starting a request.
+    // The WebP is also the fallback if the AVIF fails to transfer or decode.
+    if (src.endsWith("/week.webp")) {
+      const picture = document.createElement("picture");
+      const source = document.createElement("source");
+      source.type = "image/avif";
+      source.srcset = src.replace(/\.webp$/, ".avif");
+      picture.append(source, image);
+    }
     image.onerror = () => {
-      if (pending === image) pending = undefined;
+      if (image.currentSrc.endsWith(".avif")) {
+        image.parentNode.querySelector("source").remove();
+      } else if (pending === image) pending = undefined;
     };
     image.src = src;
     pending = image;
@@ -147,26 +158,46 @@ function canWarm() {
     !["slow-2g", "2g", "3g"].includes(net?.effectiveType)
   );
 }
+// Native lazy loading can fetch this decorative strip several screens early.
+const strip = $(".artline");
+if (strip) {
+  const reveal = () => {
+    for (const tile of all("img[data-src]", strip)) {
+      tile.src = tile.dataset.src;
+      tile.removeAttribute("data-src");
+    }
+  };
+  if ("IntersectionObserver" in window) {
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        near.disconnect();
+        reveal();
+      },
+      { rootMargin: "450px 0px" }
+    );
+    near.observe(strip);
+  } else reveal();
+}
 const featured = $(".phones .center, .tiles [data-zoom=week]");
 if (featured && "IntersectionObserver" in window) {
-  // Leave the first paint to the previews. Skip deep links and background tabs.
-  window.addEventListener(
-    "load",
-    () => {
-      if (!canWarm() || pending) return;
-      const visible = new IntersectionObserver(
-        ([entry]) => {
-          if (!entry.isIntersecting || entry.intersectionRatio < 0.25) return;
-          visible.disconnect();
-          if (canWarm() && !pending && $("img", featured).naturalWidth)
-            original(labels[featured.dataset.zoom][0], "low");
-        },
-        { threshold: 0.25 }
-      );
-      visible.observe(featured);
-    },
-    { once: true }
-  );
+  // The visible preview is the only dependency. Fonts and unrelated assets
+  // can still be loading when the visitor opens the viewer.
+  const lead = $("img", featured);
+  const observe = () => {
+    if (!lead.naturalWidth || pending) return;
+    const visible = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.25) return;
+        visible.disconnect();
+        if (canWarm() && !pending) original(labels[featured.dataset.zoom][0], "low");
+      },
+      { threshold: 0.25 }
+    );
+    visible.observe(featured);
+  };
+  if (lead.complete) observe();
+  else lead.addEventListener("load", observe, { once: true });
 }
 function hint(event) {
   const shot = event.target.closest(".shot:not(.left):not(.right)");
@@ -195,11 +226,11 @@ function view(n) {
   } else {
     const full = original(src, "high");
     if (full.naturalWidth && full.complete) {
-      im.src = src;
+      im.src = full.currentSrc;
     } else {
       im.src = small;
       full.onload = () => {
-        if (dlg.open && labels[playlist[pos]][0] === src) im.src = src;
+        if (dlg.open && labels[playlist[pos]][0] === src) im.src = full.currentSrc;
       };
     }
   }

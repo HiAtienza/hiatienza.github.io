@@ -75,7 +75,7 @@
         "widget-study": ["/lockin/assets/widget-study.webp", "Study cards"]
       }
     </script>
-    <script src="/lockin/lockin.js?v=2" defer></script>
+    <script src="/lockin/lockin.js?v=3" defer></script>
   </head>
   <body class="front">
     <header>
@@ -382,6 +382,8 @@
           <div class="stage" data-set>
             <button class="shot device" data-zoom="26" aria-label="Enlarge · Language">
               <img
+                width="720"
+                height="1480"
                 src="/lockin/assets/en/26.webp"
                 alt="Language"
                 decoding="async"
@@ -410,6 +412,8 @@
               <div class="inline">
                 <button class="shot device" data-zoom="26" aria-label="Enlarge · Language">
                   <img
+                    width="720"
+                    height="1480"
                     src="/lockin/assets/en/26.webp"
                     alt="Language"
                     decoding="async"
@@ -1397,6 +1401,8 @@
                   alt="Week + agenda"
                   decoding="async"
                   loading="lazy"
+                  width="480"
+                  height="1078"
                 /><i
                   ><svg
                     aria-hidden="true"
@@ -1660,24 +1666,42 @@
       </section>
       <section class="artpromo wrap section">
         <div class="artline">
-          <img loading="lazy" alt="" src="/lockin/assets/art/thumb_calm_golden_gorge.webp" /><img
-            loading="lazy"
+          <img alt="" data-src="/lockin/assets/art/thumb_calm_golden_gorge.webp" /><img
             alt=""
-            src="/lockin/assets/art/thumb_bold_indigo_carp.webp"
-          /><img
-            loading="lazy"
+            data-src="/lockin/assets/art/thumb_bold_indigo_carp.webp"
+          /><img alt="" data-src="/lockin/assets/art/thumb_seasonal_cherry_at_night.webp" /><img
             alt=""
-            src="/lockin/assets/art/thumb_seasonal_cherry_at_night.webp"
-          /><img
-            loading="lazy"
+            data-src="/lockin/assets/art/thumb_seasonal_summer_dahlia.webp"
+          /><img alt="" data-src="/lockin/assets/art/thumb_calm_moonlit_bay.webp" /><img
             alt=""
-            src="/lockin/assets/art/thumb_seasonal_summer_dahlia.webp"
-          /><img loading="lazy" alt="" src="/lockin/assets/art/thumb_calm_moonlit_bay.webp" /><img
-            loading="lazy"
-            alt=""
-            src="/lockin/assets/art/thumb_study_fern_negative.webp"
+            data-src="/lockin/assets/art/thumb_study_fern_negative.webp"
           />
         </div>
+        <noscript
+          ><style>
+            .artline:has(img[data-src]) {
+              display: none;
+            }
+          </style>
+          <div class="artline">
+            <img loading="lazy" alt="" src="/lockin/assets/art/thumb_calm_golden_gorge.webp" /><img
+              loading="lazy"
+              alt=""
+              src="/lockin/assets/art/thumb_bold_indigo_carp.webp"
+            /><img
+              loading="lazy"
+              alt=""
+              src="/lockin/assets/art/thumb_seasonal_cherry_at_night.webp"
+            /><img
+              loading="lazy"
+              alt=""
+              src="/lockin/assets/art/thumb_seasonal_summer_dahlia.webp"
+            /><img loading="lazy" alt="" src="/lockin/assets/art/thumb_calm_moonlit_bay.webp" /><img
+              loading="lazy"
+              alt=""
+              src="/lockin/assets/art/thumb_study_fern_negative.webp"
+            /></div
+        ></noscript>
         <div>
           <div class="kicker">Wallpapers</div>
           <h2>39 backgrounds. Or your own photo.</h2>

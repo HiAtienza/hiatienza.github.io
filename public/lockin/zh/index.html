@@ -75,7 +75,7 @@
         "widget-study": ["/lockin/assets/widget-study.webp", "学习卡片"]
       }
     </script>
-    <script src="/lockin/lockin.js?v=2" defer></script>
+    <script src="/lockin/lockin.js?v=3" defer></script>
   </head>
   <body class="front">
     <header>
@@ -375,7 +375,14 @@
         <div class="chapter" data-chapter="start">
           <div class="stage" data-set>
             <button class="shot device" data-zoom="26" aria-label="放大 · 语言">
-              <img src="/lockin/assets/zh/26.webp" alt="语言" decoding="async" loading="lazy" /><i
+              <img
+                width="720"
+                height="1480"
+                src="/lockin/assets/zh/26.webp"
+                alt="语言"
+                decoding="async"
+                loading="lazy"
+              /><i
                 ><svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
@@ -396,6 +403,8 @@
               <div class="inline">
                 <button class="shot device" data-zoom="26" aria-label="放大 · 语言">
                   <img
+                    width="720"
+                    height="1480"
                     src="/lockin/assets/zh/26.webp"
                     alt="语言"
                     decoding="async"
@@ -1329,6 +1338,8 @@
                   alt="周历与日程"
                   decoding="async"
                   loading="lazy"
+                  width="480"
+                  height="1078"
                 /><i
                   ><svg
                     aria-hidden="true"
@@ -1579,24 +1590,42 @@
       </section>
       <section class="artpromo wrap section">
         <div class="artline">
-          <img loading="lazy" alt="" src="/lockin/assets/art/thumb_calm_golden_gorge.webp" /><img
-            loading="lazy"
+          <img alt="" data-src="/lockin/assets/art/thumb_calm_golden_gorge.webp" /><img
             alt=""
-            src="/lockin/assets/art/thumb_bold_indigo_carp.webp"
-          /><img
-            loading="lazy"
+            data-src="/lockin/assets/art/thumb_bold_indigo_carp.webp"
+          /><img alt="" data-src="/lockin/assets/art/thumb_seasonal_cherry_at_night.webp" /><img
             alt=""
-            src="/lockin/assets/art/thumb_seasonal_cherry_at_night.webp"
-          /><img
-            loading="lazy"
+            data-src="/lockin/assets/art/thumb_seasonal_summer_dahlia.webp"
+          /><img alt="" data-src="/lockin/assets/art/thumb_calm_moonlit_bay.webp" /><img
             alt=""
-            src="/lockin/assets/art/thumb_seasonal_summer_dahlia.webp"
-          /><img loading="lazy" alt="" src="/lockin/assets/art/thumb_calm_moonlit_bay.webp" /><img
-            loading="lazy"
-            alt=""
-            src="/lockin/assets/art/thumb_study_fern_negative.webp"
+            data-src="/lockin/assets/art/thumb_study_fern_negative.webp"
           />
         </div>
+        <noscript
+          ><style>
+            .artline:has(img[data-src]) {
+              display: none;
+            }
+          </style>
+          <div class="artline">
+            <img loading="lazy" alt="" src="/lockin/assets/art/thumb_calm_golden_gorge.webp" /><img
+              loading="lazy"
+              alt=""
+              src="/lockin/assets/art/thumb_bold_indigo_carp.webp"
+            /><img
+              loading="lazy"
+              alt=""
+              src="/lockin/assets/art/thumb_seasonal_cherry_at_night.webp"
+            /><img
+              loading="lazy"
+              alt=""
+              src="/lockin/assets/art/thumb_seasonal_summer_dahlia.webp"
+            /><img loading="lazy" alt="" src="/lockin/assets/art/thumb_calm_moonlit_bay.webp" /><img
+              loading="lazy"
+              alt=""
+              src="/lockin/assets/art/thumb_study_fern_negative.webp"
+            /></div
+        ></noscript>
         <div>
           <div class="kicker">壁纸</div>
           <h2>39 款背景，也能用自己的照片。</h2>

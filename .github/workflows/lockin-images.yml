@@ -1,0 +1,22 @@
+name: Check live LockIn images
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    if: github.repository == 'HiAtienza/hiatienza.github.io' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install chromium --only-shell
+      - run: node scripts/lockin-image-check.mjs
