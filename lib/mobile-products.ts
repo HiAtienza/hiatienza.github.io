@@ -2,7 +2,7 @@ import type { Locale, Project, ProjectSlug } from "@/lib/site-data";
 
 export type MobileProjectSlug = Extract<ProjectSlug, "lock-in" | "setline">;
 
-// Owner-supplied briefs and selected release / QA receipts, 13 October 2026.
+// LockIn development builds and Google Play tester access are tracked separately.
 export const mobileProjects = {
   en: {
     "lock-in": {
@@ -21,9 +21,9 @@ export const mobileProjects = {
         "Canvas",
         "Microsoft Graph"
       ],
-      status: "Google Play internal testing · Android 0.1.11 (12) · 13 Oct 2026",
+      status: "Android 0.1.12 · Build 14 · Private testing",
       summary:
-        "LockIn puts your calendar and tasks on your Android lock screen. See what’s next, when and where. Keep the apps you need and choose when to open them.",
+        "I designed LockIn to answer one question before I unlock my phone. Where do I need to be next? A live Android wallpaper puts the room, time and next task alongside the system clock.",
       facts: [
         {
           title: "A layout with priorities",
@@ -43,8 +43,8 @@ export const mobileProjects = {
         }
       ],
       limitation:
-        "Wallpaper placement and interaction depend on Android and the manufacturer. Selected OnePlus checks are documented for 0.1.9; Redmi Note 11 validation of the 0.1.11 setup guide remains pending. Demonstration renders and emulator captures are labelled separately from physical-device evidence.",
-      next: "Validate the Xiaomi / Redmi / POCO setup guide on the tester’s Redmi Note 11 and continue checking legibility, capacity and background behavior across devices."
+        "The design examples use Android emulator captures with sample data. The earlier OnePlus checks are labelled by version. Android controls wallpaper placement and may intercept touches on the lock screen.",
+      next: "Compare the time it takes to find a classroom in Student and Next up, including with larger text and different system clocks."
     },
     setline: {
       slug: "setline",
@@ -98,9 +98,9 @@ export const mobileProjects = {
         "Canvas",
         "Microsoft Graph"
       ],
-      status: "Pruebas internas de Google Play · Android 0.1.11 (12) · 13 oct 2026",
+      status: "Android 0.1.12 · Compilación 14 · Pruebas privadas",
       summary:
-        "LockIn integra tu calendario y tus tareas en el fondo de la pantalla de bloqueo de Android. Ves qué toca, cuándo y dónde. Conservas tus apps y decides cuándo abrirlas.",
+        "Diseñé LockIn para responder a una pregunta antes de desbloquear el móvil. ¿Dónde tengo que estar ahora? Un fondo animado de Android muestra el aula, la hora y la próxima tarea junto al reloj del sistema.",
       facts: [
         {
           title: "Una distribución con prioridades",
@@ -120,8 +120,8 @@ export const mobileProjects = {
         }
       ],
       limitation:
-        "La colocación e interacción del fondo dependen de Android y del fabricante. Hay comprobaciones seleccionadas en OnePlus para 0.1.9; la guía de 0.1.11 sigue pendiente de validación en Redmi Note 11. Los renders de demostración y las capturas de emulador se identifican por separado de la evidencia física.",
-      next: "Validar la guía Xiaomi / Redmi / POCO en el Redmi Note 11 del tester y seguir comprobando legibilidad, capacidad y segundo plano en distintos dispositivos."
+        "Los ejemplos de diseño usan capturas de un emulador Android con datos de ejemplo. Las pruebas anteriores en OnePlus indican su versión. Android controla dónde aparece el fondo y puede interceptar los toques en la pantalla de bloqueo.",
+      next: "Comparar cuánto se tarda en encontrar un aula en Estudiante y A continuación con texto ampliado y distintos relojes del sistema."
     },
     setline: {
       slug: "setline",

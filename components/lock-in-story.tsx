@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LockInPreview } from "@/components/lock-in-preview";
-import { ProductCapture, ProductScene } from "@/components/product-capture";
+import { ProductScene } from "@/components/product-capture";
 import { ProductEvidence } from "@/components/product-evidence";
 import { ProductQuestions } from "@/components/product-questions";
 import { external, route, type Locale } from "@/lib/site-data";
@@ -55,11 +55,11 @@ export function LockInStory({ locale }: { locale: Locale }) {
         ],
         [
           "Will the wallpaper fit every phone?",
-          "Placement and interaction depend on Android and the manufacturer. Selected checks are documented on OnePlus. The Xiaomi / Redmi / POCO guide uses the public system picker and distinguishes Home activation from confirmed Lock-screen activation. Redmi Note 11 testing remains pending."
+          "Android and the manufacturer control wallpaper placement. If LockIn is already on Home, some phones running Android 14 or later offer a separate lock screen when you apply it again. With a shared wallpaper, both screens show only the date by default."
         ],
         [
           "Can I download it now?",
-          "LockIn 0.1.11 is available through Google Play internal testing for approved testers. Contact me to request access. The tester link requires an eligible Google account; general public availability has not been announced."
+          "Access is by invitation through Google Play internal testing. Ask for an invitation and use the approved Google account to open the tester link. The version you see can differ from the development build shown here."
         ]
       ]
     : [
@@ -73,11 +73,11 @@ export function LockInStory({ locale }: { locale: Locale }) {
         ],
         [
           "¿Encaja el fondo en cualquier móvil?",
-          "La colocación e interacción dependen de Android y del fabricante. Hay comprobaciones seleccionadas en OnePlus. La guía Xiaomi / Redmi / POCO usa el selector público del sistema y distingue la activación en Inicio de la confirmación en Bloqueo. La prueba en Redmi Note 11 sigue pendiente."
+          "Android y el fabricante deciden dónde aparece el fondo. Si LockIn ya está en Inicio, al aplicarlo de nuevo en algunos móviles con Android 14 o posterior puedes elegir un bloqueo independiente. Con un fondo compartido, ambas pantallas muestran solo la fecha por defecto."
         ],
         [
           "¿Ya puedo descargarla?",
-          "LockIn 0.1.11 está disponible mediante pruebas internas de Google Play para testers autorizados. Contacta conmigo para solicitar acceso. El enlace de prueba requiere una cuenta de Google habilitada; todavía no se anuncia disponibilidad pública general."
+          "El acceso a las pruebas internas de Google Play requiere invitación. Solicítala y abre el enlace con la cuenta de Google autorizada. La versión disponible puede ser distinta de la que se muestra aquí."
         ]
       ];
   return (
@@ -87,33 +87,44 @@ export function LockInStory({ locale }: { locale: Locale }) {
         id="lock-composition"
         locale={locale}
         eyebrow={en ? "01 / Information design" : "01 / Diseño de información"}
-        title={en ? "Your calendar is a choice." : "El calendario es una elección."}
-        assets={["lock-calendar", "lock-no-calendar"]}
+        title={
+          en
+            ? "A week at a desk. A room on the move."
+            : "La semana en el escritorio, el aula de camino a clase."
+        }
+        assets={["lock-calendar", "lock-next"]}
       >
         <p>
           {en
-            ? "Class times and room details stay at the centre when the calendar is enabled. Tasks, habits, focus and study use the remaining space. A Planner-only layout gives those modules the full width."
-            : "Las horas y aulas mantienen prioridad cuando el calendario está activo. Tareas, hábitos, enfoque y estudio usan el espacio restante. El diseño solo Planner ofrece a esos módulos todo el ancho."}
+            ? "When I plan my week, I need to see where the gaps are. Walking between buildings, I just need the next room. I designed two views of the same timetable around those different questions."
+            : "Cuando organizo la semana quiero ver los huecos entre clases. De camino a otro edificio solo necesito saber el aula. Diseñé dos vistas del mismo horario a partir de esas dos preguntas."}
         </p>
         <p className="product-takeaway">
           {en
-            ? "One setting changes the composition. Your connected accounts stay available."
-            : "Un ajuste cambia la composición. Las cuentas conectadas siguen disponibles."}
+            ? "Student groups classes by day. Next up gives the next class more space and keeps later plans in a short list."
+            : "Estudiante agrupa las clases por día. A continuación destaca la próxima clase y deja el resto en una lista breve."}
         </p>
       </ProductScene>
       <ProductScene
         id="lock-capacity"
         locale={locale}
-        eyebrow={en ? "02 / Feedback before applying" : "02 / Feedback antes de aplicar"}
-        title={en ? "Make the limit visible." : "Hacer visible el límite."}
-        assets={["lock-planner"]}
+        eyebrow={en ? "02 / Design and Planner" : "02 / Diseño y Planificador"}
+        title={en ? "See what will fit." : "Comprueba qué cabe."}
+        assets={["lock-editor", "lock-planner"]}
       >
         <p>
           {en
-            ? "Planner and Design share the wallpaper scene and geometry. A live preview shows the module being edited. When content does not fit, the interface explains the capacity and offers a way to adjust priorities."
-            : "Planner y Design comparten la escena y geometría del fondo. La vista previa señala el módulo editado. Si el contenido no cabe, la interfaz explica la capacidad y permite ajustar prioridades."}
+            ? "The editor and the wallpaper share layout code. You can try an example week before connecting a calendar, zoom in to check small text and move blocks away from the clock."
+            : "El editor y el fondo comparten el código de distribución. Puedes probar una semana de ejemplo antes de conectar un calendario, ampliar la letra pequeña y apartar los bloques del reloj."}
         </p>
-        <ProductCapture asset="lock-capacity" locale={locale} />
+        <p>
+          {en
+            ? "If a saved study card disappears from the preview, Planner tells you when its section is hidden. You can switch it back on in Design without recreating the card."
+            : "Si una tarjeta guardada desaparece de la vista previa, el Planificador te avisa cuando la sección está oculta. Puedes activarla de nuevo en Diseño sin volver a crear la tarjeta."}
+        </p>
+        <a className="arrow-link" href={en ? "/lockin/#features" : "/lockin/es/#features"}>
+          {en ? "See what changed in LockIn" : "Ver las novedades de LockIn"}
+        </a>
       </ProductScene>
       <ProductScene
         locale={locale}

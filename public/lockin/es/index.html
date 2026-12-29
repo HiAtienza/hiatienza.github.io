@@ -12,7 +12,7 @@
     <title>LockIn — Tu horario en la pantalla de bloqueo</title>
     <meta
       name="description"
-      content="LockIn reúne tus clases, reuniones y tareas en la pantalla de bloqueo. Consulta qué toca, a qué hora y dónde, sin desbloquear el móvil ni distraerte con las redes."
+      content="Tus clases, reuniones y tareas en la pantalla de bloqueo. Consulta la hora y el aula sin desbloquear el móvil ni distraerte con las redes."
     />
     <link rel="canonical" href="https://hiatienza.github.io/lockin/es/" />
     <link rel="alternate" hreflang="en" href="https://hiatienza.github.io/lockin/" />
@@ -21,13 +21,13 @@
     <meta property="og:title" content="LockIn — Tu horario en la pantalla de bloqueo" />
     <meta
       property="og:description"
-      content="LockIn reúne tus clases, reuniones y tareas en la pantalla de bloqueo. Consulta qué toca, a qué hora y dónde, sin desbloquear el móvil ni distraerte con las redes."
+      content="Tus clases, reuniones y tareas en la pantalla de bloqueo. Consulta la hora y el aula sin desbloquear el móvil ni distraerte con las redes."
     />
     <meta property="og:image" content="https://hiatienza.github.io/lockin/assets/es/week.webp" />
     <meta property="og:url" content="https://hiatienza.github.io/lockin/es/" />
     <meta name="theme-color" content="#080d19" />
     <link rel="icon" href="/lockin/icon.png" />
-    <link rel="stylesheet" href="/lockin/lockin.css" />
+    <link rel="stylesheet" href="/lockin/lockin.css?v=4" />
     <script type="application/json" id="screen-map">
       {
         "1": ["/lockin/assets/es/1.webp", "Bienvenida"],
@@ -75,7 +75,7 @@
         "widget-study": ["/lockin/assets/widget-study.webp", "Tarjetas de estudio"]
       }
     </script>
-    <script src="/lockin/lockin.js?v=3" defer></script>
+    <script src="/lockin/lockin.js?v=4" defer></script>
   </head>
   <body class="front">
     <header>
@@ -122,7 +122,7 @@
               ><a class="lang" lang="zh" href="/lockin/zh/" hreflang="zh">简体中文</a>
             </div>
           </details>
-          <a href="/lockin/es/#features" class="pill small">Primeros pasos</a>
+          <a href="#start" data-start="start" class="pill small">Primeros pasos</a>
           <button id="hamburger" aria-label="Menú" aria-controls="links" aria-expanded="false">
             <svg
               aria-hidden="true"
@@ -140,7 +140,16 @@
       </div>
     </header>
     <main>
-      <section class="hero">
+      <section class="hero" aria-labelledby="hero-title">
+        <img
+          class="scene-art"
+          src="/lockin/assets/looks/week-scene.webp"
+          width="1000"
+          height="1000"
+          alt=""
+          decoding="async"
+          fetchpriority="low"
+        />
         <div class="wrap hero-grid">
           <div class="lead">
             <div class="badge">
@@ -160,15 +169,15 @@
                   d="M1 18a11 11 0 0 1 22 0z M6.8 13a1 1 0 1 0 .01 0m10.3 0a1 1 0 1 0 .01 0"
                 />
                 <path d="m4.7 4 3 5m11.6-5-3 5" /></svg
-              >App para Android · En pruebas
+              >Android · Pruebas privadas
             </div>
-            <h1>Tu horario,<br /><span>de un vistazo.</span></h1>
+            <h1 id="hero-title">Tu horario,<br /><span>de un vistazo.</span></h1>
             <p>
-              LockIn reúne tus clases, reuniones y tareas en la pantalla de bloqueo. Consulta qué
-              toca, a qué hora y dónde, sin desbloquear el móvil ni distraerte con las redes.
+              Tus clases, reuniones y tareas en la pantalla de bloqueo. Consulta la hora y el aula
+              sin desbloquear el móvil ni distraerte con las redes.
             </p>
             <div class="ctas">
-              <a href="#features" class="pill"
+              <a href="#features" data-start="updates" class="pill"
                 ><svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
@@ -182,7 +191,7 @@
                   <rect x="14" y="3" width="7" height="7" rx="1.5" />
                   <rect x="3" y="14" width="7" height="7" rx="1.5" />
                   <rect x="14" y="14" width="7" height="7" rx="1.5" /></svg
-                >Explorar funciones</a
+                >Novedades</a
               ><a class="pill outline" href="/lockin/es/gallery/"
                 ><svg
                   aria-hidden="true"
@@ -196,51 +205,13 @@
                   <rect x="2.5" y="3.5" width="19" height="17" rx="3" />
                   <path d="m3 17 6-6 5 5 3-3 4 4" />
                   <circle cx="16.5" cy="8.5" r="1.5" /></svg
-                >Ver capturas</a
+                >Capturas</a
               >
             </div>
           </div>
           <div class="show" data-set>
             <div class="phones">
-              <button class="shot device left" data-zoom="focus" aria-label="Ampliar · Enfoque">
-                <img
-                  src="/lockin/assets/es/focus-preview.webp"
-                  alt="Enfoque"
-                  decoding="async"
-                  loading="lazy"
-                  fetchpriority="low"
-                /><i
-                  ><svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
-                ></i></button
-              ><button class="shot device right" data-zoom="month" aria-label="Ampliar · Mes">
-                <img
-                  src="/lockin/assets/es/month-preview.webp"
-                  alt="Mes"
-                  decoding="async"
-                  loading="lazy"
-                  fetchpriority="low"
-                /><i
-                  ><svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
-                ></i></button
-              ><button
+              <button
                 class="shot device center"
                 data-zoom="week"
                 aria-label="Ampliar · Semana y agenda"
@@ -264,7 +235,7 @@
                 ></i>
               </button>
             </div>
-            <div class="carousel" aria-label="Diseños">
+            <div class="carousel" role="group" aria-label="Diseños">
               <button aria-label="Anterior" class="round" data-slide="-1">
                 <svg
                   aria-hidden="true"
@@ -279,15 +250,7 @@
                 </svg>
               </button>
               <div>
-                <strong aria-live="polite">Semana y agenda</strong>
-                <div class="dots">
-                  <button aria-label="Semana y agenda" data-at="0" aria-pressed="true"></button
-                  ><button aria-label="Mes" data-at="1" aria-pressed="false"></button
-                  ><button aria-label="A continuación" data-at="2" aria-pressed="false"></button
-                  ><button aria-label="Estudiante" data-at="3" aria-pressed="false"></button
-                  ><button aria-label="Agenda del día" data-at="4" aria-pressed="false"></button
-                  ><button aria-label="Enfoque" data-at="5" aria-pressed="false"></button>
-                </div>
+                <strong aria-live="polite" aria-atomic="true">Semana y agenda</strong>
               </div>
               <button aria-label="Siguiente" class="round" data-slide="1">
                 <svg
@@ -301,6 +264,78 @@
                 >
                   <path d="m9 5 7 7-7 7" />
                 </svg>
+              </button>
+            </div>
+            <div class="looks" role="group" aria-label="Vistas previas de fondos">
+              <button
+                aria-label="Semana y agenda"
+                title="Semana y agenda"
+                data-at="0"
+                aria-pressed="true"
+              >
+                <img
+                  src="/lockin/assets/looks/week-tile.webp"
+                  alt=""
+                  width="48"
+                  height="48"
+                  decoding="async"
+                  fetchpriority="low"
+                /></button
+              ><button aria-label="Mes" title="Mes" data-at="1" aria-pressed="false">
+                <img
+                  src="/lockin/assets/looks/month-tile.webp"
+                  alt=""
+                  width="48"
+                  height="48"
+                  decoding="async"
+                  fetchpriority="low"
+                /></button
+              ><button
+                aria-label="A continuación"
+                title="A continuación"
+                data-at="2"
+                aria-pressed="false"
+              >
+                <img
+                  src="/lockin/assets/looks/next-tile.webp"
+                  alt=""
+                  width="48"
+                  height="48"
+                  decoding="async"
+                  fetchpriority="low"
+                /></button
+              ><button aria-label="Estudiante" title="Estudiante" data-at="3" aria-pressed="false">
+                <img
+                  src="/lockin/assets/looks/student-tile.webp"
+                  alt=""
+                  width="48"
+                  height="48"
+                  decoding="async"
+                  fetchpriority="low"
+                /></button
+              ><button
+                aria-label="Agenda del día"
+                title="Agenda del día"
+                data-at="4"
+                aria-pressed="false"
+              >
+                <img
+                  src="/lockin/assets/looks/agenda-tile.webp"
+                  alt=""
+                  width="48"
+                  height="48"
+                  decoding="async"
+                  fetchpriority="low"
+                /></button
+              ><button aria-label="Enfoque" title="Enfoque" data-at="5" aria-pressed="false">
+                <img
+                  src="/lockin/assets/looks/focus-tile.webp"
+                  alt=""
+                  width="48"
+                  height="48"
+                  decoding="async"
+                  fetchpriority="low"
+                />
               </button>
             </div>
           </div>
@@ -365,21 +400,125 @@
         </div>
       </section>
       <section id="features" class="wrap section">
-        <div class="kicker">Funciones</div>
-        <h2>Tus apps siguen ahí.</h2>
+        <span id="start"></span>
+        <div class="kicker">Dentro de LockIn</div>
+        <h2>De una semana de ejemplo a la tuya.</h2>
         <p class="intro">
-          Tú decides cuándo abrirlas. Elige un tema y descubre cómo integrar tus planes en tu fondo
-          de pantalla.
+          Prueba un estilo antes de conectar un calendario. Después elige qué eventos, tareas y
+          tarjetas de estudio quieres ver en la pantalla de bloqueo.
         </p>
         <div class="tabs">
-          <button data-topic="start" aria-pressed="true">Primeros pasos</button
+          <button data-topic="updates" aria-pressed="true">Novedades</button
+          ><button data-topic="start" aria-pressed="false">Primeros pasos</button
           ><button data-topic="calendars" aria-pressed="false">Calendarios</button
           ><button data-topic="design" aria-pressed="false">Diseño</button
           ><button data-topic="planner" aria-pressed="false">Planificador</button
           ><button data-topic="focus" aria-pressed="false">Enfoque y estudio</button
           ><button data-topic="privacy" aria-pressed="false">Privacidad y controles</button>
         </div>
-        <div class="chapter" data-chapter="start">
+        <div class="chapter" data-chapter="updates">
+          <div class="stage" data-set>
+            <button class="shot device" data-zoom="7" aria-label="Ampliar · Estilos">
+              <img
+                src="/lockin/assets/es/7.webp"
+                width="720"
+                height="1480"
+                loading="lazy"
+                decoding="async"
+                alt="Estilos"
+              />
+            </button>
+          </div>
+          <div class="steps">
+            <p class="build-label">Vista previa de Android · 0.1.12</p>
+            <details data-img="7" open>
+              <summary><span>01</span>Elige un estilo</summary>
+              <p>
+                En Diseño puedes probar un fondo y una distribución a la vez. Pulsa Sorpréndeme para
+                ver otra combinación o empieza con una foto de tu móvil. La vista previa funciona
+                con un horario de ejemplo.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="7" aria-label="Ampliar · Estilos">
+                  <img
+                    src="/lockin/assets/es/7.webp"
+                    width="720"
+                    height="1480"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Estilos"
+                  />
+                </button>
+              </div>
+            </details>
+            <details data-img="8">
+              <summary><span>02</span>Deja espacio para el reloj</summary>
+              <p>
+                En Editar diseño actual, amplía la vista para leer la letra pequeña. Usa Ajustar
+                posición para mover el horario debajo del reloj. Android dibuja el reloj real, así
+                que comprueba el resultado con el móvil bloqueado.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="8" aria-label="Ampliar · Editor">
+                  <img
+                    src="/lockin/assets/es/8.webp"
+                    width="720"
+                    height="1480"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Editor"
+                  />
+                </button>
+              </div>
+            </details>
+            <details data-img="20">
+              <summary><span>03</span>Previsualiza las tarjetas de estudio</summary>
+              <p>
+                En Planificador, abre Tarjetas de estudio y toca el icono del ojo para ver cómo
+                queda la tarjeta junto al horario. Si aparece oculta, actívala en Diseño. Al ocultar
+                la sección se conservan las tarjetas.
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="20" aria-label="Ampliar · Vista previa">
+                  <img
+                    src="/lockin/assets/es/20.webp"
+                    width="720"
+                    height="1480"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Vista previa"
+                  />
+                </button>
+              </div>
+            </details>
+            <details data-img="19">
+              <summary><span>04</span>Decide qué puedes marcar al tocar</summary>
+              <p>
+                Las tareas y los hábitos comparten un interruptor opcional para marcarlos en el
+                fondo. Si el móvil bloquea los toques, abre los atajos de bloqueo en Planificador.
+                Otro botón opcional permite completar la siguiente tarea fijada desde la
+                notificación. Cualquiera con el móvil puede usar las acciones activadas.
+              </p>
+              <div class="inline">
+                <button
+                  class="shot device"
+                  data-zoom="19"
+                  aria-label="Ampliar · Accesos del bloqueo"
+                >
+                  <img
+                    src="/lockin/assets/es/19.webp"
+                    width="720"
+                    height="1480"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Accesos del bloqueo"
+                  />
+                </button>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="chapter" data-chapter="start" hidden>
           <div class="stage" data-set>
             <button class="shot device" data-zoom="26" aria-label="Ampliar · Idioma">
               <img
@@ -1895,9 +2034,10 @@
           <details>
             <summary>¿Funcionará en mi pantalla de bloqueo?</summary>
             <p>
-              Android y el fabricante deciden dónde se puede usar un fondo animado. Recomendamos
-              solo bloqueo. Si Android comparte el fondo con Inicio, LockIn muestra solo la fecha
-              por defecto. Al activar los detalles también podrían verse en Inicio.
+              Elige Solo pantalla de bloqueo si Android lo permite. Si LockIn ya está en Inicio, al
+              aplicarlo de nuevo en Android 14 o posterior puede aparecer «LockIn · Bloqueo
+              independiente». Un fondo compartido muestra solo la fecha por defecto. Si activas los
+              detalles, se verán en ambas pantallas.
             </p>
           </details>
           <details>

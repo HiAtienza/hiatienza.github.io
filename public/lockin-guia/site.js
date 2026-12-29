@@ -239,39 +239,39 @@ $$("dialog").forEach((d) => {
 const gallery = [
   [
     "Calendarios",
-    "006.jpg",
+    "/lockin/assets/es/6.webp",
     "Elige los calendarios del móvil, Google u Outlook. También puedes importar un horario desde un archivo ICS o una imagen y revisar las clases antes de guardarlas.",
     "Selección de calendarios y horarios en Android"
   ],
   [
     "Diseño",
-    "008.jpg",
-    "Elige un fondo, ajusta el tamaño de los bloques y comprueba que el reloj deja espacio para la agenda. En Android puedes usar las vistas estándar, estudiante o enfoque.",
+    "/lockin/assets/es/8.webp",
+    "Prueba un estilo con una semana de ejemplo. Amplía la vista y usa Ajustar posición para dejar espacio al reloj de Android.",
     "Vista previa del calendario semanal y controles de diseño"
   ],
   [
     "Tareas y hábitos",
-    "010.jpg",
-    "Añade fechas de entrega a tus tareas y marca lo que termines. Registra hábitos diarios o crea una cuenta atrás para tu próximo examen.",
+    "/lockin/assets/es/10.webp",
+    "Fija una tarea o un hábito en el fondo. Si Android bloquea los toques en la pantalla de bloqueo, puedes activar un botón en las notificaciones para completar la siguiente tarea fijada.",
     "Lista de tareas de ejemplo en el planificador"
   ],
   [
     "Enfoque",
-    "012.jpg",
+    "/lockin/assets/es/14.webp",
     "Reserva 25 minutos para estudiar o ajusta la duración. En iPhone puedes consultar el tiempo restante en la pantalla de bloqueo mediante una actividad en directo.",
     "Temporizador de concentración de 25 minutos en Android"
   ],
   [
     "Tarjetas de estudio",
-    "014.jpg",
+    "/lockin/assets/es/16.webp",
     "Importa un mazo y repasa una pregunta cada vez. Intenta recordar la respuesta antes de mostrarla y marca las tarjetas que ya conoces.",
     "Opciones para importar tarjetas de estudio y probar ejemplos"
   ],
   [
     "Vista mensual",
-    "calendar-preview.png",
-    "Localiza los días con eventos gracias a los puntos de color. Selecciona una fecha en la app para ver debajo las horas y los títulos completos de ese día.",
-    "Calendario mensual y agenda del día seleccionado"
+    "/lockin/assets/es/month.webp",
+    "Consulta el mes y las citas de hoy en la pantalla de bloqueo. Toca la captura para ver de cerca cómo queda sobre el fondo de flores.",
+    "Calendario mensual sobre una dalia con la agenda del día debajo"
   ]
 ];
 const choices = $("#choices"),

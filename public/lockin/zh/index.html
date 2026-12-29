@@ -12,7 +12,7 @@
     <title>LockIn — 在锁屏上查看今日日程</title>
     <meta
       name="description"
-      content="LockIn 把课程、会议和待办事项放在锁屏上。亮屏就能看清时间和地点，无需解锁，少些分心。"
+      content="课程、会议和待办事项，就在锁屏上。亮屏就能看到时间和地点，无需解锁，少些分心。"
     />
     <link rel="canonical" href="https://hiatienza.github.io/lockin/zh/" />
     <link rel="alternate" hreflang="en" href="https://hiatienza.github.io/lockin/" />
@@ -21,13 +21,13 @@
     <meta property="og:title" content="LockIn — 在锁屏上查看今日日程" />
     <meta
       property="og:description"
-      content="LockIn 把课程、会议和待办事项放在锁屏上。亮屏就能看清时间和地点，无需解锁，少些分心。"
+      content="课程、会议和待办事项，就在锁屏上。亮屏就能看到时间和地点，无需解锁，少些分心。"
     />
     <meta property="og:image" content="https://hiatienza.github.io/lockin/assets/zh/week.webp" />
     <meta property="og:url" content="https://hiatienza.github.io/lockin/zh/" />
     <meta name="theme-color" content="#080d19" />
     <link rel="icon" href="/lockin/icon.png" />
-    <link rel="stylesheet" href="/lockin/lockin.css" />
+    <link rel="stylesheet" href="/lockin/lockin.css?v=4" />
     <script type="application/json" id="screen-map">
       {
         "1": ["/lockin/assets/zh/1.webp", "欢迎"],
@@ -75,7 +75,7 @@
         "widget-study": ["/lockin/assets/widget-study.webp", "学习卡片"]
       }
     </script>
-    <script src="/lockin/lockin.js?v=3" defer></script>
+    <script src="/lockin/lockin.js?v=4" defer></script>
   </head>
   <body class="front">
     <header>
@@ -123,7 +123,7 @@
               >
             </div>
           </details>
-          <a href="/lockin/zh/#features" class="pill small">快速上手</a>
+          <a href="#start" data-start="start" class="pill small">快速上手</a>
           <button id="hamburger" aria-label="菜单" aria-controls="links" aria-expanded="false">
             <svg
               aria-hidden="true"
@@ -141,7 +141,16 @@
       </div>
     </header>
     <main>
-      <section class="hero">
+      <section class="hero" aria-labelledby="hero-title">
+        <img
+          class="scene-art"
+          src="/lockin/assets/looks/week-scene.webp"
+          width="1000"
+          height="1000"
+          alt=""
+          decoding="async"
+          fetchpriority="low"
+        />
         <div class="wrap hero-grid">
           <div class="lead">
             <div class="badge">
@@ -161,14 +170,12 @@
                   d="M1 18a11 11 0 0 1 22 0z M6.8 13a1 1 0 1 0 .01 0m10.3 0a1 1 0 1 0 .01 0"
                 />
                 <path d="m4.7 4 3 5m11.6-5-3 5" /></svg
-              >Android 应用 · 测试中
+              >Android · 邀请测试
             </div>
-            <h1>今日安排，<br /><span>一目了然。</span></h1>
-            <p>
-              LockIn 把课程、会议和待办事项放在锁屏上。亮屏就能看清时间和地点，无需解锁，少些分心。
-            </p>
+            <h1 id="hero-title">今日安排，<br /><span>一目了然。</span></h1>
+            <p>课程、会议和待办事项，就在锁屏上。亮屏就能看到时间和地点，无需解锁，少些分心。</p>
             <div class="ctas">
-              <a href="#features" class="pill"
+              <a href="#features" data-start="updates" class="pill"
                 ><svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
@@ -182,7 +189,7 @@
                   <rect x="14" y="3" width="7" height="7" rx="1.5" />
                   <rect x="3" y="14" width="7" height="7" rx="1.5" />
                   <rect x="14" y="14" width="7" height="7" rx="1.5" /></svg
-                >探索功能</a
+                >新版功能</a
               ><a class="pill outline" href="/lockin/zh/gallery/"
                 ><svg
                   aria-hidden="true"
@@ -202,45 +209,7 @@
           </div>
           <div class="show" data-set>
             <div class="phones">
-              <button class="shot device left" data-zoom="focus" aria-label="放大 · 专注">
-                <img
-                  src="/lockin/assets/zh/focus-preview.webp"
-                  alt="专注"
-                  decoding="async"
-                  loading="lazy"
-                  fetchpriority="low"
-                /><i
-                  ><svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
-                ></i></button
-              ><button class="shot device right" data-zoom="month" aria-label="放大 · 月视图">
-                <img
-                  src="/lockin/assets/zh/month-preview.webp"
-                  alt="月视图"
-                  decoding="async"
-                  loading="lazy"
-                  fetchpriority="low"
-                /><i
-                  ><svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg
-                ></i></button
-              ><button class="shot device center" data-zoom="week" aria-label="放大 · 周历与日程">
+              <button class="shot device center" data-zoom="week" aria-label="放大 · 周历与日程">
                 <img
                   src="/lockin/assets/zh/week-preview.webp"
                   alt="周历与日程"
@@ -260,7 +229,7 @@
                 ></i>
               </button>
             </div>
-            <div class="carousel" aria-label="布局">
+            <div class="carousel" role="group" aria-label="布局">
               <button aria-label="上一张" class="round" data-slide="-1">
                 <svg
                   aria-hidden="true"
@@ -275,15 +244,7 @@
                 </svg>
               </button>
               <div>
-                <strong aria-live="polite">周历与日程</strong>
-                <div class="dots">
-                  <button aria-label="周历与日程" data-at="0" aria-pressed="true"></button
-                  ><button aria-label="月视图" data-at="1" aria-pressed="false"></button
-                  ><button aria-label="接下来" data-at="2" aria-pressed="false"></button
-                  ><button aria-label="学生" data-at="3" aria-pressed="false"></button
-                  ><button aria-label="当天日程" data-at="4" aria-pressed="false"></button
-                  ><button aria-label="专注" data-at="5" aria-pressed="false"></button>
-                </div>
+                <strong aria-live="polite" aria-atomic="true">周历与日程</strong>
               </div>
               <button aria-label="下一张" class="round" data-slide="1">
                 <svg
@@ -297,6 +258,63 @@
                 >
                   <path d="m9 5 7 7-7 7" />
                 </svg>
+              </button>
+            </div>
+            <div class="looks" role="group" aria-label="壁纸预览">
+              <button aria-label="周历与日程" title="周历与日程" data-at="0" aria-pressed="true">
+                <img
+                  src="/lockin/assets/looks/week-tile.webp"
+                  alt=""
+                  width="48"
+                  height="48"
+                  decoding="async"
+                  fetchpriority="low"
+                /></button
+              ><button aria-label="月视图" title="月视图" data-at="1" aria-pressed="false">
+                <img
+                  src="/lockin/assets/looks/month-tile.webp"
+                  alt=""
+                  width="48"
+                  height="48"
+                  decoding="async"
+                  fetchpriority="low"
+                /></button
+              ><button aria-label="接下来" title="接下来" data-at="2" aria-pressed="false">
+                <img
+                  src="/lockin/assets/looks/next-tile.webp"
+                  alt=""
+                  width="48"
+                  height="48"
+                  decoding="async"
+                  fetchpriority="low"
+                /></button
+              ><button aria-label="学生" title="学生" data-at="3" aria-pressed="false">
+                <img
+                  src="/lockin/assets/looks/student-tile.webp"
+                  alt=""
+                  width="48"
+                  height="48"
+                  decoding="async"
+                  fetchpriority="low"
+                /></button
+              ><button aria-label="当天日程" title="当天日程" data-at="4" aria-pressed="false">
+                <img
+                  src="/lockin/assets/looks/agenda-tile.webp"
+                  alt=""
+                  width="48"
+                  height="48"
+                  decoding="async"
+                  fetchpriority="low"
+                /></button
+              ><button aria-label="专注" title="专注" data-at="5" aria-pressed="false">
+                <img
+                  src="/lockin/assets/looks/focus-tile.webp"
+                  alt=""
+                  width="48"
+                  height="48"
+                  decoding="async"
+                  fetchpriority="low"
+                />
               </button>
             </div>
           </div>
@@ -361,18 +379,112 @@
         </div>
       </section>
       <section id="features" class="wrap section">
-        <div class="kicker">功能</div>
-        <h2>常用的应用，照样留着。</h2>
-        <p class="intro">什么时候打开，由你决定。选择一个主题，看看如何把日程融入锁屏壁纸。</p>
+        <span id="start"></span>
+        <div class="kicker">探索 LockIn</div>
+        <h2>从示例周历开始，换上你的日程。</h2>
+        <p class="intro">
+          先用示例日程试试不同风格，再连接日历，选择要在锁屏上显示的日程、任务和学习卡片。
+        </p>
         <div class="tabs">
-          <button data-topic="start" aria-pressed="true">快速上手</button
+          <button data-topic="updates" aria-pressed="true">新版功能</button
+          ><button data-topic="start" aria-pressed="false">快速上手</button
           ><button data-topic="calendars" aria-pressed="false">日历</button
           ><button data-topic="design" aria-pressed="false">设计</button
           ><button data-topic="planner" aria-pressed="false">规划</button
           ><button data-topic="focus" aria-pressed="false">专注与学习</button
           ><button data-topic="privacy" aria-pressed="false">隐私与控制</button>
         </div>
-        <div class="chapter" data-chapter="start">
+        <div class="chapter" data-chapter="updates">
+          <div class="stage" data-set>
+            <button class="shot device" data-zoom="7" aria-label="放大 · 精选风格">
+              <img
+                src="/lockin/assets/zh/7.webp"
+                width="720"
+                height="1480"
+                loading="lazy"
+                decoding="async"
+                alt="精选风格"
+              />
+            </button>
+          </div>
+          <div class="steps">
+            <p class="build-label">Android 预览版 · 0.1.12</p>
+            <details data-img="7" open>
+              <summary><span>01</span>挑选风格</summary>
+              <p>
+                在「设计」中一起预览布局和背景。轻点「给我灵感」试试其他组合，也可以从手机里选一张照片。用示例周历就能预览效果。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="7" aria-label="放大 · 精选风格">
+                  <img
+                    src="/lockin/assets/zh/7.webp"
+                    width="720"
+                    height="1480"
+                    loading="lazy"
+                    decoding="async"
+                    alt="精选风格"
+                  />
+                </button>
+              </div>
+            </details>
+            <details data-img="8">
+              <summary><span>02</span>给时钟留出空间</summary>
+              <p>
+                在「编辑当前样式」中放大预览，检查小字是否清晰。通过「调整位置」把日程移到时钟下方。实际时钟由
+                Android 显示，设置后请锁屏确认位置。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="8" aria-label="放大 · 布局编辑">
+                  <img
+                    src="/lockin/assets/zh/8.webp"
+                    width="720"
+                    height="1480"
+                    loading="lazy"
+                    decoding="async"
+                    alt="布局编辑"
+                  />
+                </button>
+              </div>
+            </details>
+            <details data-img="20">
+              <summary><span>03</span>预览学习卡片</summary>
+              <p>
+                在「规划」中打开学习卡片，轻点眼睛图标，查看卡片与日程放在一起的效果。若预览提示该模块已隐藏，可在「设计」中开启。隐藏模块会保留卡片。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="20" aria-label="放大 · 实时预览">
+                  <img
+                    src="/lockin/assets/zh/20.webp"
+                    width="720"
+                    height="1480"
+                    loading="lazy"
+                    decoding="async"
+                    alt="实时预览"
+                  />
+                </button>
+              </div>
+            </details>
+            <details data-img="19">
+              <summary><span>04</span>自己决定是否允许轻点操作</summary>
+              <p>
+                任务和习惯共用一个可选的壁纸轻点开关。若手机拦截轻点，请打开「规划」中的锁屏快捷操作。还可单独开启通知中的任务按钮，完成下一项置顶任务。拿到手机的人都能使用已开启的操作。
+              </p>
+              <div class="inline">
+                <button class="shot device" data-zoom="19" aria-label="放大 · 锁屏快捷操作">
+                  <img
+                    src="/lockin/assets/zh/19.webp"
+                    width="720"
+                    height="1480"
+                    loading="lazy"
+                    decoding="async"
+                    alt="锁屏快捷操作"
+                  />
+                </button>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="chapter" data-chapter="start" hidden>
           <div class="stage" data-set>
             <button class="shot device" data-zoom="26" aria-label="放大 · 语言">
               <img
@@ -1790,9 +1902,9 @@
           <details>
             <summary>我的锁屏能使用吗？</summary>
             <p>
-              动态壁纸可用的位置由 Android
-              和手机厂商决定。建议仅应用到锁屏。若与主屏幕共用壁纸，LockIn
-              默认只显示日期。开启详情后，主屏幕也可能显示这些信息。
+              如果系统允许，请选择仅应用到锁屏。如果主屏幕已在用 LockIn，在 Android 14
+              或更高版本上重新应用时，可能会出现「LockIn ·
+              独立锁屏」。共用壁纸默认只显示日期。开启详情后，两个屏幕都会显示这些信息。
             </p>
           </details>
           <details>

@@ -13,21 +13,19 @@ export function ProductEvidence({
   const items = lock
     ? [
         [
-          "0.1.11",
-          en ? "Google Play internal release" : "Entrega interna en Google Play",
-          en ? "Code 12 · 13 Oct 2026" : "Código 12 · 13 oct 2026"
+          "0.1.12",
+          en ? "Android development build" : "Versión de desarrollo para Android",
+          en ? "Build 14 · 26 Dec 2026" : "Compilación 14 · 26 dic 2026"
         ],
         [
-          "1,410",
-          en ? "JVM tests passing" : "Pruebas JVM correctas",
-          en
-            ? "Release receipt · 0 failures / errors / skips"
-            : "Recibo de release · 0 fallos / errores / omisiones"
+          "6",
+          en ? "Lock screen layouts" : "Diseños de bloqueo",
+          en ? "Preview in English, Spanish and Chinese" : "Vistas en inglés, español y chino"
         ],
         [
-          "OnePlus",
-          en ? "Selected physical checks" : "Comprobaciones físicas seleccionadas",
-          en ? "Wallpaper, study and focus · 0.1.9" : "Fondo, estudio y enfoque · 0.1.9"
+          "4",
+          en ? "Android widgets" : "Widgets de Android",
+          en ? "Availability varies by device" : "Disponibilidad según el dispositivo"
         ]
       ]
     : [
@@ -60,9 +58,13 @@ export function ProductEvidence({
     >
       <div className="page-wrap">
         <p className="eyebrow">
-          {en
-            ? "Built, checked, delivered to testers"
-            : "Implementado, comprobado y entregado a testers"}
+          {lock
+            ? en
+              ? "Inside the current design"
+              : "El diseño actual"
+            : en
+              ? "Built, checked, delivered to testers"
+              : "Implementado, comprobado y entregado a testers"}
         </p>
         <dl className="product-evidence-grid">
           {items.map(([value, label, detail]) => (

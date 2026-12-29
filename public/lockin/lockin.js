@@ -44,16 +44,12 @@ function setShot(el, k) {
 let current = 0;
 function cycle(index) {
   current = (index + keys.length) % keys.length;
-  for (const [n, cls] of [
-    [0, "center"],
-    [-1, "left"],
-    [1, "right"]
-  ]) {
-    const key = keys[(current + n + keys.length) % keys.length];
-    setShot($(".phones ." + cls), key);
-  }
-  $(".carousel strong").textContent = labels[keys[current]][1];
+  const key = keys[current];
+  setShot($(".phones .center"), key);
+  $(".scene-art").src = "/lockin/assets/looks/" + key + "-scene.webp";
+  $(".carousel strong").textContent = labels[key][1];
   all("[data-at]").forEach((el, n) => el.setAttribute("aria-pressed", current === n));
+  select($('[data-layout="' + key + '"]'));
 }
 function swipe(el, move) {
   if (!el) return;
@@ -64,7 +60,7 @@ function swipe(el, move) {
   el.addEventListener(
     "touchend",
     (e) => {
-      if (!start || viewer.classList.contains("large")) return;
+      if (!start || (dlg.open && viewer.classList.contains("large"))) return;
       const dx = e.changedTouches[0].clientX - start.clientX,
         dy = e.changedTouches[0].clientY - start.clientY;
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) move(dx < 0 ? 1 : -1);
@@ -80,9 +76,11 @@ if (keys.length) {
   all("[data-at]").forEach((el) => (el.onclick = () => cycle(Number(el.dataset.at))));
   swipe($(".phones"), (d) => cycle(current + d));
   $(".show").onkeydown = (e) => {
-    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+    if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) {
+      if (["ArrowUp", "ArrowDown"].includes(e.key) && !e.target.matches("[data-at]")) return;
       e.preventDefault();
-      cycle(current + (e.key === "ArrowLeft" ? -1 : 1));
+      cycle(current + (e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 1));
+      if (e.target.matches("[data-at]")) $('[data-at="' + current + '"]').focus();
     }
   };
 }
@@ -97,15 +95,27 @@ function select(el) {
       (c) => (c.hidden = collection !== "0" && c.dataset.group !== (filter || collection))
     );
 }
-all(".tabs button").forEach((el) => (el.onclick = () => select(el)));
-const firstStep = $('[data-topic="start"]');
-if (firstStep)
-  $("header .pill.small").onclick = () => {
-    select(firstStep);
-    const first = $(".chapter details");
-    first.open = true;
-    setShot($(".chapter .stage .shot"), first.dataset.img);
+all(".tabs button").forEach((el) => {
+  el.onclick = () => (el.dataset.layout ? cycle(keys.indexOf(el.dataset.layout)) : select(el));
+});
+function openTopic(topic) {
+  select($('[data-topic="' + topic + '"]'));
+  const chapter = $('[data-chapter="' + topic + '"]');
+  const first = $("details", chapter);
+  first.open = true;
+  setShot($(".stage .shot", chapter), first.dataset.img);
+}
+if (keys.length) {
+  const syncTopic = () => {
+    if (location.hash === "#start") openTopic("start");
+    if (location.hash === "#features") openTopic("updates");
   };
+  syncTopic();
+  window.addEventListener("hashchange", syncTopic);
+  all("[data-start]").forEach((link) => {
+    link.onclick = () => openTopic(link.dataset.start);
+  });
+}
 all(".chapter").forEach((c) => {
   const steps = all(".steps details", c);
   steps.forEach((s) =>
@@ -200,7 +210,7 @@ if (featured && "IntersectionObserver" in window) {
   else lead.addEventListener("load", observe, { once: true });
 }
 function hint(event) {
-  const shot = event.target.closest(".shot:not(.left):not(.right)");
+  const shot = event.target.closest(".shot");
   if (!shot || !canWarm() || (pending && !pending.complete)) return;
   const src = labels[shot.dataset.zoom][0];
   if (preview(src) !== src) original(src, "low");
@@ -240,8 +250,6 @@ function view(n) {
 all(".shot").forEach(
   (btn) =>
     (btn.onclick = () => {
-      if (btn.classList.contains("left")) return cycle(current - 1);
-      if (btn.classList.contains("right")) return cycle(current + 1);
       const group = btn.closest("[data-set]"),
         chapter = btn.closest(".chapter");
       playlist = chapter
@@ -253,6 +261,8 @@ all(".shot").forEach(
       dlg.showModal();
     })
 );
+$("figcaption", viewer).setAttribute("aria-live", "polite");
+$("figcaption", viewer).setAttribute("aria-atomic", "true");
 $(".close", dlg).onclick = () => dlg.close();
 $(".prev", dlg).onclick = () => view(pos - 1);
 $(".next", dlg).onclick = () => view(pos + 1);

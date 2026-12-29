@@ -10,125 +10,109 @@ interface Capture {
   copy: Record<Locale, { title: string; caption: string; alt: string }>;
 }
 
+function lockScreen(file: string, copy: Capture["copy"], width = 720, height = 1480) {
+  return {
+    product: "lock-in",
+    src: "/lockin/assets/es/" + file + ".webp",
+    width,
+    height,
+    english: { src: "/lockin/assets/en/" + file + ".webp", width, height },
+    copy
+  } satisfies Capture;
+}
+
 export const productCaptures = {
-  "lock-home": {
-    product: "lock-in",
-    src: "/images/lock-in/home.webp",
-    width: 1080,
-    height: 1920,
-    copy: {
+  "lock-home": lockScreen("7", {
+    en: {
+      title: "Choosing a look",
+      caption:
+        "Design pairs a layout with artwork so you can compare them before applying a wallpaper.",
+      alt: "LockIn’s dark Design gallery shows the same week over a lake and a glacier."
+    },
+    es: {
+      title: "Elegir un estilo",
+      caption:
+        "Diseño combina cada distribución con una imagen para comparar estilos antes de aplicar el fondo.",
+      alt: "La galería de Diseño muestra la misma semana sobre un lago y un glaciar."
+    }
+  }),
+  "lock-modules": lockScreen(
+    "week",
+    {
       en: {
-        title: "Your day, at a glance",
-        caption:
-          "Home preview, Edit layout and today’s snapshot. 0.1.10 publication material · example calendar.",
-        alt: "Your day, at a glance. Home preview, Edit layout and today’s snapshot. 0.1.10 publication material · example calendar."
+        title: "Week and agenda",
+        caption: "A sample week and today’s rooms on a live Android wallpaper.",
+        alt: "Android lock screen showing a weekly timetable above Wednesday’s classes on a Japanese print."
       },
       es: {
-        title: "El día, de un vistazo",
-        caption:
-          "Vista previa, Edit layout y resumen del día. Material de publicación de 0.1.10 · calendario de ejemplo.",
-        alt: "El día, de un vistazo. Vista previa, Edit layout y resumen del día. Material de publicación de 0.1.10 · calendario de ejemplo."
+        title: "Semana y agenda",
+        caption: "Un horario de ejemplo y las aulas del día en un fondo animado de Android.",
+        alt: "Horario semanal y clases del miércoles sobre una estampa japonesa en la pantalla de bloqueo."
       }
-    }
-  },
-  "lock-modules": {
-    product: "lock-in",
-    src: "/images/lock-in/modules.webp",
-    width: 1080,
-    height: 1920,
-    copy: {
+    },
+    1080,
+    2424
+  ),
+  "lock-calendar": lockScreen(
+    "student",
+    {
       en: {
-        title: "Calendar and next actions",
-        caption:
-          "Week overview, day details and task, habit and focus modules. 0.1.10 demonstration render · sample data.",
-        alt: "Calendar and next actions. Week overview, day details and task, habit and focus modules. 0.1.10 demonstration render · sample data."
+        title: "Several days at once",
+        caption: "A compact row for each day leaves space for rooms and start times.",
+        alt: "Student layout with two Tuesday classes side by side under the Android clock."
       },
       es: {
-        title: "Calendario y próximas acciones",
-        caption:
-          "Semana, detalle del día y módulos de tareas, hábitos y enfoque. Render de demostración de 0.1.10 · datos de ejemplo.",
-        alt: "Calendario y próximas acciones. Semana, detalle del día y módulos de tareas, hábitos y enfoque. Render de demostración de 0.1.10 · datos de ejemplo."
+        title: "Varios días a la vez",
+        caption: "Una fila por día deja espacio para las aulas y las horas de inicio.",
+        alt: "Diseño Estudiante con dos clases del martes en paralelo bajo el reloj de Android."
       }
-    }
-  },
-  "lock-setup": {
-    product: "lock-in",
-    src: "/images/lock-in/setup.webp",
-    width: 1080,
-    height: 1920,
-    copy: {
+    },
+    1080,
+    2424
+  ),
+  "lock-next": lockScreen(
+    "next",
+    {
       en: {
-        title: "A starting point you can change",
-        caption: "First-use style selection. QA capture · example data · 12 Oct 2026.",
-        alt: "A starting point you can change. First-use style selection. QA capture · example data · 12 Oct 2026."
+        title: "The next class",
+        caption: "The room and start time take priority between classes.",
+        alt: "Next up shows Field methods at 10:30 in Studio 3, with the rest of the day below."
       },
       es: {
-        title: "Un punto de partida que puedes cambiar",
-        caption: "Selección inicial de estilo. Captura de QA · datos de ejemplo · 12 oct 2026.",
-        alt: "Un punto de partida que puedes cambiar. Selección inicial de estilo. Captura de QA · datos de ejemplo · 12 oct 2026."
+        title: "La próxima clase",
+        caption: "Entre clases, el aula y la hora de inicio pasan a primer plano.",
+        alt: "A continuación muestra Métodos de campo a las 10:30 en el Taller 3 y las clases posteriores."
       }
+    },
+    1080,
+    2424
+  ),
+  "lock-editor": lockScreen("8", {
+    en: {
+      title: "Adjust the layout",
+      caption: "Zoom in to check the text, then move blocks clear of the clock.",
+      alt: "LockIn’s layout editor with zoom, photo, background and content controls."
+    },
+    es: {
+      title: "Ajustar el diseño",
+      caption:
+        "Amplía el texto para comprobar si se lee y mueve los bloques para dejar sitio al reloj.",
+      alt: "Editor de LockIn con controles de ampliación, foto, fondo y contenido."
     }
-  },
-  "lock-planner": {
-    product: "lock-in",
-    src: "/images/lock-in/planner-preview.webp",
-    width: 1080,
-    height: 1908,
-    copy: {
-      en: {
-        title: "See the result while editing",
-        caption:
-          "Planner’s live preview highlights the module being edited in blue. Emulator · 12 Oct 2026 · calendar disabled.",
-        alt: "See the result while editing. Planner’s live preview highlights the module being edited in blue. Emulator · 12 Oct 2026 · calendar disabled."
-      },
-      es: {
-        title: "Ver el resultado al editar",
-        caption:
-          "La vista previa de Planner marca en azul el módulo editado. Emulador · 12 oct 2026 · calendario desactivado.",
-        alt: "Ver el resultado al editar. La vista previa de Planner marca en azul el módulo editado. Emulador · 12 oct 2026 · calendario desactivado."
-      }
+  }),
+  "lock-planner": lockScreen("20", {
+    en: {
+      title: "A hidden section",
+      caption: "The preview explains why a saved item is missing and where to show it again.",
+      alt: "Planner’s live preview with a notice to enable the hidden block in Design."
+    },
+    es: {
+      title: "Una sección oculta",
+      caption:
+        "La vista previa explica por qué falta un elemento guardado y dónde volver a mostrarlo.",
+      alt: "Vista previa del Planificador con un aviso para activar el bloque oculto en Diseño."
     }
-  },
-  "lock-calendar": {
-    product: "lock-in",
-    src: "/images/lock-in/with-calendar.webp",
-    width: 1080,
-    height: 2376,
-    copy: {
-      en: {
-        title: "Calendar comes first",
-        caption:
-          "Student layout with three-day agenda and modules below. Test-engine render · synthetic data · 12 Oct 2026; the top space is reserved for the system.",
-        alt: "Calendar comes first. Student layout with three-day agenda and modules below. Test-engine render · synthetic data · 12 Oct 2026; the top space is reserved for the system."
-      },
-      es: {
-        title: "El calendario tiene prioridad",
-        caption:
-          "Diseño Student con agenda de tres días y módulos debajo. Render del motor de pruebas · datos sintéticos · 12 oct 2026; espacio superior reservado para el sistema.",
-        alt: "El calendario tiene prioridad. Diseño Student con agenda de tres días y módulos debajo. Render del motor de pruebas · datos sintéticos · 12 oct 2026; espacio superior reservado para el sistema."
-      }
-    }
-  },
-  "lock-no-calendar": {
-    product: "lock-in",
-    src: "/images/lock-in/without-calendar.webp",
-    width: 1080,
-    height: 2376,
-    copy: {
-      en: {
-        title: "Make room for Planner",
-        caption:
-          "Calendar-free layout uses the available width for tasks, habits, focus and study. Test-engine render · synthetic data · 12 Oct 2026.",
-        alt: "Make room for Planner. Calendar-free layout uses the available width for tasks, habits, focus and study. Test-engine render · synthetic data · 12 Oct 2026."
-      },
-      es: {
-        title: "Dar espacio a Planner",
-        caption:
-          "El diseño sin calendario aprovecha el ancho para tareas, hábitos, enfoque y estudio. Render del motor de pruebas · datos sintéticos · 12 oct 2026.",
-        alt: "Dar espacio a Planner. El diseño sin calendario aprovecha el ancho para tareas, hábitos, enfoque y estudio. Render del motor de pruebas · datos sintéticos · 12 oct 2026."
-      }
-    }
-  },
+  }),
   "lock-locked-study": {
     product: "lock-in",
     src: "/images/lock-in/locked-study.webp",
@@ -166,26 +150,6 @@ export const productCaptures = {
         caption:
           "OnePlus · 0.1.9 · 12 oct 2026 · hábitos y temporizador de ejemplo. Comprobaciones físicas seleccionadas; la compatibilidad depende del modelo.",
         alt: "Hábitos y enfoque en el fondo. OnePlus · 0.1.9 · 12 oct 2026 · hábitos y temporizador de ejemplo. Comprobaciones físicas seleccionadas; la compatibilidad depende del modelo."
-      }
-    }
-  },
-  "lock-capacity": {
-    product: "lock-in",
-    src: "/images/lock-in/capacity.webp",
-    width: 1080,
-    height: 537,
-    copy: {
-      en: {
-        title: "Explain what does not fit",
-        caption:
-          "QA detail: study cards do not fit and two of six tasks are visible. Content stays saved in Planner; the preview suggests layout changes.",
-        alt: "Explain what does not fit. QA detail: study cards do not fit and two of six tasks are visible. Content stays saved in Planner; the preview suggests layout changes."
-      },
-      es: {
-        title: "Explicar lo que no cabe",
-        caption:
-          "Detalle de QA: las tarjetas no caben y se ven dos de seis tareas. El contenido sigue guardado en Planner; la vista previa propone ajustar el diseño.",
-        alt: "Explicar lo que no cabe. Detalle de QA: las tarjetas no caben y se ven dos de seis tareas. El contenido sigue guardado en Planner; la vista previa propone ajustar el diseño."
       }
     }
   },

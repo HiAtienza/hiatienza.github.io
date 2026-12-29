@@ -342,6 +342,11 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: ProjectSlu
               className="case-reading-nav"
               aria-label={locale === "en" ? "Explore this case" : "Recorrer este caso"}
             >
+              {slug === "lock-in" && (
+                <a href={locale === "en" ? "/lockin/" : "/lockin/es/"}>
+                  {locale === "en" ? "Explore the app" : "Explorar la app"}
+                </a>
+              )}
               <a href="#problem-title">{locale === "en" ? "My work" : "Mi trabajo"}</a>
               <a href="#decisions-title">
                 {locale === "en" ? "Technical decisions" : "Decisiones técnicas"}
