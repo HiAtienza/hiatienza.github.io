@@ -72,4 +72,4 @@ The October 12 project update and its source-page mapping are recorded in `docs/
 
 The curriculum pages are `/cv/` (English) and `/es/cv/` (Spanish). Each prioritizes the visual PDF and provides the matching ATS document, a language switch and three illustrated project presentations. All homepage and contact CV links follow the page locale.
 
-`lib/cv.ts` is the shared document URL mapping. The English visual PDF supplied on 13 November 2026 is preserved byte-for-byte; its Spanish translation and both ATS variants use the editable sources in `docs/cv/`. Rebuild with `node scripts/build-public-cvs.mjs`. The old unsuffixed download URLs remain compatible English copies.
+`lib/cv.ts` is the shared document URL mapping. The original English visual PDF is archived in `docs/cv/source/`. All four public editions use the localized HTML sources in `docs/cv/`. Rebuild with `node scripts/build-public-cvs.mjs`. The old unsuffixed download URLs remain compatible English copies.

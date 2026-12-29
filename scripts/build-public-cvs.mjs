@@ -15,12 +15,9 @@ if (
 ) {
   throw new Error("The supplied English CV has changed; review its provenance before rebuilding.");
 }
-// The priority English visual CV is the owner's exact supplied PDF, not a rerender.
-await copyFile(source, resolve(root, `public/cv/${prefix}_Visual_EN.pdf`));
-await copyFile(source, resolve(root, `public/cv/${prefix}_Visual.pdf`));
 const browser = await chromium.launch();
 try {
-  for (const variant of ["ATS_EN", "ATS_ES", "Visual_ES"]) {
+  for (const variant of ["ATS_EN", "ATS_ES", "Visual_EN", "Visual_ES"]) {
     const page = await browser.newPage();
     const filename = `${prefix}_${variant}`;
     await page.goto(pathToFileURL(resolve(root, `docs/cv/${filename}.html`)).href);
@@ -43,8 +40,9 @@ try {
 } finally {
   await browser.close();
 }
-await copyFile(
-  resolve(root, `public/cv/${prefix}_ATS_EN.pdf`),
-  resolve(root, `public/cv/${prefix}_ATS.pdf`)
-);
-console.log("Visual_EN: exact owner-supplied PDF preserved; legacy English URLs refreshed");
+for (const format of ["ATS", "Visual"]) {
+  await copyFile(
+    resolve(root, `public/cv/${prefix}_${format}_EN.pdf`),
+    resolve(root, `public/cv/${prefix}_${format}.pdf`)
+  );
+}
