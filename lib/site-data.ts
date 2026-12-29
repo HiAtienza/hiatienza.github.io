@@ -49,7 +49,7 @@ export const copy = {
     hero: {
       eyebrow: "Computer Science student · XJTLU",
       title: "I’m Adrián. I build useful software for people.",
-      lead: "I started LockIn because I wanted to find my next classroom at a glance. Since then I’ve built a workout log and helped develop a web workspace for search exercises at XJTLU.",
+      lead: "I built LockIn to see my next classroom on my Android lock screen. I also develop Setline for strength training and helped build VIDEO-RESCUE for research at XJTLU.",
       work: "Explore my work",
       about: "Get to know me",
       cv: "View visual CV",
@@ -159,7 +159,7 @@ export const copy = {
           date: "2026 – present",
           title: "Independent product development",
           detail:
-            "Currently building LockIn and Setline, connecting everyday planning and workout logging with local data and clear interaction design."
+            "I design and build LockIn, a calendar for the Android lock screen, and Setline, an offline strength training log."
         },
         {
           date: "Jul – Sep 2024",
@@ -243,7 +243,7 @@ export const copy = {
     hero: {
       eyebrow: "Estudiante de Computer Science · XJTLU",
       title: "Soy Adrián. Construyo software útil para las personas.",
-      lead: "Empecé LockIn porque quería encontrar mi próxima aula con un vistazo. También he desarrollado un registro de entrenamiento y he contribuido a un prototipo web para ejercicios de búsqueda en XJTLU.",
+      lead: "Creé LockIn para ver mi próxima aula en la pantalla de bloqueo de Android. También desarrollo Setline para entrenar en el gimnasio y participé en VIDEO-RESCUE, un proyecto de investigación en XJTLU.",
       work: "Ver mis proyectos",
       about: "Conóceme",
       cv: "Ver CV visual",
@@ -354,7 +354,7 @@ export const copy = {
           date: "2026 – actualidad",
           title: "Desarrollo de productos independientes",
           detail:
-            "Ahora desarrollo LockIn y Setline: organización cotidiana y registro de entrenamientos con datos locales e interacciones claras."
+            "Diseño y desarrollo LockIn, un calendario para la pantalla de bloqueo de Android, y Setline, un registro de entrenamiento de fuerza sin conexión."
         },
         {
           date: "Jul – Sep 2024",
@@ -516,14 +516,14 @@ export const aboutPages = {
     story: [
       "I began my software engineering studies at U-TAD in Madrid before transferring to Xi’an Jiaotong-Liverpool University, where I am now a Year 3 BSc Information and Computing Science student with expected graduation in July 2028.",
       "Moving between countries and working in tutoring, multicultural customer service and supervised research taught me to treat communication as part of engineering. A system is not useful simply because it works; people also need to understand what it is doing, trust its boundaries and know what to do next.",
-      "LockIn began with my own need to find university class times and rooms without moving between apps. I wanted a connected calendar that stayed useful throughout the day, and developed it into a modular planning, focus and study panel.",
-      "That idea connects my current work: LockIn makes plans and attention visible; Setline makes workout records easier to capture and review; VIDEO-RESCUE explores coordination support for complex transcripts within supervised research."
+      "Between classes I kept unlocking my phone just to find a room number. I built LockIn to put that detail next to the Android clock. Once it was there, I faced a second question. What should someone standing next to me be able to read?",
+      "I made it possible to show busy times while hiding titles and places. I ask a similar question in Setline, where I decide which details to show between sets, and in VIDEO-RESCUE, where a team needs to inspect the reports behind an AI suggestion."
     ],
     dual: [
       {
         label: "Engineering foundation",
         title: "I build the complete flow.",
-        body: "I connect the interface to its data, logic and device behavior. In LockIn that means a shared wallpaper preview; in Setline, routines that remain independent of workout history."
+        body: "The LockIn editor and live wallpaper share layout code. I can try a sample week, zoom in to check a room number and make space for the system clock before applying the design."
       },
       {
         label: "People and interaction",
@@ -568,14 +568,14 @@ export const aboutPages = {
     story: [
       "Comencé mis estudios de ingeniería del software en U-TAD, Madrid, antes de trasladarme a Xi’an Jiaotong-Liverpool University, donde actualmente curso tercero del BSc Information and Computing Science y tengo prevista la graduación en julio de 2028.",
       "Vivir entre países y trabajar en tutoría, atención al cliente multicultural e investigación supervisada me enseñó que la comunicación forma parte de la ingeniería. Un sistema no es útil solo porque funcione: las personas también necesitan entender qué hace, confiar en sus límites y saber cuál es el siguiente paso.",
-      "LockIn nació de mi necesidad de consultar horarios y aulas de la universidad sin recorrer varias aplicaciones. Quería un calendario conectado que siguiera siendo útil durante el día y lo desarrollé hasta convertirlo en un panel modular de planificación, enfoque y estudio.",
-      "Esa idea conecta mi trabajo actual: LockIn hace visibles los planes y la atención; Setline facilita registrar y revisar entrenamientos; VIDEO-RESCUE explora el apoyo a la coordinación de transcripciones complejas en investigación supervisada."
+      "Entre clase y clase desbloqueaba el móvil solo para buscar un número de aula. Creé LockIn para poner ese dato junto al reloj de Android. Al verlo ahí me surgió otra pregunta. ¿Qué debería poder leer la persona que está a mi lado?",
+      "Añadí la opción de mostrar las horas ocupadas y ocultar los títulos y lugares. También pienso en qué información hace falta entre series en Setline o cuando un equipo consulta los informes que respaldan una sugerencia de IA en VIDEO-RESCUE."
     ],
     dual: [
       {
         label: "Base de ingeniería",
         title: "Construyo el recorrido completo.",
-        body: "Conecto la interfaz con sus datos, lógica y comportamiento en el dispositivo. En LockIn eso se concreta en una vista previa compartida; en Setline, en rutinas independientes del historial."
+        body: "El editor y el fondo de LockIn comparten el código de distribución. Puedo probar una semana de ejemplo, ampliar el número del aula y dejar espacio para el reloj antes de aplicar el diseño."
       },
       {
         label: "Personas e interacción",

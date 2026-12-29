@@ -2,13 +2,29 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteShell } from "@/components/site-shell";
 import { ActionLink } from "@/components/ui";
+import { productCaptures } from "@/lib/product-captures";
 import { cvCopy, cvDocument } from "@/lib/cv";
 import { route, type Locale } from "@/lib/site-data";
 
 export function CvPage({ locale }: { locale: Locale }) {
   const t = cvCopy[locale];
   const en = locale === "en";
+  const design = productCaptures["lock-home"];
   const presentations = [
+    {
+      slug: "lock-in",
+      title: "LockIn",
+      image: `/lockin/assets/${locale}/next-preview.webp`,
+      alt: en
+        ? "Next up puts the 10:30 class in Studio 3 above the rest of the day."
+        : "La clase de las 10:30 en el Taller 3 destaca sobre el resto de la agenda.",
+      description: en
+        ? "I built six Android lock screen layouts with a live preview and controls for hiding event names and locations."
+        : "Diseñé seis vistas de bloqueo para Android con vista previa en directo y controles para ocultar nombres y lugares.",
+      caption: en
+        ? "Android emulator · Design and Next up"
+        : "Emulador de Android · Diseño y próxima clase"
+    },
     {
       slug: "video-rescue",
       title: "VIDEO-RESCUE",
@@ -19,17 +35,6 @@ export function CvPage({ locale }: { locale: Locale }) {
       caption: en
         ? "Prototype · fictional mission data · map © OpenStreetMap contributors"
         : "Prototipo · misión ficticia · mapa © colaboradores de OpenStreetMap"
-    },
-    {
-      slug: "lock-in",
-      title: "LockIn",
-      image: "/images/lock-in/locked-focus.webp",
-      description: en
-        ? "Android planning at a glance: a shared layout for the preview and the wallpaper, checked on a OnePlus."
-        : "Organización en Android de un vistazo: una distribución compartida entre vista previa y fondo, comprobada en un OnePlus.",
-      caption: en
-        ? "OnePlus capture · example content"
-        : "Captura de OnePlus · contenido de ejemplo"
     },
     {
       slug: "setline",
@@ -100,8 +105,25 @@ export function CvPage({ locale }: { locale: Locale }) {
           <div className="cv-project-grid">
             {presentations.map((project) => (
               <article className="cv-project" key={project.slug}>
-                <div className="cv-project-image">
-                  <Image src={project.image} alt="" fill sizes="(max-width: 780px) 90vw, 380px" />
+                <div className={`cv-project-image cv-image-${project.slug}`}>
+                  {project.slug === "lock-in" ? (
+                    <>
+                      <Image
+                        src={en ? design.english.src : design.src}
+                        alt={design.copy[locale].alt}
+                        width={design.width}
+                        height={design.height}
+                      />
+                      <Image
+                        src={project.image}
+                        alt={project.alt ?? ""}
+                        width={480}
+                        height={1078}
+                      />
+                    </>
+                  ) : (
+                    <Image src={project.image} alt="" fill sizes="(max-width: 780px) 90vw, 380px" />
+                  )}
                 </div>
                 <p className="cv-project-caption">{project.caption}</p>
                 <h3>{project.title}</h3>

@@ -103,10 +103,12 @@ export function LockInPreview({ locale }: { locale: Locale }) {
   const dayButtons = useRef<(HTMLButtonElement | null)[]>([]);
   const [selectedDay, setSelectedDay] = useState(2);
   const [light, setLight] = useState(false);
+  const [busyOnly, setBusyOnly] = useState(false);
   const week = sampleWeek[locale];
   const selected = week[selectedDay];
   const en = locale === "en";
 
+  const busy = en ? "Busy" : "Ocupado";
   const fullDays = en
     ? ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
     : ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"];
@@ -129,11 +131,20 @@ export function LockInPreview({ locale }: { locale: Locale }) {
 
   return (
     <figure className={`lock-preview ${light ? "lock-preview-light" : ""}`}>
+      <div className="lock-preview-controls">
+        <button
+          type="button"
+          onClick={() => setBusyOnly(!busyOnly)}
+          aria-controls={id + "-agenda"}
+          aria-pressed={busyOnly}
+        >
+          {en ? "Busy times only" : "Solo horas ocupadas"}
+        </button>
+        <button type="button" onClick={() => setLight(!light)} aria-pressed={light}>
+          {en ? "Light theme" : "Tema claro"}
+        </button>
+      </div>
       <div className="lock-device">
-        <div className="lock-system" aria-hidden="true">
-          <span>⌁</span>
-          <span>● ● ▰</span>
-        </div>
         <div className="lock-clock" aria-hidden="true">
           <span>
             {en
@@ -163,11 +174,8 @@ export function LockInPreview({ locale }: { locale: Locale }) {
               <span>{day.day}</span>
               <strong>{day.date}</strong>
               <span className="lock-week-events" aria-hidden="true">
-                {day.events.map(([time, title]) => (
-                  <i key={title}>
-                    <small>{time}</small>
-                    <b>{title}</b>
-                  </i>
+                {day.events.map(([time]) => (
+                  <i key={time}>{time}</i>
                 ))}
               </span>
             </button>
@@ -182,28 +190,18 @@ export function LockInPreview({ locale }: { locale: Locale }) {
               <li key={title}>
                 <time dateTime={time}>{time}</time>
                 <div>
-                  <strong>{title}</strong>
-                  <span>{place}</span>
+                  <strong>{busyOnly ? busy : title}</strong>
+                  {!busyOnly && <span>{place}</span>}
                 </div>
               </li>
             ))}
           </ul>
         </div>
-        <div className="lock-bottom" aria-hidden="true">
-          <span>⌑</span>
-          <span>◉</span>
-        </div>
-      </div>
-      <div className="lock-preview-controls">
-        <span>{en ? "Try a day above" : "Prueba un día arriba"} ↑</span>
-        <button type="button" onClick={() => setLight(!light)} aria-pressed={light}>
-          {en ? "Light theme" : "Tema claro"}
-        </button>
       </div>
       <figcaption>
         {en
-          ? "Interactive web illustration · sample events. Select a day to explore the agenda; use arrow keys, Home or End from the day picker."
-          : "Ilustración web interactiva · eventos ficticios. Elige un día para explorar la agenda; usa las flechas, Inicio o Fin desde el selector."}
+          ? "Web demo with sample events. Choose a day with a tap or use the arrow keys, Home or End."
+          : "Demo web con eventos ficticios. Toca un día o usa las flechas, Inicio o Fin para cambiar la selección."}
       </figcaption>
     </figure>
   );

@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ActionLink, MetadataList } from "@/components/ui";
 import { LinkedInProfileBadge } from "@/components/linkedin-profile-badge";
+import { LockInGallery } from "@/components/lock-in-gallery";
 import { LockInStory } from "@/components/lock-in-story";
 import { ProductShowcase } from "@/components/product-capture";
 import { SetlineStory } from "@/components/setline-story";
@@ -40,7 +41,11 @@ function ProjectPreview({
 }) {
   switch (slug) {
     case "lock-in":
-      return <ProductShowcase product="lock-in" locale={locale} eager={caseStudy} />;
+      return caseStudy ? (
+        <ProductShowcase product="lock-in" locale={locale} eager />
+      ) : (
+        <LockInGallery locale={locale} />
+      );
     case "video-rescue":
       return (
         <VideoRescueFigure
@@ -133,7 +138,7 @@ function ProjectFeature({ locale, slug }: { locale: Locale; slug: ProjectSlug })
   const project = projects[locale][slug];
   const perspective = projectPerspectives[locale][slug];
   return (
-    <article className={`project-feature project-${slug}`} data-reveal>
+    <article id={slug} className={`project-feature project-${slug}`} data-reveal>
       <div className="project-copy">
         <p className="project-index">
           {project.order} / {String(slugs.length).padStart(2, "0")}
@@ -209,6 +214,12 @@ export function AboutPage({ locale }: { locale: Locale }) {
               {t.story.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
+              <Link className="light-link" href={route(locale, "/projects/lock-in/#lock-demo")}>
+                {locale === "en"
+                  ? "Try the LockIn privacy demo"
+                  : "Probar la demo de privacidad de LockIn"}{" "}
+                <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </div>
         </section>
@@ -343,8 +354,8 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: ProjectSlu
               aria-label={locale === "en" ? "Explore this case" : "Recorrer este caso"}
             >
               {slug === "lock-in" && (
-                <a href={locale === "en" ? "/lockin/" : "/lockin/es/"}>
-                  {locale === "en" ? "Explore the app" : "Explorar la app"}
+                <a href="#lock-demo">
+                  {locale === "en" ? "Try the privacy controls" : "Probar la privacidad"}
                 </a>
               )}
               <a href="#problem-title">{locale === "en" ? "My work" : "Mi trabajo"}</a>

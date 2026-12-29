@@ -80,8 +80,8 @@ export function ProductEvidence({
         <p className="product-evidence-note">
           {lock
             ? en
-              ? "October 2026 release / QA records. Release lint: 0 errors, 52 warnings. Physical checks use the stated earlier version; the Redmi Note 11 guide is pending validation."
-              : "Registros de release y QA de octubre de 2026. Lint de release: 0 errores, 52 advertencias. Las pruebas físicas corresponden a la versión indicada; la guía Redmi Note 11 sigue pendiente."
+              ? "The current layouts use sample schedules on an Android emulator. The OnePlus captures below document an earlier build. Google Play testers may have a different version."
+              : "Los diseños actuales muestran horarios de ejemplo en un emulador de Android. Las capturas de OnePlus documentan una versión anterior. La versión de pruebas de Google Play puede variar."
             : en
               ? "October 2026 release / QA records. Play bundle and validated assets were compared. These checks describe implementation and delivery; they are not adoption or fitness results."
               : "Registros de release y QA de octubre de 2026. Se compararon el bundle de Play y los assets validados. Estas comprobaciones acreditan implementación y entrega; no son cifras de adopción ni resultados deportivos."}

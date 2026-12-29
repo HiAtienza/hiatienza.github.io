@@ -30,9 +30,9 @@ export const profileCopy = {
     proof: [
       {
         label: "Product development",
-        title: "LockIn + Setline",
-        text: "Android apps distributed through Google Play internal testing.",
-        path: "/#work"
+        title: "LockIn",
+        text: "Compare six Android lock screen layouts with a sample timetable.",
+        path: "/#lock-in"
       },
       {
         label: "Supervised research",
@@ -55,7 +55,7 @@ export const profileCopy = {
       items: [
         {
           title: "Make an interaction clear",
-          text: "Turn a daily need into a usable flow, with understandable choices and feedback. In LockIn, the preview explains what fits before the wallpaper is applied.",
+          text: "In LockIn, I show what happens when a full timetable leaves too little space for a study card. The preview tells you where to bring the card back.",
           example: "See the layout decisions",
           slug: "lock-in"
         },
@@ -102,9 +102,9 @@ export const profileCopy = {
     proof: [
       {
         label: "Desarrollo de producto",
-        title: "LockIn + Setline",
-        text: "Apps Android distribuidas en pruebas internas de Google Play.",
-        path: "/#work"
+        title: "LockIn",
+        text: "Compara seis diseños de bloqueo de Android con un horario de ejemplo.",
+        path: "/#lock-in"
       },
       {
         label: "Investigación supervisada",
@@ -127,7 +127,7 @@ export const profileCopy = {
       items: [
         {
           title: "Hacer clara una interacción",
-          text: "Convertir una necesidad cotidiana en un recorrido utilizable, con opciones y feedback comprensibles. En LockIn, la vista previa explica qué cabe antes de aplicar el fondo.",
+          text: "En LockIn, si el horario deja poco espacio para una tarjeta de estudio, la vista previa explica dónde recuperarla.",
           example: "Ver las decisiones de distribución",
           slug: "lock-in"
         },
@@ -180,18 +180,17 @@ interface ProjectPerspective {
 export const projectPerspectives = {
   en: {
     "lock-in": {
-      usage:
-        "The wallpaper was tested on a OnePlus. LockIn was also distributed to approved Google Play testers.",
-      link: "See how the timetable fits",
+      usage: "Google Play internal testers. I checked an earlier version on a OnePlus.",
+      link: "Explore the design and try the demo",
       summary:
-        "I built an Android wallpaper to answer a question I had between classes: where do I need to be next? A preview shows whether the time and room still fit alongside tasks and a focus timer.",
+        "On my way to class I need a room number. Planning a study session, I need a gap in my week. I designed six ways to read the same calendar without unlocking my phone.",
       contribution:
-        "Product concept, interaction design, Android development and internal releases.",
-      focus: "Information design · Shared rendering · Android delivery",
+        "I built the Android editor and live wallpaper around the same layout code, so I could preview each change alongside the clock.",
+      focus: "Interaction design · Kotlin and Jetpack Compose · Android live wallpaper",
       learning:
-        "Space is part of the interface contract. A useful preview has to explain capacity, preserve priorities and match what the phone will draw.",
+        "Hiding a block to make space can look like data loss. I added a message to the preview that explains where the saved item went and how to show it again.",
       connection:
-        "LockIn shows how I translate a personal need into a product and manage the constraints of a real Android surface."
+        "I design for two audiences on a lock screen. I need to read my schedule at a glance, and I need to choose how much someone next to me can see."
     },
     setline: {
       usage:
@@ -225,17 +224,17 @@ export const projectPerspectives = {
   es: {
     "lock-in": {
       usage:
-        "El fondo se probó en un OnePlus. LockIn también se distribuyó a testers autorizados de Google Play.",
-      link: "Ver cómo encaja el horario",
+        "Participantes de las pruebas internas de Google Play. Comprobé una versión anterior en un OnePlus.",
+      link: "Ver el diseño y probar la demo",
       summary:
-        "Desarrollé un fondo Android para resolver una duda que tenía entre clases: ¿a qué aula tengo que ir ahora? La vista previa permite comprobar si la hora y el aula caben junto a las tareas y el temporizador.",
+        "De camino a clase necesito el número del aula. Para organizar una sesión de estudio busco un hueco en la semana. Diseñé seis formas de consultar el mismo calendario sin desbloquear el móvil.",
       contribution:
-        "Concepto de producto, diseño de interacción, desarrollo Android y versiones internas.",
-      focus: "Diseño de información · Render compartido · Entrega Android",
+        "Desarrollé el editor y el fondo animado de Android con el mismo código de distribución para ver cómo encaja cada cambio junto al reloj.",
+      focus: "Diseño de interacción · Kotlin y Jetpack Compose · Fondo animado de Android",
       learning:
-        "El espacio forma parte del compromiso de la interfaz. Una vista previa útil explica la capacidad, conserva prioridades y coincide con lo que dibujará el móvil.",
+        "Cuando un bloque desaparece por falta de espacio, parece que se han perdido los datos. Añadí un aviso en la vista previa para explicar dónde sigue guardado y cómo volver a mostrarlo.",
       connection:
-        "LockIn muestra cómo convierto una necesidad personal en producto y trabajo con las restricciones de una superficie Android real."
+        "Al diseñar la pantalla de bloqueo pienso también en quien está a mi lado. Necesito consultar mi horario de un vistazo y decidir qué detalles quedan a la vista de otras personas."
     },
     setline: {
       usage:

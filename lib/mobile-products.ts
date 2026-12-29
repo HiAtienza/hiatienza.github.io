@@ -21,9 +21,9 @@ export const mobileProjects = {
         "Canvas",
         "Microsoft Graph"
       ],
-      status: "Android 0.1.12 · Build 14 · Private testing",
+      status: "Android 0.1.12 · Build 14 · In development",
       summary:
-        "I designed LockIn to answer one question before I unlock my phone. Where do I need to be next? A live Android wallpaper puts the room, time and next task alongside the system clock.",
+        "I designed six Android lock screen layouts for moments like the walk between classes. The editor shows how the timetable fits around the clock and lets me choose which details stay private.",
       facts: [
         {
           title: "A layout with priorities",
@@ -34,8 +34,8 @@ export const mobileProjects = {
           text: "Planner, Design and the wallpaper reuse the same scene and geometry. Shared previews make space constraints visible during configuration. Canvas and WallpaperService render the Android surface; refresh responds to meaningful changes."
         },
         {
-          title: "Data sources behind repositories",
-          text: "CalendarContract, Google Calendar API and Microsoft Graph supply read-only calendar data. Repositories separate acquisition, models, composition and lifecycle. Preferences DataStore persists settings and modules; no WRITE_CALENDAR permission is requested."
+          title: "What the lock screen can show",
+          text: "CalendarContract, Google Calendar API and Microsoft Graph supply read-only calendar data. I separated calendar access from what appears on screen. People can hide event details or show only busy times, and switch to Discreet mode from Android Quick Settings."
         },
         {
           title: "Focus and recall with clear boundaries",
@@ -98,9 +98,9 @@ export const mobileProjects = {
         "Canvas",
         "Microsoft Graph"
       ],
-      status: "Android 0.1.12 · Compilación 14 · Pruebas privadas",
+      status: "Android 0.1.12 · Compilación 14 · En desarrollo",
       summary:
-        "Diseñé LockIn para responder a una pregunta antes de desbloquear el móvil. ¿Dónde tengo que estar ahora? Un fondo animado de Android muestra el aula, la hora y la próxima tarea junto al reloj del sistema.",
+        "Diseñé seis vistas para la pantalla de bloqueo de Android pensando en momentos como el camino entre dos clases. El editor muestra cómo encaja el horario junto al reloj y puedo elegir qué datos mantener en privado.",
       facts: [
         {
           title: "Una distribución con prioridades",
@@ -111,8 +111,8 @@ export const mobileProjects = {
           text: "Planner, Design y el fondo reutilizan escena y geometría. La vista previa compartida muestra los límites de espacio durante la configuración. Canvas y WallpaperService dibujan la superficie Android; las actualizaciones responden a cambios significativos."
         },
         {
-          title: "Fuentes de datos detrás de repositorios",
-          text: "CalendarContract, Google Calendar API y Microsoft Graph aportan calendarios de solo lectura. Los repositorios separan adquisición, modelos, composición y ciclo de vida. Preferences DataStore conserva ajustes y módulos; no se solicita WRITE_CALENDAR."
+          title: "Qué se ve con el móvil bloqueado",
+          text: "CalendarContract, Google Calendar API y Microsoft Graph aportan calendarios de solo lectura. Separé el acceso al calendario de lo que se ve en pantalla. Cada persona puede ocultar detalles o mostrar solo las horas ocupadas y activar el modo discreto desde los ajustes rápidos de Android."
         },
         {
           title: "Enfoque y repaso con límites claros",
